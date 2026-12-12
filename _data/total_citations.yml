@@ -1,16 +1,16 @@
 sources:
   google_scholar:
-    total_citations: 485
+    total_citations: 495
     h_index: 10
     i10_index: 10
-    updated: 1-Dec-2026
+    updated: 13-Dec-2026
 
   scopus:
-    total_citations: 205
+    total_citations: 209
     h_index: 5
-    updated: 1-Dec-2026
+    updated: 13-Dec-2026
 
   researchgate:
-    total_citations: 309
-    h_index: 6
-    updated: 1-Dec-2026
+    total_citations: 318
+    h_index: 7
+    updated: 13-Dec-2026

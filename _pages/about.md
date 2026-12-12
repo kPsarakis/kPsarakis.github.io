@@ -26,16 +26,16 @@ profile:
   image_height: 600
   image_circular: false # crops the image to make it circular
   more_info: >
-    <div class="info-line"><i class="fa-solid fa-briefcase info-icon" aria-hidden="true"></i> <p>Software Engineer, <a href="https://www.ververica.com/">Ververica</a></p></div>
+    <div class="info-line"><i class="fa-solid fa-briefcase info-icon" aria-hidden="true"></i> <p>Software Engineer, <a href="https://www.snowflake.com/">Snowflake</a></p></div>
     <div class="info-line"><i class="fa-solid fa-scroll info-icon" aria-hidden="true"></i> <p>PhD in Data Systems, <a href="https://www.tudelft.nl/en/">TU Delft</a></p></div>
-    <div class="info-line"><i class="ti ti-map-pin info-icon" aria-hidden="true"></i> <p>Delft, The Netherlands</p></div>
+    <div class="info-line"><i class="ti ti-map-pin info-icon" aria-hidden="true"></i> <p>Berlin, Germany</p></div>
 
 news: false # includes a list of news items
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am a Software Engineer at [Ververica](https://www.ververica.com/), where I work on stream processing systems that power large-scale, real-time data applications. I enjoy building systems that make data processing more intuitive, scalable, and developer-friendly; helping shape the next generation of data platforms.
+I am a Software Engineer at [Snowflake](https://www.snowflake.com/), on the Streaming Transformations team. I enjoy building systems that make data processing more intuitive, scalable, and developer-friendly. Before joining Snowflake, I was at [Ververica](https://www.ververica.com/), where I worked on the Ververica Platform, which lets users easily create, deploy, and maintain stream processing applications on Apache Flink.
 
 I completed my PhD at TU Delft, where I worked at the intersection of stream processing and serverless computing under the supervision of [Asterios Katsifodimos](http://asterios.katsifodimos.com/). My research introduced [Styx](https://github.com/delftdata/styx), a distributed streaming dataflow engine that provides high-performance serializable transactions for stateful cloud applications. Styx aims to make microservice development easy and accessible for everyone by combining the programmability of high-level languages with the scalability and fault-tolerance of modern stream processors.
 
