@@ -2,6 +2,7 @@
 layout: page
 permalink: /cv/
 title: Curriculum Vitae
+meta_description: Curriculum vitae of Kyriakos Psarakis, Software Engineer at Snowflake with a PhD in Data Systems from TU Delft.
 nav: true
 nav_order: 4
 ---

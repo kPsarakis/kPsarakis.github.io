@@ -76,12 +76,19 @@
     {% if sources %}
       {% comment %}
         Determine the most recent "updated" date among all sources.
+        Compare as YYYY-MM-DD: the stored "13-Dec-2026" form doesn't
+        sort chronologically as a string ("10-Jan-2027" < "13-Dec-2026").
       {% endcomment %}
       {% assign latest_update = '' %}
+      {% assign latest_iso = '' %}
       {% for s in sources %}
         {% assign d = s[1].updated %}
-        {% if d and d > latest_update %}
-          {% assign latest_update = d %}
+        {% if d %}
+          {% assign d_iso = d | date: '%Y-%m-%d' %}
+          {% if d_iso > latest_iso %}
+            {% assign latest_iso = d_iso %}
+            {% assign latest_update = d %}
+          {% endif %}
         {% endif %}
       {% endfor %}
 
@@ -99,7 +106,7 @@
           </tr>
         </thead>
         <tbody>
-          {% assign preferred_order = 'google_scholar,scopus,researchgate' | split: ',' %}
+          {% assign preferred_order = 'google_scholar,scopus,researchgate,openalex' | split: ',' %}
           {% for key in preferred_order %}
             {% assign row = sources[key] %}
             {% if row %}
@@ -112,6 +119,8 @@
                       <a href="https://www.scopus.com/authid/detail.uri?authorId=57219694054">Scopus</a>
                     {% when 'researchgate' -%}
                       <a href="https://www.researchgate.net/profile/Kyriakos-Psarakis">ResearchGate</a>
+                    {% when 'openalex' -%}
+                      <a href="https://openalex.org/authors/A5073692540">OpenAlex</a>
                     {% else -%}
                       {{- key | replace: '_', ' ' | capitalize }}
                   {% endcase %}

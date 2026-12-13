@@ -14,3 +14,9 @@ sources:
     total_citations: 318
     h_index: 7
     updated: 13-Dec-2026
+
+  openalex:
+    total_citations: 421
+    h_index: 8
+    i10_index: 8
+    updated: 13-Dec-2026

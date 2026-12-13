@@ -1,4 +1,4 @@
-name: Update Google Scholar Citations
+name: Update citations
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start deploy.yml after committing new counts
 
 jobs:
   update-citations:
@@ -25,18 +26,40 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install scholarly
 
+      # Fetches Google Scholar, Scopus, and OpenAlex. If one source fails the
+      # step fails, but the steps below still commit whatever the others
+      # updated (`!cancelled()`), and the run ends up marked as failed.
       - name: Run citation update script
+        env:
+          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
         run: |
-          python bin/update_scholar_citations.py
+          python bin/update_citations.py
 
       - name: Configure Git
+        if: ${{ !cancelled() }}
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
 
       - name: Commit and push if changed
+        id: commit
+        if: ${{ !cancelled() }}
         run: |
-          git add _data/citations.yml
-          git diff --staged --quiet || (git commit -m "Update Google Scholar citations" && git push)
+          git add _data/citations.yml _data/total_citations.yml
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update citations"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so the
+      # push above won't start deploy.yml by itself. workflow_dispatch is the
+      # exception, so start the deploy explicitly.
+      - name: Deploy the updated citations
+        if: ${{ !cancelled() && steps.commit.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"

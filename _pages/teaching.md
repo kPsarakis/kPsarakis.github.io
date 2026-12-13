@@ -3,6 +3,7 @@ layout: page
 permalink: /teaching/
 title: Teaching
 description:
+meta_description: Teaching and MSc thesis supervision by Kyriakos Psarakis at TU Delft, covering web-scale data management, big data processing, and stream processing.
 nav: true
 nav_order: 3
 ---

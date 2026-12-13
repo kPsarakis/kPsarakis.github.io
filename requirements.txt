@@ -13,5 +13,8 @@
 nbconvert>=7,<8
 pyyaml>=6,<7
 scholarly>=1.7,<2
+# scholarly 1.7 imports `bibtexparser.bibdatabase`, which bibtexparser 2
+# removed, but doesn't cap the version itself.
+bibtexparser>=1.4,<2
 requests>=2.31,<3
 beautifulsoup4>=4.12,<5

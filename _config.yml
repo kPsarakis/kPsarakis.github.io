@@ -177,6 +177,7 @@ include: ["_pages"]
 exclude:
   - bin/
   - CONTRIBUTING.md
+  - _pages/blog.md
   - _pages/dropdown.md
   - _pages/news.md
   - _pages/profiles.md
@@ -194,7 +195,6 @@ exclude:
   - package.json
   - package-lock.json
   - README.md
-  - readme_preview/
   - vendor
   # Dev tooling that doesn't start with `.` (Jekyll auto-hides dotfiles
   # like .prettierrc/.gitattributes/.husky/, but these would otherwise
