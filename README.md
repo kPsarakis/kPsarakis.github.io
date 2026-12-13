@@ -12,7 +12,7 @@ The site is built with [Jekyll](https://jekyllrb.com/) and started as a fork of 
 - `_data/total_citations.yml`: citation totals and h-index from Google Scholar, Scopus, OpenAlex, and ResearchGate.
 - `_data/socials.yml`: social and research-profile links.
 - `_projects/`: project pages.
-- `assets/pdf/Kyriakos_CV.pdf`: the CV embedded on `/cv/`.
+- `_cv/cv.tex`: the CV. `bin/build_cv.py` compiles it into `/assets/pdf/Kyriakos_CV.pdf`, and `bin/cv_from_latex.py` turns it into the `/cv/` page.
 - `_layouts/`, `_includes/`, `_sass/`, `_plugins/`: theme templates, styles, and Jekyll plugins.
 - `bin/`: build and maintenance scripts.
 
@@ -33,18 +33,26 @@ Without Docker (Ruby 3.4, Python 3.13):
 ```bash
 bundle install
 pip install -r requirements.txt
+python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json
 bundle exec jekyll serve --livereload
 ```
 
 For the pre-commit hook (Prettier and ESLint on staged files), also run `npm ci` once (Node 24).
 
+### Building the CV
+
+`python bin/build_cv.py` compiles `_cv/cv.tex` into `_cv/cv.pdf`, copies it to `assets/pdf/Kyriakos_CV.pdf` and regenerates the `/cv/` page data, so a running local site shows both. With `--watch` it rebuilds on every save of a file in `_cv/`; keep the PDF open in a viewer that reloads changed files, such as SumatraPDF or VS Code. Adobe Reader locks the file and makes rebuilds fail.
+
+It uses an installed TeX Live or MiKTeX if there is one, and otherwise Docker with TeX Live's official image, `texlive/texlive`, which the deploy workflow uses too (Docker Desktop must be running; the first build downloads about 2.7 GB). LaTeX errors are printed with their line in `cv.tex`; `--verbose` shows LaTeX's full output.
+
 ## Deployment
 
 Pushing to `master` runs `.github/workflows/deploy.yml`, which:
 
-1. builds the site with `JEKYLL_ENV=production bundle exec jekyll build`,
-2. purges unused CSS and inlines each page's critical CSS (`bin/inline-critical-css.mjs`),
-3. publishes `_site/` to the `gh-pages` branch.
+1. compiles `_cv/cv.tex` into the CV PDF with `bin/build_cv.py` (cached until `_cv/` changes) and generates the `/cv/` page data from it,
+2. builds the site with `JEKYLL_ENV=production bundle exec jekyll build`,
+3. purges unused CSS and inlines each page's critical CSS (`bin/inline-critical-css.mjs`),
+4. publishes `_site/` to the `gh-pages` branch. On pull requests it skips this and uploads the built site as an artifact instead.
 
 The workflow only runs when a path that affects the built site changes. GitHub Pages serves `gh-pages` at kpsarakis.com behind Cloudflare.
 
@@ -66,7 +74,7 @@ HSTS matters during an origin certificate reissue (see Checks): while the Cloudf
 
 - **Citations:** the weekly `update_citation.yml` workflow refreshes the Scopus and OpenAlex totals in `_data/total_citations.yml`, then redeploys the site. Scopus uses an Elsevier API key stored as the `SCOPUS_API_KEY` repository secret. Google Scholar blocks GitHub's runners, so its per-paper counts in `_data/citations.yml` and its totals are updated by running the script locally: `pip install -r requirements.txt`, then `python bin/update_citations.py` (set `SCOPUS_API_KEY` to include Scopus). ResearchGate has no API, so its totals are updated by hand.
 - **New paper:** add a BibTeX entry with `abbr`, `pdf`, and `google_scholar_id`.
-- **CV:** replace `assets/pdf/Kyriakos_CV.pdf`.
+- **CV:** edit `_cv/cv.tex`, check it with `python bin/build_cv.py --watch`, and push. Write jobs, degrees and teaching with the `\cvjob`, `\cvteaching` and `\cvdegree` commands defined at the top of the file; other sections can use itemize lists and plain paragraphs. The PDF and the `/cv/` page both update, and "Last updated" shows the date of the last commit to `_cv/`. If `bin/cv_from_latex.py` meets something it can't put on the web page, the build fails and names the line. The web page links to Publications instead of repeating that section.
 
 ## Checks
 

@@ -19,6 +19,7 @@ on:
       - "_news/**"
       - "_projects/**"
       - "_bibliography/**"
+      - "_cv/**"
       - "_data/**"
       - "_pages/**"
       # Templates, partials, styles, plugins
@@ -51,6 +52,7 @@ on:
       - "_news/**"
       - "_projects/**"
       - "_bibliography/**"
+      - "_cv/**"
       - "_data/**"
       - "_pages/**"
       - "_layouts/**"
@@ -86,6 +88,11 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
+        with:
+          # Full history, without file contents, so the CV can be dated by
+          # the last commit that changed _cv/ (see "Date the CV").
+          fetch-depth: 0
+          filter: blob:none
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
@@ -96,6 +103,37 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
+      - name: Date the CV 📅
+        # \today in the PDF and "Last updated" on /cv/ show when the CV last
+        # changed, not when the site was last built.
+        id: cv-date
+        run: |
+          epoch=$(git log -1 --format=%ct -- _cv)
+          echo "epoch=$epoch" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u -d "@$epoch" +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Restore the CV PDF 📄
+        # Compiling takes about a minute, most of it downloading TeX Live, so
+        # reuse the last PDF until _cv/ or the build script changes. Bump the
+        # v1 to force a rebuild.
+        id: cv-pdf
+        uses: actions/cache@v6
+        with:
+          path: assets/pdf/Kyriakos_CV.pdf
+          key: cv-pdf-v1-${{ hashFiles('_cv/**', 'bin/build_cv.py') }}
+      - name: Compile the CV PDF 📄
+        # The same command as a local build, in the same TeX Live image.
+        if: steps.cv-pdf.outputs.cache-hit != 'true'
+        run: python bin/build_cv.py --engine docker --pdf-only
+        env:
+          SOURCE_DATE_EPOCH: ${{ steps.cv-date.outputs.epoch }}
+          FORCE_SOURCE_DATE: "1"
+      - name: Generate the CV page 🧾
+        # Fails the build if cv.tex has something bin/cv_from_latex.py can't
+        # read. The PDF's hash goes on its link so browsers fetch a new one.
+        run: >-
+          python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json
+          --updated "${{ steps.cv-date.outputs.date }}"
+          --pdf-version "$(sha256sum assets/pdf/Kyriakos_CV.pdf | cut -c1-12)"
       - name: Install and Build 🔧
         # `pip install -r requirements.txt` uses the pinned constraints
         # in the repo so the build isn't at the mercy of whatever
@@ -126,6 +164,18 @@ jobs:
         # cross-page Bootstrap rules that no single page actually
         # used).
         run: node bin/inline-critical-css.mjs
+      - name: Upload the built site for review 🔍
+        # Pull requests only: download from the run's summary page to look at
+        # the pages a change produces. Fonts and videos left out for size.
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          retention-days: 7
+          path: |
+            _site
+            !_site/assets/fonts
+            !_site/assets/video
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         # Pinned to v4.8.0's commit SHA (not the floating v4 major tag)
