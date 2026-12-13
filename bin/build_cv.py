@@ -126,10 +126,20 @@ def compile_pdf(engine, image, verbose):
         if verbose:
             print(output)
         if code != 0:
+            if "I can't write on file" in output:
+                raise BuildError(
+                    f"Could not write {rel(PDF)}: close it in the program that has it open.\n"
+                    "Adobe Reader locks the PDFs it shows; SumatraPDF, a browser or VS Code don't."
+                )
             raise BuildError(f"LaTeX failed:\n{explain_failure(output)}")
         if engine == "pdflatex" and not re.search(r"Rerun to get|Label\(s\) may have changed", output):
             break
-    pages = re.search(r"Output written on \S+ \((\d+) pages?", output)
+    # latexmk prints nothing when the PDF is already up to date; the log has it.
+    log = CV_DIR / "cv.log"
+    log_text = log.read_text(errors="replace") if log.exists() else ""
+    pages = re.search(r"Output written on \S+ \((\d+) pages?", output) or re.search(
+        r"Output written on \S+ \((\d+) pages?", log_text
+    )
     return time.monotonic() - started, pages.group(1) if pages else "?"
 
 
