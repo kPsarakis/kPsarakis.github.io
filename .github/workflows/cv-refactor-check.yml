@@ -1,0 +1,69 @@
+# TEMPORARY: proves that rewriting cv.tex with \cvjob & co. (c4a504b) left
+# the PDF unchanged compared to the original source (3f9fc6c). Delete before
+# merging.
+name: CV refactor check (temporary)
+
+on:
+  push:
+    branches:
+      - feat/cv-from-latex
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Extract both versions
+        run: |
+          mkdir -p cmp/before cmp/after
+          git show 3f9fc6c:_cv/cv.tex > cmp/before/cv.tex
+          git show c4a504b:_cv/cv.tex > cmp/after/cv.tex
+      - name: Compile the original
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: cv.tex
+          working_directory: cmp/before
+        env:
+          SOURCE_DATE_EPOCH: "1765584000"
+          FORCE_SOURCE_DATE: "1"
+      - name: Compile the rewrite
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: cv.tex
+          working_directory: cmp/after
+        env:
+          SOURCE_DATE_EPOCH: "1765584000"
+          FORCE_SOURCE_DATE: "1"
+      - name: Compare every page
+        run: |
+          sudo apt-get install -y -qq poppler-utils imagemagick > /dev/null
+          cd cmp
+          if cmp -s before/cv.pdf after/cv.pdf; then echo "PDFs are byte-identical"; else echo "PDF bytes differ; comparing pixels"; fi
+          pdftoppm -r 110 -png before/cv.pdf before/page
+          pdftoppm -r 110 -png after/cv.pdf after/page
+          nb=$(ls before/page-*.png | wc -l); na=$(ls after/page-*.png | wc -l)
+          echo "pages: original $nb, rewrite $na"
+          fail=0
+          [ "$nb" = "$na" ] || fail=1
+          for f in before/page-*.png; do
+            g="after/$(basename "$f")"
+            n=$(compare -metric AE "$f" "$g" "diff-$(basename "$f")" 2>&1 || true)
+            echo "$(basename "$f"): $n differing pixels"
+            [ "$n" = "0" ] || fail=1
+          done
+          exit $fail
+      - name: Upload both PDFs and any diffs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cv-compare
+          retention-days: 3
+          path: |
+            cmp/before/cv.pdf
+            cmp/after/cv.pdf
+            cmp/diff-*.png
