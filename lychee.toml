@@ -3,8 +3,8 @@
 # to fail only on links that are actually broken, not on sites that are slow,
 # rate-limit, or block bots.
 
-# Some sites (e.g. snowflake.com) answer 403 to curl's or lychee's own user
-# agent but serve browsers normally.
+# Some sites answer 403 to curl's or lychee's own user agent but serve
+# browsers normally.
 user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 # 429 and 503 mean "try again later", and a timeout means no answer at all;
@@ -18,6 +18,8 @@ exclude = [
   # Block all automated requests, so they can't be checked.
   'linkedin\.com',
   'reddit\.com',
+  # Answers 403 to requests from GitHub's servers whatever the user agent.
+  'snowflake\.com',
   # Links built with Liquid ({{ ... }} or {% ... %}) only exist in the built
   # site, which broken-links-site.yml checks.
   '\{\{|\{%|%7B%7B|%7B%25',
