@@ -37,9 +37,9 @@ python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json
 bundle exec jekyll serve --livereload
 ```
 
-Rerun `cv_from_latex.py` after editing `_cv/cv.tex` (Docker runs it on start). The CV PDF is only compiled in CI; to build it locally, run `latexmk -pdf cv.tex` in `_cv/` with a TeX Live install.
-
 For the pre-commit hook (Prettier and ESLint on staged files), also run `npm ci` once.
+
+Rerun `cv_from_latex.py` after editing `_cv/cv.tex` (Docker runs it on start). The CV PDF is only compiled in CI; to build it locally, run `latexmk -pdf cv.tex` in `_cv/` with a TeX Live install.
 
 ## Deployment
 
