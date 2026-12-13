@@ -43,7 +43,7 @@ For the pre-commit hook (Prettier and ESLint on staged files), also run `npm ci`
 
 `python bin/build_cv.py` compiles `_cv/cv.tex` into `_cv/cv.pdf`, copies it to `assets/pdf/Kyriakos_CV.pdf` and regenerates the `/cv/` page data, so a running local site shows both. With `--watch` it rebuilds on every save of a file in `_cv/`; keep the PDF open in a viewer that reloads changed files, such as SumatraPDF or VS Code. Adobe Reader locks the file and makes rebuilds fail.
 
-It uses an installed TeX Live or MiKTeX if there is one, and otherwise Docker with the TeX Live image the deploy workflow uses (Docker Desktop must be running; the first build downloads about 2.4 GB). LaTeX errors are printed with their line in `cv.tex`; `--verbose` shows LaTeX's full output.
+It uses an installed TeX Live or MiKTeX if there is one, and otherwise Docker with TeX Live's official image, `texlive/texlive`, which the deploy workflow uses too (Docker Desktop must be running; the first build downloads about 2.7 GB). LaTeX errors are printed with their line in `cv.tex`; `--verbose` shows LaTeX's full output.
 
 ## Deployment
 

@@ -11,9 +11,9 @@ a running `jekyll serve` or `docker compose up` shows the new PDF and page.
 It compiles with the first of these it finds:
 
   - latexmk or pdflatex from an installed TeX Live or MiKTeX;
-  - Docker, with the TeX Live image the deploy workflow uses. The first run
-    downloads that image (about 2.4 GB compressed). Docker Desktop must be
-    running.
+  - Docker, with the TeX Live project's own image (texlive/texlive, full
+    scheme), which the deploy workflow uses too. The first run downloads it
+    (about 2.7 GB, from Docker Hub). Docker Desktop must be running.
 
 --engine picks one explicitly. The deploy workflow runs
 `build_cv.py --engine docker --pdf-only`, so a local build is the same build.
@@ -38,9 +38,10 @@ SITE_PDF = ROOT / "assets" / "pdf" / "Kyriakos_CV.pdf"
 PAGE_DATA = ROOT / "_data" / "cv_tex.json"
 PARSER = ROOT / "bin" / "cv_from_latex.py"
 
-# The image xu-cheng/latex-action uses by default: TeX Live's full scheme.
-IMAGE = "ghcr.io/xu-cheng/texlive-alpine:latest"
-# The flags xu-cheng/latex-action passes, so errors look the same everywhere.
+# The TeX Live project's official image, full scheme. Docker Hub serves it
+# through a CDN; ghcr.io images can download very slowly outside GitHub.
+IMAGE = "texlive/texlive:latest"
+# Stop at the first error, and print it with its file and line.
 FLAGS = ["-file-line-error", "-halt-on-error", "-interaction=nonstopmode"]
 WATCHED = {".tex", ".bib", ".cls", ".sty"}
 
@@ -66,7 +67,7 @@ def pick_engine(requested):
         return "docker"
     raise BuildError(
         "No way to compile LaTeX found. Either start Docker Desktop (the first\n"
-        "build then downloads a TeX Live image, about 2.4 GB), or install\n"
+        "build then downloads a TeX Live image, about 2.7 GB), or install\n"
         "TeX Live (https://tug.org/texlive/) or MiKTeX (https://miktex.org/)."
     )
 
@@ -75,7 +76,7 @@ def prepare_docker(image):
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         raise BuildError("Docker is installed but not running: start Docker Desktop and retry.")
     if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode != 0:
-        print(f"Downloading {image} (about 2.4 GB, first build only)...", flush=True)
+        print(f"Downloading {image} (about 2.7 GB, first build only)...", flush=True)
         if subprocess.run(["docker", "pull", image]).returncode != 0:
             raise BuildError(f"Could not download {image}.")
 
@@ -197,11 +198,11 @@ def main():
 
     try:
         engine = pick_engine(args.engine)
+        print(f"Compiling with {engine}" + (f" ({args.image})." if engine == "docker" else "."))
         if engine == "docker":
             prepare_docker(args.image)
     except BuildError as e:
         sys.exit(str(e))
-    print(f"Compiling with {engine}.", flush=True)
 
     ok = build(args, engine)
     if not args.watch:
