@@ -847,29 +847,16 @@ article :is(h2, h3) {
 /* -----------------------------------------------------------------------------
  * 17. CV download button
  *
- * The .cv-embed-download anchor on /cv currently uses the bare
- * Bootstrap .btn class (color shifts in light/dark already wired
- * via _pages/cv.md). Modernize: theme-color border at rest,
- * theme-color fill on hover with bg-color text, soft shadow,
- * gentle press scale.
+ * The "Download PDF" button on /cv/ (_pages/cv.md).
  *
- * Specificity matches _pages/cv.md's existing .cv-embed-download
- * (0,0,1,0) — modern.scss is loaded last so source order wins.
+ * Rest: outline look. Transparent bg, theme-color border at 60% alpha,
+ * theme-color text (hover-color in dark mode).
+ *
+ * Hover: filled. Theme-color bg with bg-color text in light mode,
+ * hover-color bg with hover-text-color text in dark mode.
  * ---------------------------------------------------------------------------*/
-
-/*
- * CV download button.
- *
- * Rest: outline look — transparent bg, theme-color border at
- * 60% alpha (subtle outline), text color set per-mode in cv.md
- * (theme-color in light, hover-color in dark).
- *
- * Hover: filled — theme-color bg in light mode, hover-color bg
- * in dark mode, white-ish text inverted via cv.md's :hover
- * rule (--global-bg-color in light, --global-hover-text-color
- * in dark).
- */
-.cv-embed-download {
+.cv-download {
+  color: var(--global-theme-color);
   background-color: transparent;
   border: 1px solid color-mix(in srgb, var(--global-theme-color) 60%, transparent);
   padding: 0.4rem 1rem;
@@ -887,7 +874,8 @@ article :is(h2, h3) {
     box-shadow 180ms ease;
 }
 
-.cv-embed-download:hover {
+.cv-download:hover {
+  color: var(--global-bg-color);
   background-color: var(--global-theme-color);
   border-color: var(--global-theme-color);
   box-shadow:
@@ -895,18 +883,17 @@ article :is(h2, h3) {
     0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.cv-embed-download:active {
+.cv-download:active {
   transform: scale(0.97);
 }
 
-/* Dark mode: outline border uses hover-color (matches the
- * brighter text color for that mode), and hover fills with
- * hover-color. */
-html[data-theme="dark"] .cv-embed-download {
+html[data-theme="dark"] .cv-download {
+  color: var(--global-hover-color);
   border-color: color-mix(in srgb, var(--global-hover-color) 60%, transparent);
 }
 
-html[data-theme="dark"] .cv-embed-download:hover {
+html[data-theme="dark"] .cv-download:hover {
+  color: var(--global-hover-text-color);
   background-color: var(--global-hover-color);
   border-color: var(--global-hover-color);
 }

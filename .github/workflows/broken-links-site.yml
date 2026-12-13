@@ -38,10 +38,12 @@ jobs:
           python-version: "3.13"
           cache: "pip"
       # Same build as deploy.yml, minus the CSS post-processing, which
-      # doesn't change any links.
+      # doesn't change any links, and minus compiling the CV PDF, which is
+      # excluded from the check below.
       - name: Install and Build 🔧
         run: |
           pip install -r requirements.txt
+          python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Link Checker 🔗
@@ -49,5 +51,9 @@ jobs:
         with:
           fail: true
           # Only check local links. --root-dir resolves root-relative links
-          # like /assets/... against the built site.
-          args: --offline --root-dir '${{ github.workspace }}/_site' --verbose --no-progress '_site/**/*.html'
+          # like /assets/... against the built site. The CV PDF is compiled
+          # only in deploy.yml, so it doesn't exist in this build.
+          args: >-
+            --offline --root-dir '${{ github.workspace }}/_site'
+            --exclude 'assets/pdf/Kyriakos_CV\.pdf'
+            --verbose --no-progress '_site/**/*.html'
