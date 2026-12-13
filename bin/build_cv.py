@@ -43,6 +43,9 @@ PARSER = ROOT / "bin" / "cv_from_latex.py"
 IMAGE = "texlive/texlive:latest"
 # Stop at the first error, and print it with its file and line.
 FLAGS = ["-file-line-error", "-halt-on-error", "-interaction=nonstopmode"]
+# -g: always compile. Without it, latexmk skips a document whose last build
+# failed until its source changes, e.g. after a PDF viewer locked the output.
+LATEXMK_FLAGS = ["-pdf", "-g"]
 WATCHED = {".tex", ".bib", ".cls", ".sty"}
 
 
@@ -112,9 +115,9 @@ def explain_failure(output):
 def compile_pdf(engine, image, verbose):
     if engine == "docker":
         prefix = docker_cmd(image)
-        runs = [[*prefix, "latexmk", "-pdf", *FLAGS, TEX]]
+        runs = [[*prefix, "latexmk", *LATEXMK_FLAGS, *FLAGS, TEX]]
     elif engine == "latexmk":
-        runs = [[shutil.which("latexmk") or "latexmk", "-pdf", *FLAGS, TEX]]
+        runs = [[shutil.which("latexmk") or "latexmk", *LATEXMK_FLAGS, *FLAGS, TEX]]
     else:
         # pdflatex without latexmk: rerun while LaTeX asks for it, at most 3 times.
         runs = [[shutil.which("pdflatex") or "pdflatex", *FLAGS, TEX]] * 3
@@ -126,10 +129,20 @@ def compile_pdf(engine, image, verbose):
         if verbose:
             print(output)
         if code != 0:
+            if "I can't write on file" in output:
+                raise BuildError(
+                    f"Could not write {rel(PDF)}: close it in the program that has it open.\n"
+                    "Adobe Reader locks the PDFs it shows; SumatraPDF, a browser or VS Code don't."
+                )
             raise BuildError(f"LaTeX failed:\n{explain_failure(output)}")
         if engine == "pdflatex" and not re.search(r"Rerun to get|Label\(s\) may have changed", output):
             break
-    pages = re.search(r"Output written on \S+ \((\d+) pages?", output)
+    # latexmk prints nothing when the PDF is already up to date; the log has it.
+    log = CV_DIR / "cv.log"
+    log_text = log.read_text(errors="replace") if log.exists() else ""
+    pages = re.search(r"Output written on \S+ \((\d+) pages?", output) or re.search(
+        r"Output written on \S+ \((\d+) pages?", log_text
+    )
     return time.monotonic() - started, pages.group(1) if pages else "?"
 
 

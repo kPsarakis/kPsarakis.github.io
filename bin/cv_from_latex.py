@@ -12,7 +12,7 @@ Between \begin{document} and \end{document} it reads:
   - \section{...} and \subsection{...};
   - the entry commands defined in cv.tex: \cvjob and \cvteaching
     (title, dates, organisation, place, \item list) and \cvdegree (the same
-    four fields, then \cvtopic, \cvthesis and \cvadvisor rows);
+    four fields, then \cvtopic, \cvthesis, \cvdefense and \cvadvisor rows);
   - itemize lists, nested at most two deep, and plain paragraphs;
   - \cvheader, \pagestyle, \vspace, \newpage, \vfill and \center, which are
     layout or are shown elsewhere on the site, and are skipped.
@@ -363,12 +363,16 @@ def parse_degree_rows(tex, doc, base):
             url, _ = src.read_arg()
             title, at = src.read_arg()
             rows.append({"label": "Thesis", "html": f'<a href="{link(url)}">“{to_html(title, doc, at)}”</a>'})
+        elif name == "cvdefense":
+            src.read_command()
+            text, at = src.read_arg()
+            rows.append({"label": "Defended", "html": to_html(text, doc, at)})
         elif name == "cvadvisor":
             src.read_command()
             text, at = src.read_arg()
             rows.append({"label": "Advisor", "html": to_html(text, doc, at)})
         else:
-            src.fail("a \\cvdegree may only contain \\cvtopic, \\cvthesis and \\cvadvisor")
+            src.fail("a \\cvdegree may only contain \\cvtopic, \\cvthesis, \\cvdefense and \\cvadvisor")
     return rows
 
 
