@@ -237,9 +237,14 @@ ul.task-list input[type="checkbox"] {
     border: 2px solid var(--global-divider-color);
   }
 
-  // Hide the full-size profile block on mobile
+  // The header shows the small photo on mobile: hide the large one, but
+  // keep the info lines (role, PhD) under it visible.
   .profile {
-    display: none;
+    margin-left: 0;
+
+    figure {
+      display: none;
+    }
   }
 }
 
@@ -250,6 +255,11 @@ ul.task-list input[type="checkbox"] {
     margin-bottom: 5px;
     margin-top: 5px;
     font-family: monospace;
+
+    // On mobile the lines sit above the text instead of beside it.
+    @media (max-width: 575px) {
+      margin-bottom: 1rem;
+    }
 
     p {
       display: inline-block;

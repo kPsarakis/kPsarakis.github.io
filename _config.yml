@@ -62,7 +62,7 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: assets/img/kyriakos.webp # The site-wide (default for all links) Open Graph preview image
+og_image: assets/img/kyriakos-og.jpg # The site-wide (default for all links) Open Graph preview image. JPEG: not every platform shows WebP previews.
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -252,12 +252,14 @@ sass:
 #
 # Excludes:
 #   robots.txt               — preserve comments/whitespace for crawlers.
+#   .well-known/security.txt — RFC 9116 needs one field per line; the HTML
+#                              compressor joined them into one comment line.
 #   assets/js/search/*.js    — already pre-minified ninja-keys bundle;
 #                              re-running terser on it is pointless and
 #                              occasionally breaks source-map references.
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  exclude: ["robots.txt", ".well-known/security.txt", "assets/js/search/*.js"]
   # NOTE: `uglifier_args: { harmony: true }` used to live here. It was a
   # uglifier-specific toggle that enabled ES6 parsing; jekyll-minifier
   # 0.2.x actually delegates to terser, which handles ES2015+ natively

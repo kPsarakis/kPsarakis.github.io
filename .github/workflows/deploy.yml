@@ -172,6 +172,8 @@ jobs:
         with:
           name: site
           retention-days: 7
+          # Keep _site/.well-known (security.txt), skipped by default.
+          include-hidden-files: true
           path: |
             _site
             !_site/assets/fonts
