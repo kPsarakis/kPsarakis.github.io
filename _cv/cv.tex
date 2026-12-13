@@ -1,0 +1,425 @@
+\documentclass[a4paper,10pt]{article}
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES
+%----------------------------------------------------------------------------------------
+\usepackage{url}
+\usepackage{parskip}
+
+%other packages for formatting
+\RequirePackage{color}
+\usepackage{sectsty}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[scale=0.9]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+%custom \section
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{booktabs}
+
+\usepackage{letltxmacro,xparse}
+
+\definecolor{linkcolour}{HTML}{C77012}
+\definecolor{sectioncolour}{HTML}{1269C7}
+%CV Sections inspired by:
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\Large\raggedright\color{sectioncolour}\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\raggedright\color{sectioncolour}\bfseries}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+\titlespacing{\subsection}{0pt}{10pt}{10pt}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+
+%for social icons
+\usepackage{fontawesome5}
+
+%debug page outer frames
+%\usepackage{showframe}
+
+%----------------------------------------------------------------------------------------
+%	BEGIN DOCUMENT
+%----------------------------------------------------------------------------------------
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+%	TITLE
+%----------------------------------------------------------------------------------------
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{\textcolor{sectioncolour}{\textbf{Kyriakos Psarakis}}} \\[7.5pt]
+\href{https://github.com/kPsarakis}{\raisebox{-0.05\height}\faGithub\ kPsarakis} \ $|$ \
+\href{https://linkedin.com/in/kyriakos-psarakis-699843147}{\raisebox{-0.05\height}\faLinkedin\ kPsarakis} \ $|$ \
+\href{https://kpsarakis.com}{\raisebox{-0.05\height}\faGlobe \ kpsarakis.com} \ $|$ \
+\href{mailto:kpsarakis94@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ kpsarakis94@gmail.com} \ $|$
+\raisebox{-0.05\height}\faMapPin \ Berlin, Germany
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	EMPLOYMENT
+%----------------------------------------------------------------------------------------
+
+\section{Employment}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+
+\textbf{Software Engineer} & \hfill Dec 2026 - Present \\[3.75pt] \textit{Snowflake Inc.} & \hfill \textit{Berlin, Germany}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Part of the Streaming Transformations team.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+
+\textbf{Software Engineer} & \hfill Nov 2025 - Nov 2026 \\[3.75pt] \textit{Ververica GmbH} & \hfill \textit{Remote}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Part of the \href{https://www.ververica.com/}{Ververica} Platform Team, contributing to scalable and developer-friendly stream processing infrastructure powering real-time data platforms.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+
+\textbf{Postdoctoral Researcher} & \hfill Apr 2025 - Nov 2025 \\[3.75pt] \textit{Delft University of Technology, Data Intensive Systems Group} & \hfill \textit{Delft, Netherlands}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Worked on the Styx/Stateflow project, designing and implementing a distributed streaming engine with support for high-performance serializable transactions.
+    \item Researched programming abstractions and execution models for stateful, exactly-once cloud applications.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+
+
+\textbf{Research Intern} & \hfill Jun 2023 - Sept 2023 \\[3.75pt] \textit{Huawei Technologies Research \& Development (UK) Ltd} & \hfill \textit{Edinburgh, United Kingdom}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Implementing query optimization techniques within an MPP database, predominantly regarding join order.
+    \item The new query optimizer has been merged into production in Huawei Cloud.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Research Engineer} & \hfill Apr 2020 - Dec 2020 \\[3.75pt] \textit{Delft University of Technology, Web Information Systems Group} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Implemented the scalable schema-matching system used in the \href{https://delftdata.github.io/valentine/}{Valentine publications}.
+    \item Design and development of a benchmark that evaluated the efficiency and consistency
+(on a large scale) of distributed microservices developed by the student teams of the
+Web-Scale Data Management course.
+    \item Developed the \href{https://github.com/OpertusMundi/profile}{Data Profiling service} of the \href{https://topio.market/}{Topio market platform}. Alongside assisting in developing two Python libraries for geospatial data profiling.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Research Intern} & \hfill Nov 2019 - Jul 2020 \\[3.75pt] \textit{ING Group, Global Analytics and Tech Infra} & \hfill \textit{Amsterdam, Netherlands}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Designed, developed, and integrated a scalable data discovery system that worked within the company’s data governance pipeline, assisting with providing recommendations about related data assets.
+\end{itemize}} \\
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Teaching Assistant} & \hfill Sep 2019 - Apr 2020 \\[3.75pt] \textit{Delft University of Technology, Department of Software Technology} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Assisting in the labs of the course Big Data Processing in TU Delft’s bachelor's program. The labs had programming assignments in Bash, functional programming with Scala, Apache Spark, and Apache Flink.
+    \item Designed and implemented part of the lab assignments of the MOOC “Taming Big Data Streams: Real-time Data Processing at Scale”, which included a complete introduction to Apache Flink.
+\end{itemize}}\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Ph.D. in Database Systems \textit{(cum laude)}} & \hfill Jan 2021 - Apr 2025 \\[3.75pt]
+\textit{Delft University of Technology} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{\textbf{Topic:} Worked at the intersection of stream processing and serverless computing, creating a novel transactional dataflow system, called Styx, with a programming model that allows users to write complex, distributed stateful serverless functions (SFaaS) free of concurrency or machine failure considerations.} \\
+\addlinespace[2pt] % ← clean spacing
+\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://doi.org/10.4233/uuid:837e043a-c6e3-4f87-a9b1-a59a9ade65f7}{``Democratizing Scalable Cloud Applications: Transactional Stateful Functions on Streaming Dataflows''}} \\[3.75pt]
+\textbf{Advisor:} Asterios Katsifodimos \\
+\end{tabularx}
+
+
+\vspace{10pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{M.Sc. in Computer Science} & \hfill Sep 2018 - Dec 2020 \\[3.75pt] \textit{Delft University of Technology} & \hfill \textit{Delft, Netherlands}  \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://repository.tudelft.nl/islandora/object/uuid:f4ebeda3-6465-49da-813b-f1e6e0820c60}{``Holistic Schema Matching at Scale''}} \\[3.75pt]
+{\textbf{Advisor:} Asterios Katsifodimos}
+\end{tabularx}
+
+\vspace{10pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Diploma (M.Eng.) in Electrical and Computer Engineering} & \hfill Sep 2012 - Dec 2017 \\[3.75pt] \textit{Technical University of Crete} & \hfill \textit{Chania, Greece} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://dias.library.tuc.gr/view/70474}{``Outlier Detection Using Spark Streaming''}} \\[3.75pt]
+{\textbf{Advisor:} Antonios Deligiannakis}\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	TECHNICAL SKILLS
+%----------------------------------------------------------------------------------------
+\section{Technical Skills}
+\begin{itemize}[label=$\circ$]
+    \item Programming Languages:
+    \begin{itemize}[label=$-$]
+        \item Expert: Python
+        \item Proficient: C/C++, Java
+        \item Familiar: Scala, Go, Rust, JavaScript
+    \end{itemize}
+    \item Big Data Processing Frameworks: Apache Flink, Apache Storm, Apache Spark, Apache Hadoop.
+    \item Tools: Docker, Kubernetes, GIT.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	AWARDS
+%----------------------------------------------------------------------------------------
+
+\section{Awards}
+
+\begin{itemize}[label=$\circ$]
+    \item 2026 My PhD dissertation was awarded cum laude, top 5\% of TU Delft PhDs  (highest honor at TU Delft)
+    \item 2023 EDBT Best Demonstration Award for "Topio Marketplace: Search and Discovery of Geospatial Data"
+    \item 2021 ACM DEBS Best Paper Award for "Distributed Transactions on Serverless Stateful Functions"
+\end{itemize}
+
+
+%----------------------------------------------------------------------------------------
+%	LANGUAGES
+%----------------------------------------------------------------------------------------
+
+% \vspace{-2.5mm}
+
+\section{Languages}
+
+Greek (native speaker), English (full professional proficiency), German (elementary proficiency).
+
+%----------------------------------------------------------------------------------------
+%	SOFTWARE
+%----------------------------------------------------------------------------------------
+
+\section{Software}
+
+\begin{itemize}[label=$\circ$]
+    \item \textbf{\href{https://github.com/delftdata/styx}{Styx: Transactional Stateful Functions on Streaming Dataflows }}
+    \begin{itemize}[label=--]
+        \item Styx is a distributed system that serves stateful functions. It provides exactly-once processing semantics, seamless fault-tolerance, serializable transactional guarantees, and an intuitive Python API. In our publication, we showed that Styx outperforms the SotA by at least an order of magnitude.
+        \item Contributions: Led the system implementation and publication.
+    \end{itemize}
+    \item \textbf{\href{https://github.com/delftdata/stateflow}{Stateflow -- Object Oriented Code to Distributed Stateful Dataflows}}
+    \begin{itemize}[label=--]
+        \item StateFlow is a framework that compiles object-oriented Python code to distributed stateful dataflows. These dataflows can be executed on different target systems (i.e., PyFlink, Apache Beam, Flink Statefun, AWS Lambda, and Stateflow engine).
+        \item Contributions: Guided and assisted in the implementation of the compiler. Created the custom Stateflow engine, improving the compiled code performance by an order of magnitude.
+    \end{itemize}
+    \item \textbf{\href{https://github.com/delftdata/valentine}{Valentine: (Schema-) Matching DataFrames Made Easy}}
+    \begin{itemize}[label=--]
+        \item A Python package for capturing potential relationships among columns of different tabular datasets, which are given in the form of pandas DataFrames.
+        \item Contributions: Led the design and development of the package and am currently the primary maintainer.
+    \end{itemize}
+    \item \textbf{\href{https://github.com/OpertusMundi/profile}{Topio Market Profiler}}
+        \begin{itemize}[label=--]
+        \item A data profiling service that scrutinizes the data assets and calculates statistics or informative summaries over them, thus offering extensive and objective indicators for assessing data assets in terms of business value, fitness for purpose, and quality.
+        \item Contributions: Implementation of the service in Flask and maintained \href{https://github.com/OpertusMundi/geovaex}{GeoVaex} and \href{https://github.com/OpertusMundi/BigDataVoyant}{BigDataVoyant}, the two Python packages of the project required for large-scale geospatial data profiling.
+    \end{itemize}
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%	TEACHING
+%----------------------------------------------------------------------------------------
+
+\section{Teaching}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{Delft University of technology} & \hfill Sep 2019 - Oct 2025 \\[3.75pt] \textbf{Faculty of Electrical Engineering, Mathematics and Computer Science}  & \hfill \textit{Delft, Netherlands} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+    \item Spring 2020 - 2025: IN4331: Web-scale Data Management, Head Teaching Assistant, Master's level.
+    \item Spring 2020 - 2021: Taming Big Data Streams: Real-time Data Processing at Scale, Head Teaching Assistant, MOOC.
+    \item Fall 2019: CSE2520: Big Data Processing, Teaching Assistant, Bachelor level.
+\end{itemize}}\\
+\end{tabularx}
+
+%----------------------------------------------------------------------------------------
+%	STUDENT SUPERVISION
+%----------------------------------------------------------------------------------------
+
+\section{Master Student Theses Supervision}
+\begin{itemize}[label=--]
+    \item Alexandros Dimakos ('26) \href{https://resolver.tudelft.nl/uuid:8f3920ee-1447-4a23-8216-afc3d7c35390}{"Compiling Imperative Object-Oriented Programs into Stateful Serverless Workflows"}
+    \item Smruti Kshirsagar ('25) \href{https://resolver.tudelft.nl/uuid:60d4f13b-19d7-4f3e-9477-75566477d7df}{"Global-State Querying in Stream Processing using Snapshots (H-Styx)"}
+    \item Mitali Patil ('25) \href{https://resolver.tudelft.nl/uuid:b63c5f60-53b7-41db-9807-3bc5650f9ebd}{"Live Global State Queries in Stream Processing"}
+    \item Theodoros Veneti ('23) \href{https://repository.tudelft.nl/islandora/object/uuid%3A5d602f53-1fb3-41a0-81dd-28ffd0d20787}{"Online state migration in modern stream processing engines"}
+    \item Wouter van Lil ('23) \href{https://repository.tudelft.nl/islandora/object/uuid%3A68eef74c-7a32-4e43-8d41-778d7ea575c2}{"Consistency in Stateful FaaS Platforms"}
+    \item Marcus Schutte ('23) \href{https://repository.tudelft.nl/islandora/object/uuid%3A1d6d9c85-6a0e-4208-9605-09f5d292ac2a}{"Minimizing aborts in an epoch-based transaction protocol for deterministic databases"}
+    \item Nikos Gavalas ('23) \href{https://repository.tudelft.nl/islandora/object/uuid%3Acd55a655-6445-4f38-b5c5-35b9094a62c4}{"Incremental Snapshotting in Transactional Dataflow SFaaS Systems"}
+    \item Martijn Comans ('23) \href{https://repository.tudelft.nl/islandora/object/uuid\%3A81909c05-72d1-4251-b183-aac8046dac64?collection=education}{"Benchmarking Stateful Serverless Functions"}
+    \item Konstantinos Chronas ('23) \href{https://repository.tudelft.nl/islandora/object/uuid\%3A7ff34c5d-dea6-42ce-a501-8148d079f3a1?collection=education}{"Generating Labeled Datasets for Schema Matching"}
+    \item Alex Walker ('22) \href{https://repository.tudelft.nl/islandora/object/uuid:ec6c45d7-ea0b-4a80-ae5f-dcb34e651e0e}{"Distributed Dataflow Transactions"}
+    \item Wouter Zorgdrager ('21) \href{https://repository.tudelft.nl/islandora/object/uuid\%3A876a7a53-8afd-49e2-8d95-af00aab5cfc4}{"Anyone Can Cloud: Democratizing Cloud Application Programming"}
+    \item Martijn de Heus ('21)  \href{https://repository.tudelft.nl/islandora/object/uuid\%3A25b6e54a-116a-444f-9cb7-693d595bb058}{"Distributed Transactions on SFaaS using Coordinator Functions"}
+\end{itemize}
+
+% \vspace{10pt}
+
+%----------------------------------------------------------------------------------------
+%	Service
+%----------------------------------------------------------------------------------------
+
+\section{Service}
+
+\subsection{Reviewer}
+\begin{itemize}[label=$\circ$]
+    \item \textbf{ACM WWW} (2025)
+    \item \textbf{Springer Cluster Computing Journal} (2025)
+    \item \textbf{VLDB (Shadow PC)} (2026)
+\end{itemize}
+
+\subsection{External Reviewer}
+
+\begin{itemize}[label=$\circ$]
+    \item \textbf{ACM SIGMOD} (2021, 2022, 2023)
+    \item \textbf{VLDB} (2021, 2022, 2023)
+    \item \textbf{IEEE ICDE} (2021, 2022, 2023, 2024)
+    \item \textbf{CIKM} (2024)
+\end{itemize}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+\section{Publications}
+\subsection{International Journals}
+\begin{itemize}[label=$\circ$]
+
+    \item \textbf{State Migration in Styx: Towards Serverless Transactional Functions} \\
+    \textbf{K. Psarakis}, G. Christodoulou, G. Siachamis, M. Fragkoulis, A. Katsifodimos. \\
+    In the VLDB Journal. (VLDBJ) 2026 \textbf{(CORE A*)}
+
+    \item \textbf{Transactions across serverless functions leveraging stateful dataflows} \\
+    M. de Heus, \textbf{K. Psarakis}, M. Fragkoulis, A. Katsifodimos. \\
+    In the Elsevier Information Systems Journal. \textbf{(CORE A*)}
+
+
+\end{itemize}
+\subsection{International Conferences}
+\begin{itemize}[label=$\circ$]
+
+    \item \textbf{Event Horizon: Asymmetric Dependencies for Fast Geo-Distributed Operations} \\
+    J. Arns, H. Ng, \textbf{K. Psarakis}, A. Katsifodimos, P. Carbone. \\
+    Conference on Innovative Data Systems Research (CIDR) 2026 \textbf{(CORE A)}
+
+    \item \textbf{Styx in Action: Transactional Cloud Applications Made Easy} \\
+    \textbf{K. Psarakis}, O. Mraz, G. Christodoulou, G. Siachamis, M. Fragkoulis, A. Katsifodimos. \\
+    In the Proceedings of the VLDB Endowment (PVLDB) 2025 (Demo Track) \textbf{(CORE A*)}
+
+    \item \textbf{Styx: Transactional Stateful Functions on Streaming Dataflows} \\
+    \textbf{K. Psarakis}, G. Christodoulou, G. Siachamis, M. Fragkoulis, A. Katsifodimos. \\
+    ACM Special Interest Group on Management of Data (SIGMOD) 2025 \textbf{(CORE A*)}
+
+    \item \textbf{Transactional Cloud Applications: Status Quo, Challenges, and Opportunities} \\
+    R. Laigner, G. Christodoulou, \textbf{K. Psarakis}, A. Katsifodimos, Y. Zhou. \\
+    ACM Special Interest Group on Management of Data (SIGMOD) 2025 (Tutorial) \textbf{(CORE A*)}
+
+    \item \textbf{Transactional Cloud Applications Go with the (Data)Flow} \\
+    \textbf{K. Psarakis}, G. Christodoulou, M. Fargkoulis, A. Katsifodimos. \\
+    Conference on Innovative Data Systems Research (CIDR) 2025 \textbf{(CORE A)}
+
+    \item \textbf{Stateful Entities: Object-oriented Cloud Applications as Distributed Dataflows} \\
+    \textbf{K. Psarakis}, W. Zorgdrager, M. Fragkoulis, G. Salvaneschi, A. Katsifodimos. \\
+    International Conference on Extending Database Technology (EDBT) 2024 (Vision Paper) \textbf{(CORE A)}
+
+    \item \textbf{CheckMate: Evaluating Checkpointing Protocols for Streaming Dataflows} \\
+    G. Siachamis, \textbf{K. Psarakis}, M. Fragkoulis, A. van Deursen, P. Carbone, A. Katsifodimos. \\
+    IEEE International Conference on Data Engineering (ICDE) 2024 \textbf{(CORE A*)}
+
+    \item \textbf{Evaluating Stream Processing Autoscalers} \\
+    G. Siachamis, G. Christodoulou, \textbf{K. Psarakis}, M. Fragkoulis, A. van Deursen, A. Katsifodimos. \\
+    ACM Conference on Distributed and Event‐Based Systems (DEBS) 2024
+
+    \item \textbf{Adaptive Distributed Streaming Similarity Joins} \\
+    G. Siachamis, \textbf{K. Psarakis}, M. Fragkoulis, O. Papapetrou, A. van Deursen, A. Katsifodimos. \\
+    ACM Conference on Distributed and Event‐Based Systems (DEBS) 2023
+
+    \item \textbf{Topio: an Open-Source Web Platform for Trading Geospatial Data} \\
+    A. Ionescu, K. Patroumpas, \textbf{K. Psarakis}, G. Chatzigeorgakidis, D. Collarana, K. Barenscher, \\ D. Skoutas, A. Katsifodimos, S. Athanasiou. \\
+    International Conference on Web Engineering (ICWE) 2023
+
+    \item \textbf{Topio Marketplace: Search and Discovery of Geospatial Data} \\
+    A. Ionescu, A. Alexandridou, L. Ikonomou, \textbf{K. Psarakis}, K. Patroumpas, G. Chatzigeorgakidis, \\ D. Skoutas, S. Athanasiou, R. Hai, A. Katsifodimos. \\
+    International Conference on Extending Database Technology (EDBT) 2023 (Demo Track) \textbf{(CORE A)}
+
+    \item \textbf{Stateful Entities: Object-oriented Cloud Applications as Distributed Dataflows} \\
+    \textbf{K. Psarakis}, W. Zorgdrager, M. Fargkoulis, G. Salvaneschi, A. Katsifodimos. \\
+    Conference on Innovative Data Systems Research (CIDR) 2023 (Abstract) \textbf{(CORE A)}
+
+    \item \textbf{Valentine in Action: Matching Tabular Data at Scale} \\
+    C. Koutras, \textbf{K. Psarakis}, G. Siachamis, A. Ionescu, M. Fragkoulis, A. Bonifati, A. Katsifodimos. \\
+    In the Proceedings of the VLDB Endowment (PVLDB) 2021 (Demo Track) \textbf{(CORE A*)}
+
+    \item \textbf{Distributed Transactions on Serverless Stateful Functions} \\
+    M. de Heus, \textbf{K. Psarakis}, M. Fragkoulis, A. Katsifodimos. \\
+    ACM Conference on Distributed and Event‐Based Systems (DEBS) 2021
+
+    \item \textbf{Valentine: Evaluating matching techniques for dataset discovery} \\
+    C. Koutras, G. Siachamis, A. Ionescu, \textbf{K. Psarakis}, J. Brons, M. Fragkoulis, C. Lofi, A. Bonifati, A. Katsifodimos. \\
+    IEEE International Conference on Data Engineering (ICDE) 2021 \textbf{(CORE A*)}
+
+\end{itemize}
+\subsection{International Workshops}
+\begin{itemize}[label=$\circ$]
+
+    \item \textbf{Towards Evaluating Stream Processing Autoscalers} \\
+    G. Siachamis, J. Kanis, W. Koper, \textbf{K. Psarakis}, M. Fragkoulis, A. van Deursen, A. Katsifodimos. \\
+    International Workshop on Self-managing Database Systems (SMDB) 2023
+
+    \item \textbf{SiMa: Federating Data Silos using GNNs} \\
+    C. Koutras, R. Hai, \textbf{K. Psarakis}, M. Fragkoulis, A. Katsifodimos. \\
+    Table Representation Learning workshop (NeurIPS) 2022
+
+\end{itemize}
+
+
+% \vspace{-1.5mm}
+\vfill
+\center{\footnotesize Last updated: \today}
+
+\end{document}
