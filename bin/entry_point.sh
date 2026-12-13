@@ -33,8 +33,9 @@ ensure_bundle_install() {
 jekyll_pid=""
 
 generate_cv_page() {
-  # /cv/ is built from _cv/cv.tex; regenerate its data after editing the .tex.
-  # The PDF is only compiled in CI (see README.md).
+  # /cv/ is built from _cv/cv.tex. This only regenerates the page data; run
+  # `python bin/build_cv.py --watch` on the host to compile the PDF and keep
+  # both up to date while editing (see README.md).
   echo "Generating CV page data from _cv/cv.tex..."
   python3 bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json || echo "WARNING: CV page data not generated; /cv/ will be empty."
 }

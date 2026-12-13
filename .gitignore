@@ -11,7 +11,7 @@ assets/libs/
 node_modules/
 vendor
 .idea
-# Built from _cv/cv.tex by the deploy workflow; see README.md.
+# Built from _cv/cv.tex by bin/build_cv.py; see README.md.
 _data/cv_tex.json
 assets/pdf/Kyriakos_CV.pdf
 _cv/*.aux

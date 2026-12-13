@@ -112,25 +112,21 @@ jobs:
           echo "epoch=$epoch" >> "$GITHUB_OUTPUT"
           echo "date=$(date -u -d "@$epoch" +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
       - name: Restore the CV PDF 📄
-        # Compiling takes a minute or two, so reuse the last PDF until a file
-        # in _cv/ changes. Bump the v1 to force a rebuild.
+        # Compiling takes about a minute, most of it downloading TeX Live, so
+        # reuse the last PDF until _cv/ or the build script changes. Bump the
+        # v1 to force a rebuild.
         id: cv-pdf
         uses: actions/cache@v6
         with:
           path: assets/pdf/Kyriakos_CV.pdf
-          key: cv-pdf-v1-${{ hashFiles('_cv/**') }}
+          key: cv-pdf-v1-${{ hashFiles('_cv/**', 'bin/build_cv.py') }}
       - name: Compile the CV PDF 📄
+        # The same command as a local build, in the same TeX Live image.
         if: steps.cv-pdf.outputs.cache-hit != 'true'
-        uses: xu-cheng/latex-action@v4
-        with:
-          root_file: cv.tex
-          working_directory: _cv
+        run: python bin/build_cv.py --engine docker --pdf-only
         env:
           SOURCE_DATE_EPOCH: ${{ steps.cv-date.outputs.epoch }}
           FORCE_SOURCE_DATE: "1"
-      - name: Place the CV PDF
-        if: steps.cv-pdf.outputs.cache-hit != 'true'
-        run: mkdir -p assets/pdf && cp _cv/cv.pdf assets/pdf/Kyriakos_CV.pdf
       - name: Generate the CV page 🧾
         # Fails the build if cv.tex has something bin/cv_from_latex.py can't
         # read. The PDF's hash goes on its link so browsers fetch a new one.

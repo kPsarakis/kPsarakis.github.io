@@ -4,8 +4,8 @@ r"""Turn the CV's LaTeX source into data for the website's /cv/ page.
     python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json \
         [--updated YYYY-MM-DD] [--pdf-version HASH]
 
-_pages/cv.html renders the JSON this writes (site.data.cv_tex). The deploy
-workflow runs it before `jekyll build`; the JSON is generated, not committed.
+_pages/cv.md renders the JSON this writes (site.data.cv_tex). The deploy
+workflow and bin/build_cv.py run it; the JSON is generated, not committed.
 
 Between \begin{document} and \end{document} it reads:
 
