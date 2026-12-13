@@ -358,6 +358,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    tag,
     video,
     website,
   ]
