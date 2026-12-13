@@ -245,10 +245,6 @@ ul.task-list input[type="checkbox"] {
     figure {
       display: none;
     }
-
-    .more-info {
-      margin-bottom: 1rem;
-    }
   }
 }
 
@@ -259,6 +255,11 @@ ul.task-list input[type="checkbox"] {
     margin-bottom: 5px;
     margin-top: 5px;
     font-family: monospace;
+
+    // On mobile the lines sit above the text instead of beside it.
+    @media (max-width: 575px) {
+      margin-bottom: 1rem;
+    }
 
     p {
       display: inline-block;
