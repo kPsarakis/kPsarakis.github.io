@@ -1,0 +1,44 @@
+# Link checker settings, read by lychee from the working directory: used by
+# the broken-links workflows and by local runs from the repo root. The goal is
+# to fail only on links that are actually broken, not on sites that are slow,
+# rate-limit, or block bots.
+
+# Some sites (e.g. snowflake.com) answer 403 to curl's or lychee's own user
+# agent but serve browsers normally.
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+# 429 and 503 mean "try again later", and a timeout means no answer at all;
+# none of them says the page is gone. A missing page (404/410), a dead domain,
+# or a refused connection still fails the check.
+accept = ["100..=103", "200..=299", "429", "503"]
+accept_timeouts = true
+
+exclude = [
+  'localhost',
+  # Block all automated requests, so they can't be checked.
+  'linkedin\.com',
+  'reddit\.com',
+  # Links built with Liquid ({{ ... }} or {% ... %}) only exist in the built
+  # site, which broken-links-site.yml checks.
+  '\{\{|\{%|%7B%7B|%7B%25',
+]
+
+# The al-folio template's docs, and pages made mostly of Liquid-built links.
+# `[/\\]` matches the path separator on both Linux and Windows.
+exclude_path = [
+  'CUSTOMIZE\.md',
+  'FAQ\.md',
+  'INSTALL\.md',
+  '_pages[/\\]404\.md',
+  '_pages[/\\]blog\.md',
+]
+
+# TU Delft's repository throttles bursts of requests with 503s and then stops
+# answering the client for a while, so check its links one at a time.
+[hosts."repository.tudelft.nl"]
+concurrency = 1
+request_interval = "1s"
+
+[hosts."resolver.tudelft.nl"]
+concurrency = 1
+request_interval = "1s"

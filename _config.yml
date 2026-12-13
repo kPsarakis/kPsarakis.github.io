@@ -200,6 +200,7 @@ exclude:
   # like .prettierrc/.gitattributes/.husky/, but these would otherwise
   # be copied into _site/ and served publicly).
   - eslint.config.mjs
+  - lychee.toml
   - migration-changes.md
   - requirements.txt
 keep_files:

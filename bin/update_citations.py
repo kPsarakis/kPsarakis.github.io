@@ -5,9 +5,11 @@ Script to fetch citation data and store it in _data/:
 - citation totals in total_citations.yml from Google Scholar, Scopus (needs the
   SCOPUS_API_KEY environment variable), and OpenAlex.
 ResearchGate has no API, so its totals are updated by hand.
-This script is designed to be run by a GitHub Action.
+The weekly GitHub Action runs this with --skip-scholar, because Scholar blocks
+GitHub's runners; run it locally without the flag to update Scholar too.
 """
 
+import argparse
 import os
 import sys
 import yaml
@@ -275,15 +277,21 @@ def update_openalex_totals():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Update the citation data in _data/.")
+    parser.add_argument(
+        "--skip-scholar",
+        action="store_true",
+        help="leave the Google Scholar data unchanged (Scholar blocks GitHub's runners)",
+    )
+    args = parser.parse_args()
+
     # Every source is attempted even if an earlier one fails, so one blocked
     # service doesn't hold back the others. Any failure still exits non-zero,
     # so the workflow run shows up as failed instead of passing silently.
     # Scholar goes last: it's the one that can hang, and the totals the
-    # others write are already saved if the workflow's timeout kills it.
-    results = [
-        update_scopus_totals(),
-        update_openalex_totals(),
-        get_scholar_citations() is not None,
-    ]
+    # others write are already saved if it has to be interrupted.
+    results = [update_scopus_totals(), update_openalex_totals()]
+    if not args.skip_scholar:
+        results.append(get_scholar_citations() is not None)
     if not all(results):
         sys.exit(1)

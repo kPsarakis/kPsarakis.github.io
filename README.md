@@ -50,7 +50,7 @@ The workflow only runs when a path that affects the built site changes. GitHub P
 
 ## Routine updates
 
-- **Citations:** the weekly `update_citation.yml` workflow refreshes the per-paper Google Scholar counts in `_data/citations.yml` and the Google Scholar, Scopus, and OpenAlex totals in `_data/total_citations.yml`, then redeploys the site. Scopus uses an Elsevier API key stored as the `SCOPUS_API_KEY` repository secret. ResearchGate has no API, so its totals are updated by hand. To run it locally: `pip install -r requirements.txt`, then `python bin/update_citations.py` (set `SCOPUS_API_KEY` to include Scopus).
+- **Citations:** the weekly `update_citation.yml` workflow refreshes the Scopus and OpenAlex totals in `_data/total_citations.yml`, then redeploys the site. Scopus uses an Elsevier API key stored as the `SCOPUS_API_KEY` repository secret. Google Scholar blocks GitHub's runners, so its per-paper counts in `_data/citations.yml` and its totals are updated by running the script locally: `pip install -r requirements.txt`, then `python bin/update_citations.py` (set `SCOPUS_API_KEY` to include Scopus). ResearchGate has no API, so its totals are updated by hand.
 - **New paper:** add a BibTeX entry with `abbr`, `pdf`, and `google_scholar_id`.
 - **CV:** replace `assets/pdf/Kyriakos_CV.pdf`.
 
