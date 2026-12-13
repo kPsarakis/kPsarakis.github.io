@@ -25,14 +25,14 @@
       menu.style.height = "";
     }
 
-    var seconds = parseFloat(getComputedStyle(menu).transitionDuration) || 0;
+    var wait = (parseFloat(getComputedStyle(menu).transitionDuration) || 0) * 1000 + 20;
     setTimeout(function () {
       menu.classList.remove("collapsing");
       menu.classList.add("collapse");
       menu.classList.toggle("show", open);
       menu.style.height = "";
       busy = false;
-    }, seconds * 1000 + 20);
+    }, wait);
   }
 
   toggler.addEventListener("click", function () {
