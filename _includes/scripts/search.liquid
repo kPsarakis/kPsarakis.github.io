@@ -45,11 +45,9 @@
       }
 
       window.openSearchModal = function () {
-        // Collapse navbarNav if expanded on mobile, via Bootstrap 5 Collapse API.
-        const navbarNav = document.getElementById('navbarNav');
-        if (navbarNav && navbarNav.classList.contains('show') && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
-          bootstrap.Collapse.getOrCreateInstance(navbarNav).hide();
-        }
+        // Close the mobile menu if it's open (navbar.js handles the click).
+        const openToggler = document.querySelector('.navbar-toggler[aria-expanded="true"]');
+        if (openToggler) openToggler.click();
         ensureNinjaKeys().then(function () { ninjaKeys.open(); });
       };
 

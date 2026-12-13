@@ -54,7 +54,15 @@
     {% include footer.liquid %}
 
     <!-- JavaScripts -->
-    {% include scripts/bootstrap.liquid %}
+    <script defer src="{{ '/assets/js/navbar.js' | relative_url | bust_file_cache }}"></script>
+    {% comment %}
+      Bootstrap's JavaScript is loaded only for the features that need it
+      (tooltips, the sidebar table of contents, pretty tables); no page
+      uses them today. The mobile menu runs on navbar.js.
+    {% endcomment %}
+    {% if site.enable_tooltips or page.toc.sidebar or page.pretty_table %}
+      {% include scripts/bootstrap.liquid %}
+    {% endif %}
     {% include scripts/masonry.liquid %}
     {% include scripts/mermaid.liquid %}
     {% include scripts/diff2html.liquid %}

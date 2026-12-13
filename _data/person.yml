@@ -1,0 +1,17 @@
+# Details about the site's owner for the structured data (schema.org
+# Person) that _includes/metadata.liquid adds to every page. Keys are
+# schema.org property names; values are written out as JSON. The image
+# is a path in the site; everything else is copied as is.
+image: assets/img/kyriakos.webp
+jobTitle: Software Engineer
+worksFor:
+  "@type": Organization
+  name: Snowflake
+  url: https://www.snowflake.com/
+alumniOf:
+  - "@type": CollegeOrUniversity
+    name: Delft University of Technology
+    url: https://www.tudelft.nl/en/
+  - "@type": CollegeOrUniversity
+    name: Technical University of Crete
+    url: https://www.tuc.gr/

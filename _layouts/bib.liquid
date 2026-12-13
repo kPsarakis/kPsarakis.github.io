@@ -132,6 +132,12 @@
           <span>PDF</span>
         </a>
       {% endif %}
+      {% if entry.doi %}
+        <a href="https://doi.org/{{ entry.doi }}" class="pub-btn pub-btn-doi" aria-label="DOI {{ entry.doi }}">
+          <i class="ai ai-doi" aria-hidden="true"></i>
+          <span>DOI</span>
+        </a>
+      {% endif %}
       {% if entry.blog %}
         <a href="{{ entry.blog }}" class="pub-btn pub-btn-blog" aria-label="Read blog post">
           <i class="fa-solid fa-rss" aria-hidden="true"></i>
@@ -149,6 +155,10 @@
           <span>Video</span>
         </a>
       {% endif %}
+      <button type="button" class="pub-btn pub-btn-bibtex bibtex" aria-expanded="false" aria-controls="bibtex-{{ entry.key }}">
+        <i class="fa-solid fa-quote-right" aria-hidden="true"></i>
+        <span>BibTeX</span>
+      </button>
       {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
         {% assign citation_count = 0 %}
         {% assign scholar_id_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
@@ -175,6 +185,11 @@
           <span>{{ citation_count }}</span>
         </a>
       {% endif %}
+    </div>
+
+    {% comment %} Opened by the BibTeX button (assets/js/common.js). {% endcomment %}
+    <div class="bibtex hidden" id="bibtex-{{ entry.key }}">
+      <pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre>
     </div>
   </div>
 </div>
