@@ -56,6 +56,52 @@
 %\usepackage{showframe}
 
 %----------------------------------------------------------------------------------------
+%	CV COMMANDS
+%----------------------------------------------------------------------------------------
+% bin/cv_from_latex.py reads these commands to build the website's /cv/ page.
+% Write new entries with them; the site build fails on anything it can't read.
+
+% \cvheader{name}{contact line}: the website has its own header and skips this.
+\newcommand{\cvheader}[2]{%
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\Huge{\textcolor{sectioncolour}{\textbf{#1}}} \\[7.5pt]
+#2
+\end{tabularx}}
+
+% \cvjob{title}{dates}{organisation}{place}{\item ... \item ...}
+\newcommand{\cvjob}[5]{%
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{#1} & \hfill #2 \\[3.75pt] \textit{#3} & \hfill \textit{#4} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+#5
+\end{itemize}} \\
+\end{tabularx}}
+
+% \cvteaching{institution}{dates}{faculty}{place}{\item ... \item ...}
+% Same as \cvjob, with the second line in bold instead of italics.
+\newcommand{\cvteaching}[5]{%
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{#1} & \hfill #2 \\[3.75pt] \textbf{#3} & \hfill \textit{#4} \\[3.75pt]
+\multicolumn{2}{@{}X@{}}{
+\begin{itemize}[label=$\circ$]
+#5
+\end{itemize}} \\
+\end{tabularx}}
+
+% \cvdegree{degree}{dates}{institution}{place}{rows}, where rows are any of:
+%   \cvtopic{text}  \cvthesis{url}{title}  \cvadvisor{name}
+\newcommand{\cvdegree}[5]{%
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\textbf{#1} & \hfill #2 \\[3.75pt]
+\textit{#3} & \hfill \textit{#4} \\[3.75pt]
+#5
+\end{tabularx}}
+\newcommand{\cvtopic}[1]{\multicolumn{2}{@{}X@{}}{\textbf{Topic:} #1} \\ \addlinespace[2pt]}
+\newcommand{\cvthesis}[2]{\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{#1}{``#2''}} \\[3.75pt]}
+\newcommand{\cvadvisor}[1]{\textbf{Advisor:} #1 \\}
+
+%----------------------------------------------------------------------------------------
 %	BEGIN DOCUMENT
 %----------------------------------------------------------------------------------------
 \begin{document}
@@ -67,14 +113,13 @@
 %	TITLE
 %----------------------------------------------------------------------------------------
 
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\Huge{\textcolor{sectioncolour}{\textbf{Kyriakos Psarakis}}} \\[7.5pt]
+\cvheader{Kyriakos Psarakis}{
 \href{https://github.com/kPsarakis}{\raisebox{-0.05\height}\faGithub\ kPsarakis} \ $|$ \
 \href{https://linkedin.com/in/kyriakos-psarakis-699843147}{\raisebox{-0.05\height}\faLinkedin\ kPsarakis} \ $|$ \
 \href{https://kpsarakis.com}{\raisebox{-0.05\height}\faGlobe \ kpsarakis.com} \ $|$ \
 \href{mailto:kpsarakis94@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ kpsarakis94@gmail.com} \ $|$
 \raisebox{-0.05\height}\faMapPin \ Berlin, Germany
-\end{tabularx}
+}
 
 %----------------------------------------------------------------------------------------
 %	EMPLOYMENT
@@ -82,117 +127,79 @@
 
 \section{Employment}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-
-\textbf{Software Engineer} & \hfill Dec 2026 - Present \\[3.75pt] \textit{Snowflake Inc.} & \hfill \textit{Berlin, Germany}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Software Engineer}{Dec 2026 - Present}{Snowflake Inc.}{Berlin, Germany}{
     \item Part of the Streaming Transformations team.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-
-\textbf{Software Engineer} & \hfill Nov 2025 - Nov 2026 \\[3.75pt] \textit{Ververica GmbH} & \hfill \textit{Remote}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Software Engineer}{Nov 2025 - Nov 2026}{Ververica GmbH}{Remote}{
     \item Part of the \href{https://www.ververica.com/}{Ververica} Platform Team, contributing to scalable and developer-friendly stream processing infrastructure powering real-time data platforms.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-
-\textbf{Postdoctoral Researcher} & \hfill Apr 2025 - Nov 2025 \\[3.75pt] \textit{Delft University of Technology, Data Intensive Systems Group} & \hfill \textit{Delft, Netherlands}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Postdoctoral Researcher}{Apr 2025 - Nov 2025}{Delft University of Technology, Data Intensive Systems Group}{Delft, Netherlands}{
     \item Worked on the Styx/Stateflow project, designing and implementing a distributed streaming engine with support for high-performance serializable transactions.
     \item Researched programming abstractions and execution models for stateful, exactly-once cloud applications.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-
-
-\textbf{Research Intern} & \hfill Jun 2023 - Sept 2023 \\[3.75pt] \textit{Huawei Technologies Research \& Development (UK) Ltd} & \hfill \textit{Edinburgh, United Kingdom}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Research Intern}{Jun 2023 - Sept 2023}{Huawei Technologies Research \& Development (UK) Ltd}{Edinburgh, United Kingdom}{
     \item Implementing query optimization techniques within an MPP database, predominantly regarding join order.
     \item The new query optimizer has been merged into production in Huawei Cloud.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Research Engineer} & \hfill Apr 2020 - Dec 2020 \\[3.75pt] \textit{Delft University of Technology, Web Information Systems Group} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Research Engineer}{Apr 2020 - Dec 2020}{Delft University of Technology, Web Information Systems Group}{Delft, Netherlands}{
     \item Implemented the scalable schema-matching system used in the \href{https://delftdata.github.io/valentine/}{Valentine publications}.
     \item Design and development of a benchmark that evaluated the efficiency and consistency
 (on a large scale) of distributed microservices developed by the student teams of the
 Web-Scale Data Management course.
     \item Developed the \href{https://github.com/OpertusMundi/profile}{Data Profiling service} of the \href{https://topio.market/}{Topio market platform}. Alongside assisting in developing two Python libraries for geospatial data profiling.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Research Intern} & \hfill Nov 2019 - Jul 2020 \\[3.75pt] \textit{ING Group, Global Analytics and Tech Infra} & \hfill \textit{Amsterdam, Netherlands}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Research Intern}{Nov 2019 - Jul 2020}{ING Group, Global Analytics and Tech Infra}{Amsterdam, Netherlands}{
     \item Designed, developed, and integrated a scalable data discovery system that worked within the company’s data governance pipeline, assisting with providing recommendations about related data assets.
-\end{itemize}} \\
-\end{tabularx}
+}
 
 \vspace{5pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Teaching Assistant} & \hfill Sep 2019 - Apr 2020 \\[3.75pt] \textit{Delft University of Technology, Department of Software Technology} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvjob{Teaching Assistant}{Sep 2019 - Apr 2020}{Delft University of Technology, Department of Software Technology}{Delft, Netherlands}{
     \item Assisting in the labs of the course Big Data Processing in TU Delft’s bachelor's program. The labs had programming assignments in Bash, functional programming with Scala, Apache Spark, and Apache Flink.
     \item Designed and implemented part of the lab assignments of the MOOC “Taming Big Data Streams: Real-time Data Processing at Scale”, which included a complete introduction to Apache Flink.
-\end{itemize}}\\
-\end{tabularx}
+}
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
 %----------------------------------------------------------------------------------------
 \section{Education}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Ph.D. in Database Systems \textit{(cum laude)}} & \hfill Jan 2021 - Apr 2025 \\[3.75pt]
-\textit{Delft University of Technology} & \hfill \textit{Delft, Netherlands} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{\textbf{Topic:} Worked at the intersection of stream processing and serverless computing, creating a novel transactional dataflow system, called Styx, with a programming model that allows users to write complex, distributed stateful serverless functions (SFaaS) free of concurrency or machine failure considerations.} \\
-\addlinespace[2pt] % ← clean spacing
-\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://doi.org/10.4233/uuid:837e043a-c6e3-4f87-a9b1-a59a9ade65f7}{``Democratizing Scalable Cloud Applications: Transactional Stateful Functions on Streaming Dataflows''}} \\[3.75pt]
-\textbf{Advisor:} Asterios Katsifodimos \\
-\end{tabularx}
+\cvdegree{Ph.D. in Database Systems \textit{(cum laude)}}{Jan 2021 - Apr 2025}{Delft University of Technology}{Delft, Netherlands}{
+\cvtopic{Worked at the intersection of stream processing and serverless computing, creating a novel transactional dataflow system, called Styx, with a programming model that allows users to write complex, distributed stateful serverless functions (SFaaS) free of concurrency or machine failure considerations.}
+\cvthesis{https://doi.org/10.4233/uuid:837e043a-c6e3-4f87-a9b1-a59a9ade65f7}{Democratizing Scalable Cloud Applications: Transactional Stateful Functions on Streaming Dataflows}
+\cvadvisor{Asterios Katsifodimos}
+}
 
 
 \vspace{10pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{M.Sc. in Computer Science} & \hfill Sep 2018 - Dec 2020 \\[3.75pt] \textit{Delft University of Technology} & \hfill \textit{Delft, Netherlands}  \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://repository.tudelft.nl/islandora/object/uuid:f4ebeda3-6465-49da-813b-f1e6e0820c60}{``Holistic Schema Matching at Scale''}} \\[3.75pt]
-{\textbf{Advisor:} Asterios Katsifodimos}
-\end{tabularx}
+\cvdegree{M.Sc. in Computer Science}{Sep 2018 - Dec 2020}{Delft University of Technology}{Delft, Netherlands}{
+\cvthesis{https://repository.tudelft.nl/islandora/object/uuid:f4ebeda3-6465-49da-813b-f1e6e0820c60}{Holistic Schema Matching at Scale}
+\cvadvisor{Asterios Katsifodimos}
+}
 
 \vspace{10pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Diploma (M.Eng.) in Electrical and Computer Engineering} & \hfill Sep 2012 - Dec 2017 \\[3.75pt] \textit{Technical University of Crete} & \hfill \textit{Chania, Greece} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{\textbf{Thesis:} \href{https://dias.library.tuc.gr/view/70474}{``Outlier Detection Using Spark Streaming''}} \\[3.75pt]
-{\textbf{Advisor:} Antonios Deligiannakis}\\
-\end{tabularx}
+\cvdegree{Diploma (M.Eng.) in Electrical and Computer Engineering}{Sep 2012 - Dec 2017}{Technical University of Crete}{Chania, Greece}{
+\cvthesis{https://dias.library.tuc.gr/view/70474}{Outlier Detection Using Spark Streaming}
+\cvadvisor{Antonios Deligiannakis}
+}
 
 %----------------------------------------------------------------------------------------
 %	TECHNICAL SKILLS
@@ -267,15 +274,11 @@ Greek (native speaker), English (full professional proficiency), German (element
 
 \section{Teaching}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Delft University of technology} & \hfill Sep 2019 - Oct 2025 \\[3.75pt] \textbf{Faculty of Electrical Engineering, Mathematics and Computer Science}  & \hfill \textit{Delft, Netherlands} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{
-\begin{itemize}[label=$\circ$]
+\cvteaching{Delft University of technology}{Sep 2019 - Oct 2025}{Faculty of Electrical Engineering, Mathematics and Computer Science}{Delft, Netherlands}{
     \item Spring 2020 - 2025: IN4331: Web-scale Data Management, Head Teaching Assistant, Master's level.
     \item Spring 2020 - 2021: Taming Big Data Streams: Real-time Data Processing at Scale, Head Teaching Assistant, MOOC.
     \item Fall 2019: CSE2520: Big Data Processing, Teaching Assistant, Bachelor level.
-\end{itemize}}\\
-\end{tabularx}
+}
 
 %----------------------------------------------------------------------------------------
 %	STUDENT SUPERVISION
