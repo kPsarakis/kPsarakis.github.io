@@ -10,23 +10,20 @@
 
 <!--
   Security / privacy meta policies.
-  GitHub Pages doesn't let us set real HTTP response headers, so we use the
-  <meta> equivalents where the spec supports them:
+  GitHub Pages can't set HTTP response headers, so the headers that only
+  work as headers (HSTS, X-Content-Type-Options, Permissions-Policy, CSP
+  frame-ancestors) are added at Cloudflare; see "Response headers" in
+  README.md. The two policies below are honoured as <meta> too:
     - `referrer`: trims the Referer header on cross-origin navigations so
        external sites only see our origin, not the full URL + query string.
-    - Permissions-Policy: opts out of Chrome's FLoC/Topics ad-targeting
-       surface (see https://stackoverflow.com/a/75119417) and disables a
-       couple of powerful APIs we never use.
     - CSP `upgrade-insecure-requests`: auto-rewrites any stray `http://`
        subresource URL to `https://` before the browser fetches it. No-op
        if every asset is already https; cheap belt-and-braces otherwise.
 -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Permissions-Policy" content="interest-cohort=(), browsing-topics=(), geolocation=(), microphone=(), camera=()">
 {%- comment -%}
-  CSP delivered via <meta>. <meta>-based CSP can't set the frame-ancestors
-  directive (that requires a real HTTP header), but every other directive
-  below is honoured.
+  CSP delivered via <meta>. It combines with the Cloudflare header, which
+  carries frame-ancestors (a directive <meta> CSP can't set).
 
   - upgrade-insecure-requests: auto-rewrites any stray http:// subresource.
   - object-src 'none':         blocks <object>, <embed>, <applet> entirely.
@@ -35,9 +32,6 @@
                                rewriting every relative URL on the page.
   - form-action 'self':        submitted forms stay on-origin. Prevents a
                                compromised / injected form target.
-  - frame-ancestors *:         no-op via <meta> but retained as a reminder
-                               to move this to a real header (see _config.yml
-                               or hosting config) once CSP is served HTTP-side.
 
   Deliberately *not* locked down yet: script-src / style-src / connect-src.
   Doing so correctly requires per-inline-script SHA-256 hashes for the
@@ -50,8 +44,7 @@
 
 <!-- Standard metadata -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}
