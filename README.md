@@ -9,7 +9,7 @@ The site is built with [Jekyll](https://jekyllrb.com/) and started as a fork of 
 - `_pages/`: top-level pages. Template pages that aren't used (blog, news, people, repositories, dropdown) are kept but listed under `exclude` in `_config.yml`.
 - `_bibliography/papers.bib`: the Publications page. Only published papers go here; preprints stay on Google Scholar. `google_scholar_id` links an entry to its citation count.
 - `_data/citations.yml`: per-paper Google Scholar citation counts.
-- `_data/total_citations.yml`: citation totals and h-index from Google Scholar, Scopus, and ResearchGate.
+- `_data/total_citations.yml`: citation totals and h-index from Google Scholar, Scopus, OpenAlex, and ResearchGate.
 - `_data/socials.yml`: social and research-profile links.
 - `_projects/`: project pages.
 - `assets/pdf/Kyriakos_CV.pdf`: the CV embedded on `/cv/`.
