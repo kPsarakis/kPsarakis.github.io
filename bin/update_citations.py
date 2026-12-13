@@ -278,10 +278,12 @@ if __name__ == "__main__":
     # Every source is attempted even if an earlier one fails, so one blocked
     # service doesn't hold back the others. Any failure still exits non-zero,
     # so the workflow run shows up as failed instead of passing silently.
+    # Scholar goes last: it's the one that can hang, and the totals the
+    # others write are already saved if the workflow's timeout kills it.
     results = [
-        get_scholar_citations() is not None,
         update_scopus_totals(),
         update_openalex_totals(),
+        get_scholar_citations() is not None,
     ]
     if not all(results):
         sys.exit(1)

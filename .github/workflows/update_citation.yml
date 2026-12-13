@@ -27,12 +27,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # Fetches Google Scholar, Scopus, and OpenAlex. If one source fails the
+      # Fetches Scopus, OpenAlex, and Google Scholar. If one source fails the
       # step fails, but the steps below still commit whatever the others
       # updated (`!cancelled()`), and the run ends up marked as failed.
+      # Scholar can hang when it challenges the runner's IP, hence the
+      # timeout; a full run normally takes under a minute.
       - name: Run citation update script
+        timeout-minutes: 10
         env:
           SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          PYTHONUNBUFFERED: "1" # show progress live instead of losing it on a timeout
         run: |
           python bin/update_citations.py
 
