@@ -43,6 +43,9 @@ PARSER = ROOT / "bin" / "cv_from_latex.py"
 IMAGE = "texlive/texlive:latest"
 # Stop at the first error, and print it with its file and line.
 FLAGS = ["-file-line-error", "-halt-on-error", "-interaction=nonstopmode"]
+# -g: always compile. Without it, latexmk skips a document whose last build
+# failed until its source changes, e.g. after a PDF viewer locked the output.
+LATEXMK_FLAGS = ["-pdf", "-g"]
 WATCHED = {".tex", ".bib", ".cls", ".sty"}
 
 
@@ -112,9 +115,9 @@ def explain_failure(output):
 def compile_pdf(engine, image, verbose):
     if engine == "docker":
         prefix = docker_cmd(image)
-        runs = [[*prefix, "latexmk", "-pdf", *FLAGS, TEX]]
+        runs = [[*prefix, "latexmk", *LATEXMK_FLAGS, *FLAGS, TEX]]
     elif engine == "latexmk":
-        runs = [[shutil.which("latexmk") or "latexmk", "-pdf", *FLAGS, TEX]]
+        runs = [[shutil.which("latexmk") or "latexmk", *LATEXMK_FLAGS, *FLAGS, TEX]]
     else:
         # pdflatex without latexmk: rerun while LaTeX asks for it, at most 3 times.
         runs = [[shutil.which("pdflatex") or "pdflatex", *FLAGS, TEX]] * 3
