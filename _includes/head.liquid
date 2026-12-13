@@ -13,12 +13,10 @@
 <meta name="googlebot-scholar" content="noindex">
 
 <!--
-  Preconnect to external origins. Google's font hosts were dropped
-  when Roboto moved to self-hosted woff2 (see preload + @font-face
-  below); cdn.jsdelivr.net is still used by bootstrap-bundle JS and
-  a few other libs, so keep that one.
+  No preconnect hints: fonts and scripts are self-hosted, and the pages
+  load nothing from cdn.jsdelivr.net (Bootstrap's JS was replaced by
+  navbar.js), so a preconnect would open a connection nothing uses.
 -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <!--
   Preload the two FontAwesome faces actually used above the fold

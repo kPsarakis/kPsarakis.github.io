@@ -111,6 +111,14 @@ jobs:
           epoch=$(git log -1 --format=%ct -- _cv)
           echo "epoch=$epoch" >> "$GITHUB_OUTPUT"
           echo "date=$(date -u -d "@$epoch" +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Date the last site change 📅
+        # The footer's "Last updated": when the site's content or design last
+        # changed on master, not when it was built. The weekly citation
+        # refresh and CI or dependency changes don't count.
+        run: |
+          date=$(git log -1 --first-parent --format=%cs -- _pages _bibliography _cv _data _includes _layouts _sass assets _config.yml ':(exclude)_data/citations.yml')
+          echo "date: $date" > _data/site_updated.yml
+          echo "Last site change: $date"
       - name: Restore the CV PDF 📄
         # Compiling takes about a minute, most of it downloading TeX Live, so
         # reuse the last PDF until _cv/ or the build script changes. Bump the

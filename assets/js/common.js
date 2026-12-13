@@ -6,7 +6,7 @@
   function wireBibToggles() {
     var TYPES = ["abstract", "award", "bibtex"];
 
-    document.querySelectorAll("a.abstract, a.award, a.bibtex").forEach(function (anchor) {
+    document.querySelectorAll("a.abstract, a.award, a.bibtex, button.bibtex").forEach(function (anchor) {
       var clickedType = TYPES.find(function (t) {
         return anchor.classList.contains(t);
       });
@@ -21,6 +21,12 @@
           root.querySelectorAll(selector).forEach(function (panel) {
             panel.classList.toggle("open");
           });
+        });
+
+        // Keep each button's aria-expanded in step with its panel.
+        root.querySelectorAll("button[aria-expanded]").forEach(function (button) {
+          var panel = document.getElementById(button.getAttribute("aria-controls"));
+          button.setAttribute("aria-expanded", String(!!panel && panel.classList.contains("open")));
         });
       });
     });

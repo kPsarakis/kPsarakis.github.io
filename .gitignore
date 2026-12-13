@@ -11,6 +11,8 @@ assets/libs/
 node_modules/
 vendor
 .idea
+# Written by the deploy workflow: the footer's "Last updated" date.
+_data/site_updated.yml
 # Built from _cv/cv.tex by bin/build_cv.py; see README.md.
 _data/cv_tex.json
 assets/pdf/Kyriakos_CV.pdf

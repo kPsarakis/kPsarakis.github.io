@@ -1153,6 +1153,27 @@ article .clearfix > p:first-of-type {
 .pub-btn-scholar {
   --pub-btn-accent: #4285f4;
 }
+.pub-btn-doi {
+  --pub-btn-accent: #0d9488;
+}
+.pub-btn-bibtex {
+  --pub-btn-accent: #64748b;
+}
+
+/* The BibTeX panel under an entry. Hidden panels are also invisible
+ * to screen readers and keyboard focus, not just zero height. */
+.publications .bibtex.hidden {
+  &:not(.open) {
+    visibility: hidden;
+  }
+
+  pre {
+    margin: 0.5rem 0 0;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
 
 .pub-btn[class*="pub-btn-"] {
   color: var(--pub-btn-accent);

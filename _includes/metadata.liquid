@@ -94,11 +94,15 @@
   {% if og_image %}
     <meta property="og:image" content="{{ og_image | absolute_url }}">
     <meta property="og:image:alt" content="{{ author_name }}">
+    {% if og_image == site.og_image and site.og_image_width %}
+      <meta property="og:image:width" content="{{ site.og_image_width }}">
+      <meta property="og:image:height" content="{{ site.og_image_height }}">
+    {% endif %}
   {% endif %}
   <meta property="og:locale" content="{{ site.lang }}">
 
   <!-- Twitter card -->
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{% if og_image %}summary_large_image{% else %}summary{% endif %}">
   <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ title }}{% endif %}">
   <meta name="twitter:description" content="{{ meta_desc }}">
   {% if og_image %}
@@ -278,7 +282,13 @@
         "@type": "Person",
         "name": {{ author_name | strip | jsonify }},
         "url": {{ home_url | jsonify }},
-        {% if og_image %}"image": {{ og_image | absolute_url | jsonify }},{% endif %}
+        {% for property in site.data.person %}
+          {% if property[0] == 'image' %}
+            "image": {{ property[1] | absolute_url | jsonify }},
+          {% else %}
+            {{ property[0] | jsonify }}: {{ property[1] | jsonify }},
+          {% endif %}
+        {% endfor %}
         "sameAs": {{ sameaslinks | jsonify }}
       }
     }

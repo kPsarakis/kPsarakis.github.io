@@ -62,7 +62,9 @@ max_width: 930px
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: assets/img/kyriakos-og.jpg # The site-wide (default for all links) Open Graph preview image. JPEG: not every platform shows WebP previews.
+og_image: assets/img/kyriakos-card.jpg # The site-wide (default for all links) Open Graph preview image: 1200x630 JPEG for large link cards.
+og_image_width: 1200
+og_image_height: 630
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -141,8 +143,9 @@ collections:
       layout: post
     output: true
     permalink: /:collection/:title/
+  # Not published: the /projects/ page was taken down (see exclude below).
   projects:
-    output: true
+    output: false
     permalink: /:collection/:title/
 
 announcements:
@@ -181,6 +184,7 @@ exclude:
   - _pages/dropdown.md
   - _pages/news.md
   - _pages/profiles.md
+  - _pages/projects.md
   - _pages/repositories.md
   - CUSTOMIZE.md
   - Dockerfile
@@ -192,6 +196,15 @@ exclude:
   - INSTALL.md
   - LICENSE
   - lighthouse_results/
+  # Template files no page uses (demo videos and plots, distill.pub posts,
+  # the full icon fonts: head.liquid loads a subset), which would
+  # otherwise be served publicly.
+  - assets/video/
+  - assets/plotly/
+  - assets/html/
+  - assets/js/distillpub/
+  - assets/fonts/tabler-icons*
+  - assets/fonts/*.ttf
   - package.json
   - package-lock.json
   - README.md
@@ -345,6 +358,7 @@ filtered_bibtex_keywords:
     selected,
     slides,
     supp,
+    tag,
     video,
     website,
   ]
