@@ -28,7 +28,7 @@ docker compose up
 
 The site is served at <http://localhost:8080> and rebuilds on change.
 
-Without Docker (Ruby 3.3, Python 3.13):
+Without Docker (Ruby 3.4, Python 3.13):
 
 ```bash
 bundle install
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 bundle exec jekyll serve --livereload
 ```
 
-For the pre-commit hook (Prettier and ESLint on staged files), also run `npm ci` once.
+For the pre-commit hook (Prettier and ESLint on staged files), also run `npm ci` once (Node 24).
 
 ## Deployment
 
@@ -47,6 +47,20 @@ Pushing to `master` runs `.github/workflows/deploy.yml`, which:
 3. publishes `_site/` to the `gh-pages` branch.
 
 The workflow only runs when a path that affects the built site changes. GitHub Pages serves `gh-pages` at kpsarakis.com behind Cloudflare.
+
+### Response headers
+
+GitHub Pages can't set response headers, so Cloudflare adds them. They live in the Cloudflare dashboard, not in this repository:
+
+- **SSL/TLS → Edge Certificates → HSTS:** `Strict-Transport-Security: max-age=31536000`, with the No-Sniff option on (`X-Content-Type-Options: nosniff`). Subdomains and preload are off.
+- **Rules → Transform Rules → Response Header Transform Rule** on all requests, setting:
+  - `Content-Security-Policy: frame-ancestors 'self'` (`'self'`, not `'none'`: `/cv/` embeds the CV PDF in an iframe),
+  - `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
+  - `Referrer-Policy: strict-origin-when-cross-origin`.
+
+The rest of the CSP (`upgrade-insecure-requests`, `object-src`, `base-uri`, `form-action`) is a `<meta>` tag in `_includes/metadata.liquid`.
+
+HSTS matters during an origin certificate reissue (see Checks): while the Cloudflare proxy is off and GitHub is still provisioning the certificate, returning visitors get a certificate error instead of falling back to HTTP. Do the reissue quickly.
 
 ## Routine updates
 
@@ -62,6 +76,8 @@ GitHub Actions also run:
 - a link check on the repository (on push) and on the deployed site (after each deploy),
 - a daily check that the GitHub Pages origin certificate behind Cloudflare isn't about to expire; on failure, the log lists the steps to reissue it,
 - an axe accessibility audit, on manual trigger.
+
+Dependabot (`.github/dependabot.yml`) opens monthly update PRs for GitHub Actions, gems, and npm packages.
 
 `INSTALL.md`, `CUSTOMIZE.md`, and `FAQ.md` are upstream al-folio docs kept for reference; they may not match this repository.
 
