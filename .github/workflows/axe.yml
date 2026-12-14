@@ -67,26 +67,13 @@ jobs:
           npm ci
           node bin/inline-critical-css.mjs
           node bin/csp-hashes.mjs
-      - name: Get Chromium version 🌐
-        # https://github.com/GoogleChromeLabs/chrome-for-testing?tab=readme-ov-file#other-api-endpoints
-        run: |
-          CHROMIUM_VERSION=$(wget -qO- https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE | cut -d. -f1)
-          echo "Chromium version: $CHROMIUM_VERSION"
-          echo "CHROMIUM_VERSION=$CHROMIUM_VERSION" >> $GITHUB_ENV
-      - name: Setup Chrome 🌐
-        id: setup-chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: ${{ env.CHROMIUM_VERSION }}
-      - name: Install chromedriver 🚗
-        run: |
-          npm install -g chromedriver@$CHROMIUM_VERSION
       - name: Run axe 🪓
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
+        # Uses the runner's preinstalled Chrome and the chromedriver that
+        # ships with it ($CHROMEWEBDRIVER), so their versions always match.
         run: |
-          npm install -g @axe-core/cli
-          npm install -g http-server
+          google-chrome --version
+          "$CHROMEWEBDRIVER/chromedriver" --version
+          npm install -g @axe-core/cli http-server
           http-server _site/ &
-          # --chrome-path: the Chrome set up above, which the chromedriver
-          # version matches; without it axe starts the runner's own Chrome.
-          axe --chrome-path "${{ steps.setup-chrome.outputs.chrome-path }}" --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          axe --chromedriver-path "$CHROMEWEBDRIVER/chromedriver" http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
