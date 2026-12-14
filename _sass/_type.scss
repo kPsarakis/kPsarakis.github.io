@@ -80,7 +80,12 @@ $latin-range:
   --fs-base: 1.0625rem; // 17px: body text, paper titles, form fields
   --fs-lg: 1.3125rem; // 21px: the About intro, the navbar name, h3
   --fs-xl: 1.625rem; // 26px: section headings, publication years
-  --fs-display: clamp(2.25rem, 1.6rem + 2.4vw, 3rem); // 36-48px: page titles
+  --fs-display: clamp(2.25rem, calc(1.6rem + 2.4vw), 3rem); // 36-48px: page titles
+
+  // The sum sits in calc() for the production minifier (jekyll-minifier's
+  // CSSminify2): it keeps the spaces inside calc() but strips them inside
+  // clamp(), min() and max(), and a + without spaces around it is invalid.
+  // The browser then drops the value and page titles fall to body size.
 }
 
 body {
