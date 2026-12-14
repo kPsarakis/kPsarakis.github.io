@@ -1,0 +1,128 @@
+/*******************************************************************************
+ * Type
+ *
+ * Source Serif 4 for the name, page titles, headings, paper titles and the
+ * About text; Source Sans 3 for everything around them (menu, buttons,
+ * chips, metadata, tables). Every text size comes from one scale (--fs-*
+ * below); icons size themselves.
+ ******************************************************************************/
+
+/*
+ * Self-hosted fonts, one file per weight, cut from Adobe's OTF releases
+ * with fontTools (pyftsubset --flavor=woff2 --desubroutinize). Each keeps
+ * the Latin range below, which covers every character on the site, and
+ * only the OpenType features the site uses: kern, liga, clig, calt, ccmp,
+ * locl, mark, mkmk, rlig, rvrn, tnum, lnum, pnum, case. Hinting is kept:
+ * Windows draws these outlines more crisply with it. The OFL notice is in
+ * each file's name table.
+ *
+ * Weights: Serif 400 and 600, Sans 400, 400 italic and 600. Bold (700)
+ * requests take the 600 file rather than a synthesized bold.
+ *
+ * font-display: optional, with the faces each page paints first preloaded
+ * in _includes/head.liquid: the font is there at first paint, or, on a
+ * slow first visit, the fallback below stays for that page load instead
+ * of the text changing shape mid-read. The next page comes from cache.
+ */
+$latin-range:
+  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
+  U+2212, U+2215, U+FEFF, U+FFFD;
+
+@mixin face($family, $file, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    src: url("../webfonts/#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+    font-display: optional;
+    unicode-range: $latin-range;
+  }
+}
+
+@include face("Source Serif 4", "SourceSerif4-latin-400", 400);
+@include face("Source Serif 4", "SourceSerif4-latin-600", 600 700);
+@include face("Source Sans 3", "SourceSans3-latin-400", 400);
+@include face("Source Sans 3", "SourceSans3-latin-400-italic", 400, italic);
+@include face("Source Sans 3", "SourceSans3-latin-600", 600 700);
+
+/*
+ * Fallbacks sized to each font's metrics, so the text takes the same room
+ * if the fallback is the one drawn. size-adjust matches the average width
+ * of English text; the overrides match the font's ascent and descent.
+ * Measured with fontTools against Georgia and Arial; the same method gives
+ * Capsize's numbers for Roboto to within 0.4%.
+ */
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Georgia");
+  size-adjust: 101.57%;
+  ascent-override: 102%;
+  descent-override: 32.98%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial");
+  size-adjust: 93.71%;
+  ascent-override: 106.72%;
+  descent-override: 34.79%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --font-serif: "Source Serif 4", "Source Serif 4 Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Source Sans 3 Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  // The size scale.
+  --fs-xs: 0.75rem; // 12px: venue chips, table headings, small print
+  --fs-sm: 0.875rem; // 14px: metadata, buttons, venues, captions, footer
+  --fs-base: 1.0625rem; // 17px: body text, paper titles, form fields
+  --fs-lg: 1.3125rem; // 21px: the About intro, the navbar name, h3
+  --fs-xl: 1.625rem; // 26px: section headings, publication years
+  --fs-display: clamp(2.25rem, 1.6rem + 2.4vw, 3rem); // 36-48px: page titles
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// Bootstrap sizes headings by the viewport; these take the scale instead.
+h1 {
+  font-size: var(--fs-display);
+}
+
+h2 {
+  font-size: var(--fs-xl);
+}
+
+h3 {
+  font-size: var(--fs-lg);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--fs-base);
+}

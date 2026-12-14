@@ -20,7 +20,7 @@ a.btncv {
   padding-bottom: 0.25rem;
   text-decoration: none;
   font-weight: 400;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   text-align: center;
   vertical-align: middle;
   text-transform: uppercase;
@@ -51,7 +51,7 @@ a.btncv:hover {
 }
 
 p.location {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 
@@ -77,7 +77,7 @@ table.institution {
 }
 
 td.department {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 div.container-links {
@@ -128,29 +128,29 @@ td.list-group-category {
 }
 
 td.list-group-category-icon {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--global-theme-color);
   width: 1.4rem;
   padding-right: 0.4rem;
 }
 
 td.list-group-name {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 td.list-group-level {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   padding-left: 0.5rem;
 }
 
 td.list-group-school {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   padding-left: 0.5rem;
   text-align: center;
 }
 
 p.list-group-time {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   padding-left: 0.5rem;
 }
 
@@ -244,7 +244,7 @@ ul.timeline li::before {
 
   .cv-updated {
     color: var(--global-text-color-light);
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
 
   .cv-section {
@@ -252,8 +252,8 @@ ul.timeline li::before {
     scroll-margin-top: 4.5rem; // clear the fixed navbar when linked by #id
 
     > h2 {
-      font-size: 1.35rem;
-      color: var(--global-theme-color);
+      font-size: var(--fs-xl);
+      color: var(--global-text-color);
       border-bottom: 1px solid var(--global-divider-color);
       padding-bottom: 0.25rem;
       margin-bottom: 1rem;
@@ -261,7 +261,7 @@ ul.timeline li::before {
   }
 
   .cv-subheading {
-    font-size: 1.05rem;
+    font-size: var(--fs-lg);
     font-weight: 600;
     margin: 1rem 0 0.5rem;
   }
@@ -281,7 +281,7 @@ ul.timeline li::before {
   }
 
   .cv-entry-title {
-    font-size: 1rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     margin: 0;
   }

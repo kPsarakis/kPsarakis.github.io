@@ -14,6 +14,8 @@
   $max-content-width: {{ site.max_width }}
 );
 @use "themes";
+// Fonts, the size scale and the element defaults; components below override.
+@use "type";
 @use "layout";
 @use "base";
 @use "mdb-compat";
@@ -21,10 +23,10 @@
 @use "cv";
 @use "tabs";
 @use "typograms";
-// Loaded last so its visual upgrades (ambient bg gradient, softer
-// shadows, gradient hr's) override the equivalent rules in _base
-// and _mdb-compat above. Theme-aware via existing --global-*
-// tokens — see _modern.scss header for details.
+// Loaded last so its visual layer (softer shadows, the title tick,
+// link underlines, the publication buttons) overrides the equivalent
+// rules in _base and _mdb-compat above. Theme-aware via the --global-*
+// tokens; see the _modern.scss header.
 @use "modern";
 
 // Third-party icon bundles (FontAwesome 6, Tabler Icons) still use the

@@ -44,7 +44,7 @@ hr {
 table {
   td,
   th {
-    font-size: 1rem;
+    font-size: var(--fs-base);
     padding: 1px 1rem 1px 0;
   }
 
@@ -80,7 +80,7 @@ blockquote {
   border-left: 5px solid var(--global-theme-color);
   margin: 1.5em 0;
   padding: 1em;
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
 
   p {
     margin-bottom: 0;
@@ -177,7 +177,7 @@ ul.task-list input[type="checkbox"] {
 // Caption
 
 .caption {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   margin-top: 0.75rem;
   margin-bottom: 1.5rem;
   text-align: center;
@@ -298,7 +298,7 @@ ul.task-list input[type="checkbox"] {
 
 .post-description {
   margin-bottom: 2rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 
   a {
     color: inherit;
@@ -506,7 +506,7 @@ ul.task-list input[type="checkbox"] {
   }
 
   .contact-note {
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
   }
 }
 
@@ -543,7 +543,7 @@ ul.task-list input[type="checkbox"] {
 // Footer
 footer.fixed-bottom {
   background-color: var(--global-footer-bg-color);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 
   .container {
     color: var(--global-footer-text-color);
@@ -612,7 +612,7 @@ footer.fixed-bottom {
 
   h1 {
     color: var(--global-theme-color);
-    font-size: 5rem;
+    font-size: var(--fs-display);
   }
 }
 
@@ -654,13 +654,13 @@ footer.fixed-bottom {
 
     .post-meta {
       color: var(--global-text-color-light);
-      font-size: 0.875rem;
+      font-size: var(--fs-sm);
       margin-bottom: 0;
     }
 
     .post-tags {
       color: var(--global-text-color-light);
-      font-size: 0.875rem;
+      font-size: var(--fs-sm);
       padding-top: 0.25rem;
       padding-bottom: 0;
     }
@@ -757,7 +757,7 @@ footer.fixed-bottom {
 
   h1 {
     color: var(--global-theme-color);
-    font-size: 2rem;
+    font-size: var(--fs-xl);
     text-align: center;
     margin-top: 1em;
     margin-bottom: 1em;
@@ -767,7 +767,7 @@ footer.fixed-bottom {
     margin-bottom: 1rem;
 
     span {
-      font-size: 1.5rem;
+      font-size: var(--fs-xl);
     }
   }
 
@@ -777,11 +777,11 @@ footer.fixed-bottom {
     margin: 2rem 0 1rem;
     padding-top: 1rem;
     border-top: 1px solid var(--global-divider-color);
-    font-size: 1.25rem;
+    font-size: var(--fs-xl);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-    color: var(--global-theme-color);
+    letter-spacing: 0;
+    color: var(--global-text-color);
   }
 
   // One year and its entries (_pages/publications.md wraps each pair). The
@@ -821,7 +821,7 @@ footer.fixed-bottom {
           margin: 0;
           padding: 0.375em 0.5em;
           border-radius: 0.375rem;
-          font-size: 0.6875rem;
+          font-size: var(--fs-xs);
           font-weight: 700;
           line-height: 1.25;
           letter-spacing: 0.06em;
@@ -858,6 +858,7 @@ footer.fixed-bottom {
       }
 
       .title {
+        font-family: var(--font-serif);
         font-weight: 600;
         line-height: 1.35;
       }
@@ -866,18 +867,24 @@ footer.fixed-bottom {
         margin-top: 0.15rem;
         color: var(--global-text-color-light);
 
-        // Co-author links read as plain names: theme color on hover, and
-        // the underline grows in as on links in running text
-        // (_modern.scss section 7, which draws it).
+        // Co-author links read as plain names: the theme color and an
+        // underline like the one on links in running text (_modern.scss
+        // section 7) appear on hover.
         a {
           color: inherit;
-          text-decoration: none;
+          text-decoration-line: underline;
+          text-decoration-thickness: 1px;
+          text-decoration-color: transparent;
+          text-underline-offset: 0.2em;
           transition:
             color 150ms ease,
-            background-size 220ms ease;
+            text-decoration-color 150ms ease;
 
           &:hover {
             color: var(--global-theme-color);
+            text-decoration-line: underline;
+            text-decoration-thickness: 1px;
+            text-decoration-color: currentColor;
           }
         }
 
@@ -934,7 +941,7 @@ footer.fixed-bottom {
       }
 
       .hidden {
-        font-size: 0.875rem;
+        font-size: var(--fs-sm);
         max-height: 0px;
         overflow: hidden;
         text-align: justify;
@@ -984,7 +991,7 @@ footer.fixed-bottom {
   ol.bibliography li {
     .periodical {
       color: var(--global-text-color-light);
-      font-size: 0.9375rem;
+      font-size: var(--fs-sm);
 
       em {
         color: inherit;
@@ -1121,13 +1128,13 @@ html.transition *:after {
 .post {
   .post-meta {
     color: var(--global-text-color-light);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     margin-bottom: 0;
   }
 
   .post-tags {
     color: var(--global-text-color-light);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     padding-top: 0.25rem;
     padding-bottom: 1rem;
 
@@ -1223,7 +1230,7 @@ html.transition *:after {
     display: block;
     padding: 4px 20px;
     color: var(--global-text-color);
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     font-weight: 500;
     text-decoration: none;
     border-left: 1px solid transparent;
@@ -1242,7 +1249,7 @@ html.transition *:after {
     padding-top: 1px;
     padding-bottom: 1px;
     padding-left: 30px;
-    font-size: 0.7rem;
+    font-size: var(--fs-xs);
     font-weight: 400;
 
     &:hover,
@@ -1310,7 +1317,7 @@ html.transition *:after {
 
   .post-meta {
     color: var(--global-text-color-light);
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     margin-bottom: 0;
     padding-top: 0.5rem;
   }
@@ -1543,7 +1550,7 @@ ninja-keys::part(ninja-input-wrapper) {
   margin: 1.25rem 0;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 0.9375rem;
+  font-size: var(--fs-base);
   background: var(--global-card-bg-color);
   border: 1px solid color-mix(in srgb, var(--global-text-color) 12%, transparent);
   border-radius: 0.75rem;
@@ -1562,7 +1569,7 @@ ninja-keys::part(ninja-input-wrapper) {
   thead th {
     padding-top: 0.65rem;
     padding-bottom: 0.65rem;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1605,7 +1612,7 @@ ninja-keys::part(ninja-input-wrapper) {
   }
 
   @media (max-width: 575.98px) {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
 
     th,
     td {
@@ -1653,5 +1660,5 @@ ninja-keys::part(ninja-input-wrapper) {
 }
 
 .links .video-btn__text {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
