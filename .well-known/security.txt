@@ -4,4 +4,4 @@ Contact: mailto:kpsarakis94@gmail.com
 Preferred-Languages: en
 Canonical: https://kpsarakis.com/.well-known/security.txt
 # Expires one year from the most recent build.
-Expires: 2027-12-14T23:22:20Z
+Expires: 2027-12-14T23:23:13Z
