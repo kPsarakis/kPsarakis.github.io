@@ -269,6 +269,11 @@ sass:
 #   assets/js/search/*.js    — already pre-minified ninja-keys bundle;
 #                              re-running terser on it is pointless and
 #                              occasionally breaks source-map references.
+#
+# Its CSS compressor strips the spaces around + and - inside clamp(),
+# min() and max() (it only protects calc()), which makes them invalid:
+# put a sum there inside calc(), as _sass/_type.scss does. It only runs
+# in production builds, so a local `jekyll serve` won't show the problem.
 
 jekyll-minifier:
   exclude: ["robots.txt", ".well-known/security.txt", "assets/js/search/*.js"]
