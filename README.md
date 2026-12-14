@@ -16,6 +16,15 @@ The site is built with [Jekyll](https://jekyllrb.com/) and started as a fork of 
 - `_layouts/`, `_includes/`, `_sass/`, `_plugins/`: theme templates, styles, and Jekyll plugins.
 - `bin/`: build and maintenance scripts.
 
+### Browser features
+
+The pages use a few newer browser features. Each is an enhancement: a browser without it shows the page as before.
+
+- **Page transitions:** moving between pages cross-fades the content while the navbar stays still (cross-document view transitions, `@view-transition` in `_sass/_modern.scss`). Switching the theme reveals the new one as a circle from the toggle button (`toggleThemeFromButton` in `_includes/scripts/theme.js`). Both are off with the system's reduced-motion setting.
+- **Instant navigation:** hovering or pressing a link to another page of the site prerenders it (Speculation Rules, in `_layouts/default.liquid`).
+- **Reading progress:** the bar under the navbar is a CSS scroll-driven animation, with a small script fallback (`_includes/scripts/progressBar.liquid`).
+- **Layout:** publication entries adapt to the list's width with a container query, the BibTeX panel opens to its natural height (`interpolate-size`), and headings and paragraphs avoid lone last words (`text-wrap`).
+
 Page front matter supports `meta_description`, which sets the search and link-preview description without rendering a visible subtitle (`description` does both).
 
 ## Running locally
@@ -52,7 +61,8 @@ Pushing to `master` runs `.github/workflows/deploy.yml`, which:
 1. compiles `_cv/cv.tex` into the CV PDF with `bin/build_cv.py` (cached until `_cv/` changes) and generates the `/cv/` page data from it,
 2. builds the site with `JEKYLL_ENV=production bundle exec jekyll build`,
 3. purges unused CSS and inlines each page's critical CSS (`bin/inline-critical-css.mjs`),
-4. publishes `_site/` to the `gh-pages` branch. On pull requests it skips this and uploads the built site as an artifact instead.
+4. adds a strict `script-src` to each page's Content-Security-Policy (`bin/csp-hashes.mjs`, see below),
+5. publishes `_site/` to the `gh-pages` branch. On pull requests it skips this and uploads the built site as an artifact instead.
 
 The workflow only runs when a path that affects the built site changes. GitHub Pages serves `gh-pages` at kpsarakis.com behind Cloudflare.
 
@@ -66,7 +76,7 @@ GitHub Pages can't set response headers, so Cloudflare adds them. They live in t
   - `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
   - `Referrer-Policy: strict-origin-when-cross-origin`.
 
-The rest of the CSP (`upgrade-insecure-requests`, `object-src`, `base-uri`, `form-action`) is a `<meta>` tag in `_includes/metadata.liquid`.
+The rest of the CSP (`upgrade-insecure-requests`, `object-src`, `base-uri`, `form-action`) is a `<meta>` tag in `_includes/metadata.liquid`. After the build, `bin/csp-hashes.mjs` adds `script-src` to it, page by page: `'self'`, the SHA-256 hash of each inline `<script>` as served, and the URL of any third-party script the page loads. Anything else is blocked, including inline event handlers (`onclick="..."`) and `javascript:` URLs; the script fails the build if a page has one, so write handlers in a script file with `addEventListener`. A local `jekyll serve` doesn't run it, so check script changes in a pull request's built site or with a production build.
 
 HSTS matters during an origin certificate reissue (see Checks): while the Cloudflare proxy is off and GitHub is still provisioning the certificate, returning visitors get a certificate error instead of falling back to HTTP. Do the reissue quickly.
 
@@ -85,7 +95,7 @@ GitHub Actions also run:
 - a daily check that the GitHub Pages origin certificate behind Cloudflare isn't about to expire; on failure, the log lists the steps to reissue it,
 - an axe accessibility audit, on manual trigger.
 
-Dependabot (`.github/dependabot.yml`) opens monthly update PRs for GitHub Actions, gems, and npm packages.
+Dependabot (`.github/dependabot.yml`) opens monthly update PRs for GitHub Actions, gems, and npm packages. Gem versions are pinned in `Gemfile.lock` (Bundler 2.6, the version Ruby 3.4 ships), so every build uses the gems the last update was tested with; Dependabot's PRs update the lock and build the site before you merge.
 
 `INSTALL.md`, `CUSTOMIZE.md`, and `FAQ.md` are upstream al-folio docs kept for reference; they may not match this repository.
 
