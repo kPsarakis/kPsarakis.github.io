@@ -44,15 +44,29 @@ jobs:
               "giscus.repo": "${{ github.repository }}",
               "baseurl": ""
             }
+      - name: Setup Python 🐍
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: "pip"
       - name: Install and Build 🔧
         run: |
-          pip3 install --upgrade jupyter
+          pip install -r requirements.txt
+          python bin/cv_from_latex.py _cv/cv.tex _data/cv_tex.json
           export JEKYLL_ENV=production
           bundle exec jekyll build
-      - name: Purge unused CSS 🧹
+      - name: Setup Node.js 🟢
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+      # The same post-processing as deploy.yml, so axe checks the pages as
+      # they are served.
+      - name: Purge and inline CSS, add the CSP 🧹
         run: |
-          npm install -g purgecss
-          purgecss -c purgecss.config.js
+          npm ci
+          node bin/inline-critical-css.mjs
+          node bin/csp-hashes.mjs
       - name: Get Chromium version 🌐
         # https://github.com/GoogleChromeLabs/chrome-for-testing?tab=readme-ov-file#other-api-endpoints
         run: |
