@@ -143,56 +143,8 @@ hr {
   background: linear-gradient(to right, transparent, var(--global-divider-color) 50%, transparent);
 }
 
-/*
- * Modernized publication-year heading.
- *
- * The original treatment was a flat black/white year aligned to
- * the right with a hairline divider above it — visually mute. The
- * new look:
- *   - Year text uses --global-theme-color (instead of the body
- *     text color), so it reads as a colored section anchor.
- *   - Slightly bolder weight (600 vs the inherited 300) tightens
- *     the year glyphs so they hold their own at small sizes.
- *   - The top divider becomes a gradient that fades to transparent
- *     at both edges (matching the global hr recipe), so it reads
- *     as a soft section break rather than a hard rule.
- *   - Tabular figures + small letter-spacing give the digits a
- *     slightly editorial / monospace cadence — a common modern
- *     convention for date/year stamps in editorial layouts.
- *
- * Selector specificity matches/exceeds _base.scss so cascade order
- * works without !important.
- */
-/*
- * Specificity note: _base.scss nests this rule under
- * `.publications { ... }`, compiling to `.publications h2.bibliography`
- * (0,0,2,1). Anything weaker loses the cascade — verified by
- * inspecting the inlined output of /publications/, where the
- * .publications version wins despite later-source-order rules.
- * Match the parent selector exactly so source order decides the
- * tie in our favor (no !important needed).
- */
-.publications h2.bibliography {
-  /*
-   * 70% theme-color blended with transparent — softens the year
-   * stamp so it reads as a section anchor rather than competing
-   * with the publication titles below it. Same recipe in dark
-   * mode (with hover-color for better contrast).
-   */
-  color: color-mix(in srgb, var(--global-theme-color) 70%, transparent);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  border-top: none;
-  background: linear-gradient(to right, transparent, var(--global-divider-color) 50%, transparent) top left / 100% 1px no-repeat;
-}
-
-html[data-theme="dark"] .publications h2.bibliography {
-  /* In dark mode the theme-color is a brighter cyan; use the
-   * hover-color tier instead so the year reads with comfortable
-   * contrast against the dark page tint. Same 70% softening. */
-  color: color-mix(in srgb, var(--global-hover-color) 70%, transparent);
-}
+/* The publication year headings are styled with the rest of the list
+ * in _base.scss (.publications h2.bibliography). */
 
 /* -----------------------------------------------------------------------------
  * 4. Glassmorphism navbar
@@ -433,13 +385,13 @@ footer.site-footer {
  *     post bodies, etc.)
  *   - Navbar / footer / social icons stay untouched (they live
  *     in <ul>/<nav>/<div>, not <p>)
- *   - Bibliography author/title links keep their existing
- *     dashed-underline brand (not in <p>, in their own .author /
- *     .title divs)
+ *   - Co-author links on /publications are listed by name, so
+ *     they get it too (their color is set in _base.scss)
  * ---------------------------------------------------------------------------*/
 
 p a,
-.styled-table td a {
+.styled-table td a,
+.publications .author a {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0 100%;
   background-size: 0 1.5px;
@@ -774,6 +726,15 @@ html[data-theme="dark"] .profile img:hover {
   background-size: 80% 2px;
 }
 
+/* In the phone menu the links are full-width rows; sized to their text,
+ * the underline spans the word instead of most of the screen. */
+@media (max-width: 575.98px) {
+  .navbar-nav .nav-item .nav-link {
+    width: fit-content;
+    margin-left: auto;
+  }
+}
+
 /* -----------------------------------------------------------------------------
  * 13. Venue badges
  *
@@ -998,12 +959,12 @@ article .clearfix > p:first-of-type {
  * at <576 px). No max-width / negative-margin hacks needed; the
  * layout adapts at every breakpoint.
  *
- * Just keep text-align: center, tighten line-height on the icon
- * row, and hide the empty contact-note placeholder so it
+ * The row starts at the text's left edge, like the paragraphs
+ * above it. Hide the empty contact-note placeholder so it
  * doesn't claim a line-height of empty space.
  */
 .social {
-  text-align: center;
+  text-align: left;
   margin-top: 1.5rem;
 
   /*
@@ -1013,7 +974,7 @@ article .clearfix > p:first-of-type {
   .contact-icons {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 0.75rem 1.35rem;
     font-size: 1.875rem;
@@ -1064,19 +1025,12 @@ article .clearfix > p:first-of-type {
  * a type modifier (.pub-btn-pdf / -blog / -video / -scholar).
  *
  * Design:
- *   - Outline pill at rest (1 px border, 6% bg tint)
- *   - Solid fill on hover (full type accent color, white text)
- *   - 1 px lift on hover, 0.97 scale on press
+ *   - Each kind of link has its own accent (below): an outline pill
+ *     at rest, filled with the accent on hover, with a 1 px lift;
+ *     0.97 scale on press. A button without a kind stays neutral.
  *   - Icon + label flex row, gap 0.4 rem
- *   - 999 px radius for full pill shape
  *   - Tabular-nums on the scholar count so single/double/triple
  *     digit widths render consistently
- *
- * Type accents picked to match the original shields.io colors
- * users may recognize (dark red for PDF, blue for blog, YouTube
- * red for video, Google Scholar blue for scholar) but ramped
- * for the new visual layer (slightly more saturated, theme-
- * coordinated where reasonable).
  * ---------------------------------------------------------------------------*/
 
 .pub-btn {
@@ -1085,12 +1039,13 @@ article .clearfix > p:first-of-type {
   gap: 0.4em;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
-  border: 1px solid;
+  color: var(--global-text-color-light);
+  border: 1px solid color-mix(in srgb, var(--global-text-color) 20%, transparent);
   background: transparent;
   cursor: pointer;
   transition:
@@ -1119,6 +1074,8 @@ article .clearfix > p:first-of-type {
 
   &:hover {
     text-decoration: none;
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
     transform: translateY(-1px);
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.06),
@@ -1128,38 +1085,6 @@ article .clearfix > p:first-of-type {
   &:active {
     transform: scale(0.97);
   }
-}
-
-/* Per-type accents. CSS custom properties scoped to each
- * variant so the same hover formula (fill + white text) reads
- * each accent. Colors picked to match the icon's expected
- * brand association so text + icon read as a unified pair. */
-/*
- * Four distinct color families so no two buttons read as
- * "same kind of thing" at a glance:
- *   pdf      red    (document / Adobe association)
- *   blog     orange (RSS-feed convention)
- *   video    purple (distinct from PDF's red — YouTube red was
- *                    too close)
- *   scholar  blue   (Google-Scholar association)
- */
-.pub-btn-pdf {
-  --pub-btn-accent: #dc2626;
-}
-.pub-btn-blog {
-  --pub-btn-accent: #f59e0b;
-}
-.pub-btn-video {
-  --pub-btn-accent: #7c3aed;
-}
-.pub-btn-scholar {
-  --pub-btn-accent: #4285f4;
-}
-.pub-btn-doi {
-  --pub-btn-accent: #0d9488;
-}
-.pub-btn-bibtex {
-  --pub-btn-accent: #64748b;
 }
 
 /* The BibTeX panel under an entry. Hidden panels are also invisible
@@ -1177,15 +1102,76 @@ article .clearfix > p:first-of-type {
   }
 }
 
+/*
+ * Per-kind accents, a shade per theme: darker on the white page, lighter
+ * on the dark one. Each clears 4.5:1 as text at this size, on the page
+ * and on the button's own tint (closest: Blog in light mode, 4.6:1), and
+ * as the fill behind the hover text: white in light mode, page-colored in
+ * dark mode, where white on these lighter shades is under 3:1.
+ */
+.pub-btn-pdf {
+  --pub-btn-accent: #b91c1c;
+}
+.pub-btn-doi {
+  --pub-btn-accent: #0f766e;
+}
+.pub-btn-video {
+  --pub-btn-accent: #6d28d9;
+}
+.pub-btn-blog {
+  --pub-btn-accent: #b45309;
+}
+.pub-btn-scholar {
+  --pub-btn-accent: #1d4ed8;
+}
+.pub-btn-bibtex {
+  --pub-btn-accent: #475569;
+}
+
+html[data-theme="dark"] {
+  .pub-btn-pdf {
+    --pub-btn-accent: #f87171;
+  }
+  .pub-btn-doi {
+    --pub-btn-accent: #2dd4bf;
+  }
+  .pub-btn-video {
+    --pub-btn-accent: #a78bfa;
+  }
+  .pub-btn-blog {
+    --pub-btn-accent: #fbbf24;
+  }
+  .pub-btn-scholar {
+    --pub-btn-accent: #60a5fa;
+  }
+  .pub-btn-bibtex {
+    --pub-btn-accent: #94a3b8;
+  }
+}
+
+/* Outline at rest, filled on hover; the BibTeX button stays filled
+ * while its panel is open. */
 .pub-btn[class*="pub-btn-"] {
+  --pub-btn-fill-text: #fff;
   color: var(--pub-btn-accent);
   border-color: color-mix(in srgb, var(--pub-btn-accent) 50%, transparent);
   background-color: color-mix(in srgb, var(--pub-btn-accent) 6%, transparent);
 
-  &:hover {
-    background-color: var(--pub-btn-accent);
+  &:hover,
+  &[aria-expanded="true"] {
+    color: var(--pub-btn-fill-text);
     border-color: var(--pub-btn-accent);
-    color: white;
+    background-color: var(--pub-btn-accent);
+  }
+}
+
+html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
+  --pub-btn-fill-text: var(--global-bg-color);
+  background-color: color-mix(in srgb, var(--pub-btn-accent) 14%, transparent);
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: var(--pub-btn-accent);
   }
 }
 
@@ -1193,14 +1179,6 @@ article .clearfix > p:first-of-type {
  * variants align cleanly when stacked vertically. */
 .pub-btn-scholar span {
   font-variant-numeric: tabular-nums;
-}
-
-/* In dark mode the button bg tint gets a touch more saturation
- * to compensate for the darker page surface. The text + border
- * keep their accent colors — they're already chosen to read on
- * dark grounds. */
-html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
-  background-color: color-mix(in srgb, var(--pub-btn-accent) 14%, transparent);
 }
 
 /* -----------------------------------------------------------------------------

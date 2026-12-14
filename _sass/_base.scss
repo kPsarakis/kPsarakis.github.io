@@ -216,10 +216,13 @@ ul.task-list input[type="checkbox"] {
   display: none;
 }
 
+// About page header: the name, and on phones the photo beside it. The
+// margin keeps the name's accent bar off the first paragraph.
 .post-title-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-bottom: 1.5rem;
 
   .post-title {
     flex: 1;
@@ -229,9 +232,15 @@ ul.task-list input[type="checkbox"] {
 }
 
 @media (max-width: 575px) {
+  // On phones the portrait is the header's picture, so it gets real size;
+  // the name sits on its bottom edge.
+  .post-title-row {
+    align-items: flex-end;
+  }
+
   .profile-mobile {
     display: block;
-    width: 64px;
+    width: 112px;
     height: auto;
     flex-shrink: 0;
     border: 2px solid var(--global-divider-color);
@@ -762,22 +771,23 @@ footer.fixed-bottom {
     }
   }
 
+  // Year of the entries that follow: a heading above them on narrow
+  // screens, its own column beside them from 768px up (end of this block).
   h2.bibliography {
-    /*
-     * Year heading between bibliography groups. The original rule
-     * used --global-divider-color for the text itself, which is the
-     * hairline-divider token (intentionally near-background for
-     * subtle separators). Lighthouse flagged it for < 4.5:1 contrast
-     * because the color is literally designed to disappear against
-     * the page. Promote to --global-text-color so the year is
-     * actually readable; keep the divider token on the border-top
-     * where low contrast is correct behavior.
-     */
-    color: var(--global-text-color);
-    border-top: 1px solid var(--global-divider-color);
+    margin: 2rem 0 1rem;
     padding-top: 1rem;
-    margin-top: 2rem;
-    text-align: right;
+    border-top: 1px solid var(--global-divider-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--global-theme-color);
+  }
+
+  // One year and its entries (_pages/publications.md wraps each pair). The
+  // filter hides both when none of the year's entries match.
+  .pub-year:has(> h2.unloaded) {
+    display: none;
   }
 
   ol.bibliography {
@@ -841,6 +851,10 @@ footer.fixed-bottom {
           background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
           border: 1px solid color-mix(in srgb, var(--global-theme-color) 45%, transparent);
         }
+
+        .venue-award i {
+          margin-right: 0.2em;
+        }
       }
 
       .title {
@@ -852,21 +866,18 @@ footer.fixed-bottom {
         margin-top: 0.15rem;
         color: var(--global-text-color-light);
 
-        // Co-author links stay quiet in the list: author color, a faint
-        // underline, theme color on hover.
+        // Co-author links read as plain names: theme color on hover, and
+        // the underline grows in as on links in running text
+        // (_modern.scss section 7, which draws it).
         a {
           color: inherit;
-          text-decoration: underline;
-          text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-          text-decoration-thickness: 1px;
-          text-underline-offset: 0.2em;
+          text-decoration: none;
           transition:
             color 150ms ease,
-            text-decoration-color 150ms ease;
+            background-size 220ms ease;
 
           &:hover {
             color: var(--global-theme-color);
-            text-decoration-color: currentColor;
           }
         }
 
@@ -989,6 +1000,38 @@ footer.fixed-bottom {
       flex-wrap: wrap;
       gap: 0.375rem;
       margin-top: 0.5rem;
+    }
+  }
+
+  // From 768px up each year sits left of its entries and stays in view
+  // while they scroll by. Its section is its sticky range, so it leaves
+  // with the last entry of its year. (Last in this block: it overrides
+  // the list's padding: 0 above.)
+  @media (min-width: 768px) {
+    .pub-year {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      column-gap: 1.25rem;
+
+      & + .pub-year {
+        margin-top: 2rem;
+      }
+    }
+
+    h2.bibliography {
+      position: sticky;
+      top: 57px; // the fixed navbar's height
+      align-self: start;
+      margin: 0;
+      padding-top: 1.25rem;
+      border-top: 0;
+      line-height: 1.2;
+    }
+
+    ol.bibliography {
+      margin: 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--global-divider-color);
     }
   }
 }

@@ -35,7 +35,9 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am a Software Engineer at [Snowflake](https://www.snowflake.com/), on the Streaming Transformations team. I enjoy building systems that make data processing more intuitive, scalable, and developer-friendly. Before joining Snowflake, I was at [Ververica](https://www.ververica.com/), where I worked on the Ververica Platform, which lets users easily create, deploy, and maintain stream processing applications on Apache Flink.
+I am a Software Engineer at [Snowflake](https://www.snowflake.com/), on the Streaming Transformations team. I enjoy building systems that make data processing more intuitive, scalable, and developer-friendly.
+
+Before joining Snowflake, I was at [Ververica](https://www.ververica.com/), where I worked on the Ververica Platform, which lets users easily create, deploy, and maintain stream processing applications on Apache Flink.
 
 I completed my PhD at TU Delft, where I worked at the intersection of stream processing and serverless computing under the supervision of [Asterios Katsifodimos](http://asterios.katsifodimos.com/). My research introduced [Styx](https://github.com/delftdata/styx), a distributed streaming dataflow engine that provides high-performance serializable transactions for stateful cloud applications. Styx aims to make microservice development easy and accessible for everyone by combining the programmability of high-level languages with the scalability and fault-tolerance of modern stream processors.
 

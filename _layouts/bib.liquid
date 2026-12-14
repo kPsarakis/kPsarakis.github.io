@@ -41,6 +41,10 @@
       {% if entry.tag %}
         <span class="badge venue-tag">{{ entry.tag }}</span>
       {% endif %}
+      {% comment %} An award (bib field `award`), marked with a trophy in the theme color. {% endcomment %}
+      {% if entry.award %}
+        <span class="badge venue-tag venue-award"><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ entry.award }}</span>
+      {% endif %}
     </div>
   {% endif %}
 
@@ -109,26 +113,19 @@
 
     <div class="periodical">
       {% assign periodical = entry.journal | default: entry.booktitle | default: entry.school %}
+      {% comment %} The dash in each if tag strips the line break before it, so no space lands before the comma. {% endcomment %}
       <em>{{ periodical }}</em>
-      {% if entry.location %}, {{ entry.location }}{% endif %}
-      {% if entry.month %} {{ entry.month | capitalize }}{% endif %}
-      {% if entry.year %} {{ entry.year }}{% endif %}
+      {%- if entry.location %}, {{ entry.location }}{% endif %}
+      {%- if entry.month %} {{ entry.month | capitalize }}{% endif %}
+      {%- if entry.year %} {{ entry.year }}{% endif %}
     </div>
     <div class="periodical">{{ entry.note | strip }}</div>
 
     <!-- Links -->
     {% comment %}
-      Replaced shields.io <img> badges with native HTML pill
-      buttons (.pub-btn). Wins:
-        - Theme-aware via CSS variables in _modern.scss (dark
-          mode now properly tints; the old shields.io PNGs were
-          locked to their fixed colors).
-        - No external image requests / no CLS risk from late-
-          arriving SVGs / no aspect-ratio mismatches.
-        - Real text labels for screen readers + crawlers.
-        - Modern hover and focus states.
-      Each entry.{pdf,blog,video} or scholar count maps to a
-      type-specific button with its own icon + accent color.
+      Link buttons (.pub-btn, styled in _sass/_modern.scss): one neutral
+      style for all of them; the icon says what each one is. The Google
+      Scholar count shows from site.scholar_badge_min_citations up.
     {% endcomment %}
     <div class="links">
       {% if entry.pdf %}
@@ -181,14 +178,18 @@
             {% endif %}
           {% endfor %}
         {% endif %}
-        <a
-          href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-          class="pub-btn pub-btn-scholar"
-          aria-label="{{ citation_count }} Google Scholar citations"
-        >
-          <i class="ai ai-google-scholar" aria-hidden="true"></i>
-          <span>{{ citation_count }}</span>
-        </a>
+        {% assign citation_count = citation_count | plus: 0 %}
+        {% assign citation_min = site.scholar_badge_min_citations | default: 0 %}
+        {% if citation_count >= citation_min %}
+          <a
+            href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
+            class="pub-btn pub-btn-scholar"
+            aria-label="{{ citation_count }} Google Scholar citations"
+          >
+            <i class="ai ai-google-scholar" aria-hidden="true"></i>
+            <span>{{ citation_count }}</span>
+          </a>
+        {% endif %}
       {% endif %}
     </div>
 
