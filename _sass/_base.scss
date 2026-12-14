@@ -216,10 +216,13 @@ ul.task-list input[type="checkbox"] {
   display: none;
 }
 
+// About page header: the name, and on phones the photo beside it. The
+// margin keeps the name's accent bar off the first paragraph.
 .post-title-row {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-bottom: 1.5rem;
 
   .post-title {
     flex: 1;
@@ -229,9 +232,15 @@ ul.task-list input[type="checkbox"] {
 }
 
 @media (max-width: 575px) {
+  // On phones the portrait is the header's picture, so it gets real size;
+  // the name sits on its bottom edge.
+  .post-title-row {
+    align-items: flex-end;
+  }
+
   .profile-mobile {
     display: block;
-    width: 64px;
+    width: 112px;
     height: auto;
     flex-shrink: 0;
     border: 2px solid var(--global-divider-color);

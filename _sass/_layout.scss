@@ -26,16 +26,11 @@ body.fixed-top-nav {
    * we avoid a visible snap once the progress-bar JS measured-and-
    * set body.style.paddingTop on `load`.
    *
-   * Header uses Bootstrap's `navbar-expand-sm`, so below 576px the
-   * navbar collapses to a toggler-only ~43px row; from 576px up the
-   * expanded nav is ~57px tall (measured via Lighthouse against
-   * this exact site, not Bootstrap defaults).
+   * The navbar is ~57px tall at every width: below 576px
+   * (Bootstrap's `navbar-expand-sm`) the links collapse behind the
+   * toggler, but the name stays in the row on every page.
    */
   padding-top: 57px;
-
-  @media (max-width: 575.98px) {
-    padding-top: 43px;
-  }
 }
 
 body.sticky-bottom-footer {

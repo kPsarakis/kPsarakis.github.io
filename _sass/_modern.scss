@@ -726,6 +726,15 @@ html[data-theme="dark"] .profile img:hover {
   background-size: 80% 2px;
 }
 
+/* In the phone menu the links are full-width rows; sized to their text,
+ * the underline spans the word instead of most of the screen. */
+@media (max-width: 575.98px) {
+  .navbar-nav .nav-item .nav-link {
+    width: fit-content;
+    margin-left: auto;
+  }
+}
+
 /* -----------------------------------------------------------------------------
  * 13. Venue badges
  *
@@ -950,12 +959,12 @@ article .clearfix > p:first-of-type {
  * at <576 px). No max-width / negative-margin hacks needed; the
  * layout adapts at every breakpoint.
  *
- * Just keep text-align: center, tighten line-height on the icon
- * row, and hide the empty contact-note placeholder so it
+ * The row starts at the text's left edge, like the paragraphs
+ * above it. Hide the empty contact-note placeholder so it
  * doesn't claim a line-height of empty space.
  */
 .social {
-  text-align: center;
+  text-align: left;
   margin-top: 1.5rem;
 
   /*
@@ -965,7 +974,7 @@ article .clearfix > p:first-of-type {
   .contact-icons {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 0.75rem 1.35rem;
     font-size: 1.875rem;
