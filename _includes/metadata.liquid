@@ -35,7 +35,8 @@
 
   script-src is added after the build by bin/csp-hashes.mjs: 'self', the
   SHA-256 hash of each inline <script> on the page and the URL of any
-  third-party script it loads. So inline event handlers (onclick="...")
+  third-party script it loads (plus Cloudflare's analytics beacon, which
+  Cloudflare adds at the edge). So inline event handlers (onclick="...")
   and javascript: URLs are blocked; that script fails the build on them.
   A local `jekyll serve` has no script-src. style-src stays open: the
   critical CSS is inlined per page and some templates use style="".
