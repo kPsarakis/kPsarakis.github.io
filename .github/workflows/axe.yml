@@ -13,11 +13,12 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: "URL to be checked (e.g.: blog/)"
+        description: "Pages to check, separated by spaces (e.g.: cv/ teaching/). Default: the home page and publications/"
         required: false
 
 env:
-  URL: ""
+  # Checked when no pages are given: the home page and the longest page.
+  PAGES: "/ publications/"
 
 permissions:
   contents: read
@@ -71,9 +72,22 @@ jobs:
         # https://github.com/dequelabs/axe-core-npm/tree/develop/packages/cli
         # Uses the runner's preinstalled Chrome and the chromedriver that
         # ships with it ($CHROMEWEBDRIVER), so their versions always match.
+        # Each page is checked in the light theme and then the dark one: the
+        # site follows the browser's color scheme, and force-dark-mode makes
+        # Chrome report dark. Both runs go ahead; the step fails if either
+        # finds a violation.
+        env:
+          INPUT_PAGES: ${{ github.event.inputs.url }}
         run: |
           google-chrome --version
           "$CHROMEWEBDRIVER/chromedriver" --version
           npm install -g @axe-core/cli http-server
           http-server _site/ &
-          axe --chromedriver-path "$CHROMEWEBDRIVER/chromedriver" http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          urls=()
+          for page in ${INPUT_PAGES:-$PAGES}; do urls+=("http://localhost:8080/${page#/}"); done
+          status=0
+          echo "Light theme:"
+          axe --chromedriver-path "$CHROMEWEBDRIVER/chromedriver" "${urls[@]}" --load-delay=1500 --exit || status=1
+          echo "Dark theme:"
+          axe --chromedriver-path "$CHROMEWEBDRIVER/chromedriver" "${urls[@]}" --load-delay=1500 --chrome-options="force-dark-mode" --exit || status=1
+          exit $status
