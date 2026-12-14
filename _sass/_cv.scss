@@ -231,7 +231,9 @@ ul.timeline li::before {
  * /cv/ page built from _cv/cv.tex (_pages/cv.md)
  *****************************/
 
-.cv-page {
+// .entry-list reuses the entry layout elsewhere (the courses on /teaching).
+.cv-page,
+.entry-list {
   .cv-actions {
     display: flex;
     flex-wrap: wrap;
@@ -293,6 +295,10 @@ ul.timeline li::before {
   .cv-entry-sub {
     font-style: italic;
     color: var(--global-text-color-light);
+  }
+
+  .cv-entry-text {
+    margin: 0.4rem 0 0;
   }
 
   .cv-list {

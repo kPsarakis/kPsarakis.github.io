@@ -3,14 +3,49 @@
 // Toggle between system theme and its opposite.
 // If following system: switch to the opposite of the system preference.
 // If overriding: go back to system.
-let toggleThemeSetting = () => {
+let toggleThemeSetting = (animated = true) => {
   let themeSetting = determineThemeSetting();
   if (themeSetting == "system") {
     const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setThemeSetting(systemIsDark ? "light" : "dark");
+    setThemeSetting(systemIsDark ? "light" : "dark", animated);
   } else {
-    setThemeSetting("system");
+    setThemeSetting("system", animated);
   }
+};
+
+// Toggle the theme from the button: where view transitions are supported,
+// the new theme grows as a circle from the button (styles under
+// html.theme-switching in _modern.scss). Otherwise, and with reduced motion,
+// it falls back to the color cross-fade.
+let toggleThemeFromButton = (button) => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduceMotion) {
+    toggleThemeSetting();
+    return;
+  }
+
+  const rect = button.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  const root = document.documentElement;
+
+  root.classList.add("theme-switching");
+  // No color cross-fade inside the transition: the new snapshot has to show
+  // the final colors.
+  const transition = document.startViewTransition(() => toggleThemeSetting(false));
+  transition.ready
+    .then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 420, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    })
+    .catch(() => {});
+  // A skipped transition (e.g. the tab is hidden) can reject; the theme has
+  // switched either way.
+  const done = () => root.classList.remove("theme-switching");
+  transition.finished.then(done, done);
 };
 
 // Change the theme setting and apply the theme.
@@ -64,6 +99,13 @@ let applyTheme = (animated = true) => {
   }
 
   document.documentElement.setAttribute("data-theme", theme);
+
+  // Tint the browser's own UI (mobile address bar, etc.) with the page
+  // background of the theme in use, which may differ from the system one.
+  const pageBackground = getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color").trim();
+  if (pageBackground) {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", pageBackground));
+  }
 
   // Add class to tables.
   let tables = document.getElementsByTagName("table");
@@ -271,7 +313,7 @@ let initTheme = () => {
     const mode_toggle = document.getElementById("light-toggle");
 
     mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
+      toggleThemeFromButton(mode_toggle);
     });
   });
 

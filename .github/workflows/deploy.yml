@@ -172,6 +172,12 @@ jobs:
         # cross-page Bootstrap rules that no single page actually
         # used).
         run: node bin/inline-critical-css.mjs
+      - name: Lock down scripts with the Content-Security-Policy 🔒
+        # Last step that changes the HTML: hashes each page's inline scripts
+        # as they will be served and adds them to the page's CSP script-src.
+        # Fails if a page has an inline event handler or javascript: URL,
+        # which the policy would block.
+        run: node bin/csp-hashes.mjs
       - name: Upload the built site for review 🔍
         # Pull requests only: download from the run's summary page to look at
         # the pages a change produces. Fonts and videos left out for size.

@@ -1,8 +1,13 @@
 ---
 ---
-<div class="row">
+{% comment %}
+  One publication: a venue column (chips) and the entry. The grid lives in
+  _sass/_base.scss (.pub-entry); on narrow screens the chips move above the
+  title.
+{% endcomment %}
+<div class="pub-entry">
   {% if site.enable_publication_thumbnails %}
-    <div class="col col-sm-2 abbr">
+    <div class="abbr">
       {%- if entry.abbr -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
@@ -10,7 +15,7 @@
             {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
           <abbr
-            class="badge rounded w-100"
+            class="badge venue-badge"
             {% if venue_style %}
               {{ venue_style }}
             {% endif -%}
@@ -22,7 +27,7 @@
             {% endif %}
           </abbr>
         {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
+          <abbr class="badge venue-badge">{{ entry.abbr }}</abbr>
         {% endif %}
       {% endif %}
       {% if entry.preview %}
@@ -34,12 +39,12 @@
         {% endif %}
       {% endif %}
       {% if entry.tag %}
-        <span class="award badge w-100">{{ entry.tag }}</span>
+        <span class="badge venue-tag">{{ entry.tag }}</span>
       {% endif %}
     </div>
   {% endif %}
 
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="pub-body">
     <div class="title">{{ entry.title }}</div>
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}

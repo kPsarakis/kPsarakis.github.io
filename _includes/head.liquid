@@ -129,12 +129,16 @@
 <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
 <link rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
 
-<!-- Code Syntax Highlighting -->
+<!--
+  Code Syntax Highlighting. Not render-blocking: with dark mode on,
+  theme.js (initTheme, below) sets this link's media for the theme in use.
+  No onload handler: the Content-Security-Policy added after the build
+  (bin/csp-hashes.mjs) blocks inline event handlers.
+-->
 <link
   rel="stylesheet"
   href="{{ '/assets/css/jekyll-pygments-themes-github.css' | relative_url | bust_file_cache }}"
-  media="print"
-  onload="this.media='all'"
+  media="{% if site.enable_darkmode %}none{% else %}all{% endif %}"
   id="highlight_theme_light"
 >
 

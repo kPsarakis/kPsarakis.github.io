@@ -9,8 +9,10 @@
   color-scheme: light;
   --global-bg-color: #{$white-color};
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
+  // Near-black rather than #000, and a muted grey that keeps 4.5:1 on white
+  // ($grey-color, #828282, is 3.9:1, under WCAG AA for body-size text).
+  --global-text-color: #1b1e23;
+  --global-text-color-light: #5d636d;
   --global-theme-color: #{#0066a2};
   --global-hover-color: #{#00a6d6};
   --global-hover-text-color: #{#00a6d6};
@@ -83,7 +85,7 @@ html[data-theme="dark"] {
   --global-bg-color: #{$grey-color-dark};
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #9ca1a9;
   --global-theme-color: #{$cyan-color};
   --global-hover-color: #{$light-cyan-color};
   --global-hover-text-color: #{$white-color};

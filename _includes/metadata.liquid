@@ -33,10 +33,12 @@
   - form-action 'self':        submitted forms stay on-origin. Prevents a
                                compromised / injected form target.
 
-  Deliberately *not* locked down yet: script-src / style-src / connect-src.
-  Doing so correctly requires per-inline-script SHA-256 hashes for the
-  ~20 inline <script> blocks across _includes/ plus an external origin
-  allowlist, which is a multi-commit effort. Tracked as a follow-up.
+  script-src is added after the build by bin/csp-hashes.mjs: 'self', the
+  SHA-256 hash of each inline <script> on the page and the URL of any
+  third-party script it loads. So inline event handlers (onclick="...")
+  and javascript: URLs are blocked; that script fails the build on them.
+  A local `jekyll serve` has no script-src. style-src stays open: the
+  critical CSS is inlined per page and some templates use style="".
 {%- endcomment -%}
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; form-action 'self'">
 
@@ -45,6 +47,15 @@
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% comment %}
+  Both color schemes are supported, so the browser paints the right canvas
+  before the CSS arrives. theme-color tints mobile browser UI; theme.js
+  updates both tags when the visitor picks a theme other than the system's.
+  Keep the colors in step with --global-bg-color in _sass/_themes.scss.
+{% endcomment %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1d" media="(prefers-color-scheme: dark)">
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}
