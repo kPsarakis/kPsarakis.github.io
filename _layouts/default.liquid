@@ -83,5 +83,25 @@
     {% include scripts/jekyll_tabs.liquid %}
     {% include scripts/back_to_top.liquid %}
     {% include scripts/search.liquid %}
+    {% comment %}
+      Speculation Rules: prerender a page of this site when the visitor
+      hovers or presses a link to it ("moderate"), so the navigation is
+      instant. Files under /assets/ (the CV PDF, images) are left alone.
+      Browsers without support ignore this. bin/csp-hashes.mjs allows it
+      in the Content-Security-Policy by its hash, like the other inline
+      scripts.
+    {% endcomment %}
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/assets/*", "/*.xml", "/*.txt"] } }]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </body>
 </html>

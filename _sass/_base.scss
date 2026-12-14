@@ -253,8 +253,7 @@ ul.task-list input[type="checkbox"] {
 
   .more-info {
     margin-bottom: 5px;
-    margin-top: 5px;
-    font-family: monospace;
+    margin-top: 0.75rem;
 
     // On mobile the lines sit above the text instead of beside it.
     @media (max-width: 575px) {
@@ -554,17 +553,6 @@ footer.fixed-bottom {
   }
 }
 
-footer.sticky-bottom {
-  border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
-
-  .container {
-    text-align: center;
-  }
-}
-
 // CV
 
 .cv {
@@ -796,23 +784,51 @@ footer.sticky-bottom {
     list-style: none;
     padding: 0;
     margin-top: 0;
+    // Entries lay out by the list's own width (see @container below), not
+    // the viewport's.
+    container-type: inline-size;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
 
-      .preview {
+      // Venue chips in a fixed column on the left, the entry on the right.
+      .pub-entry {
+        display: grid;
+        grid-template-columns: 6.75rem minmax(0, 1fr);
+        column-gap: 1.25rem;
+        align-items: start;
       }
 
       .abbr {
-        margin-bottom: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        padding-top: 0.2rem;
 
-        abbr {
-          display: inline-block;
+        .venue-badge,
+        .venue-tag {
+          display: block;
+          margin: 0;
+          padding: 0.375em 0.5em;
+          border-radius: 0.375rem;
+          font-size: 0.6875rem;
+          font-weight: 700;
+          line-height: 1.25;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          text-align: center;
+          white-space: normal;
+          text-decoration: none;
+          box-shadow: none;
+        }
+
+        .venue-badge {
+          color: #fff;
           background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
 
-          a {
-            color: white;
+          a,
+          div {
+            color: inherit;
 
             &:hover {
               text-decoration: none;
@@ -820,29 +836,43 @@ footer.sticky-bottom {
           }
         }
 
-        .award {
-          color: var(--global-theme-color) !important;
-          border: 1px solid var(--global-theme-color);
+        .venue-tag {
+          color: var(--global-theme-color);
+          background-color: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
+          border: 1px solid color-mix(in srgb, var(--global-theme-color) 45%, transparent);
         }
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 600;
+        line-height: 1.35;
       }
 
       .author {
+        margin-top: 0.15rem;
+        color: var(--global-text-color-light);
+
+        // Co-author links stay quiet in the list: author color, a faint
+        // underline, theme color on hover.
         a {
-          border-bottom: 1px dashed var(--global-theme-color);
+          color: inherit;
+          text-decoration: underline;
+          text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.2em;
+          transition:
+            color 150ms ease,
+            text-decoration-color 150ms ease;
 
           &:hover {
-            border-bottom-style: solid;
-            text-decoration: none;
+            color: var(--global-theme-color);
+            text-decoration-color: currentColor;
           }
         }
 
         > em {
-          border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
         }
 
         > span.more-authors {
@@ -939,6 +969,56 @@ footer.sticky-bottom {
       border-color: var(--global-highlight-color);
     }
   }
+
+  ol.bibliography li {
+    .periodical {
+      color: var(--global-text-color-light);
+      font-size: 0.9375rem;
+
+      em {
+        color: inherit;
+      }
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// Narrow lists (phones): the chips sit in a row above the title instead of
+// in their own column.
+@container (width < 34rem) {
+  .publications ol.bibliography li {
+    .pub-entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .abbr {
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding-top: 0;
+      margin-bottom: 0.4rem;
+
+      .venue-badge,
+      .venue-tag {
+        display: inline-block;
+      }
+    }
+  }
+}
+
+// Dark mode: page-colored text on the bright cyan venue chips. White on
+// them is 3.3:1, under WCAG AA at this size.
+html[data-theme="dark"] .publications ol.bibliography li .abbr .venue-badge {
+  color: var(--global-bg-color);
 }
 
 // Rouge Color Customization
@@ -1017,76 +1097,6 @@ html.transition *:after {
       }
     }
   }
-}
-
-progress {
-  /* Positioning */
-  position: fixed;
-  left: 0;
-  /*
-   * Match the body.fixed-top-nav padding-top split (see
-   * _layout.scss). Keeping this in sync prevents the progress bar
-   * from sitting on top of the navbar on mobile or floating in
-   * empty space below it on desktop. Used to be a flat 56px.
-   */
-  top: 57px;
-  z-index: 10;
-
-  @media (max-width: 575.98px) {
-    top: 43px;
-  }
-
-  /* Dimensions */
-  width: 100%;
-  height: 1px;
-
-  /* Reset the appearance */
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-
-  /* Get rid of the default border in Firefox/Opera. */
-  border: none;
-
-  /* Progress bar container for Firefox/IE10  */
-  background-color: transparent;
-
-  /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
-}
-
-progress::-webkit-progress-bar {
-  background-color: transparent;
-}
-
-progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
-}
-
-progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
-}
-
-.progress-container {
-  width: 100%;
-  background-color: transparent;
-  position: fixed;
-  /* Same breakpoint split as `progress` above — see comment there. */
-  top: 57px;
-  left: 0;
-  height: 5px;
-  display: block;
-
-  @media (max-width: 575.98px) {
-    top: 43px;
-  }
-}
-
-.progress-bar {
-  background-color: var(--global-theme-color);
-  width: 0%;
-  display: block;
-  height: inherit;
 }
 
 /* Copy button */
@@ -1475,125 +1485,89 @@ ninja-keys::part(ninja-input-wrapper) {
 
 // highlight-search-term
 ::highlight(search) {
-  background-color: var(--global-theme-color);
+  // A tint, not the solid theme color: the text over it keeps its contrast.
+  background-color: color-mix(in srgb, var(--global-hover-color) 35%, transparent);
   color: var(--global-text-color);
 }
 
+/*
+ * .styled-table: the MSc thesis table on /teaching. Hairline rows on the
+ * card surface, a quiet uppercase header, and only the thesis titles in
+ * the link color, so the table doesn't read as a wall of blue.
+ */
 .styled-table {
-  border-collapse: collapse;
-  margin: 20px 0;
-  font-size: 1rem;
-  /*
-   * `font-family: "Inter", sans-serif` was here originally, but Inter
-   * is never loaded anywhere on this site (no @font-face) — the
-   * declaration silently fell through to plain sans-serif, the OS
-   * default. Meanwhile the surrounding body uses the
-   * "Roboto, Roboto Fallback, ..." stack with metric overrides for
-   * stable swap. The two rendering systems had different intrinsic
-   * line metrics, so when body content reflowed during Roboto's
-   * font-display: optional swap, the table's relative position
-   * shifted — the "table readjusting on first paint" effect.
-   *
-   * Removed font-family entirely so the table inherits body's
-   * stack. Now table cells use Roboto (or the metric-matched
-   * fallback) just like everything else, layout stays consistent.
-   */
-  min-width: 500px;
-  border-radius: 8px;
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid color-mix(in srgb, var(--global-text-color) 12%, transparent);
+  border-radius: 0.75rem;
   overflow: hidden;
-  background: var(--global-bg-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-.styled-table thead tr {
-  background: linear-gradient(90deg, var(--global-hover-color), var(--global-theme-color));
-  color: var(--global-bg-color);
-  text-align: left;
-}
-
-html[data-theme="dark"] .styled-table thead tr {
-  color: #{$white-color};
-}
-
-.styled-table th {
-  padding: 16px;
-  font-weight: 600;
-  text-align: left;
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.styled-table td {
-  padding: 16px;
-  border-right: 1px solid var(--global-divider-color);
-}
-
-.styled-table tbody tr {
-  border-bottom: thin solid var(--global-divider-color);
-  /*
-   * The 300 ms transition that used to live here fired during
-   * JS-driven class mutations on first paint (no_defer.js adds
-   * .table-hover / .table-dark to non-styled-table tables, and
-   * any cascading bg-color recompute would animate over 300 ms),
-   * producing a visible "settling" of the table after load. The
-   * :hover rule below still declares its own transition, so
-   * hovering INTO a row still animates smoothly; un-hover is now
-   * instant, which is fine — the feedback users perceive is the
-   * hover-on direction.
-   */
-}
-
-.styled-table tbody tr:nth-of-type(even) {
-  background-color: var(--global-code-bg-color);
-}
-
-.styled-table tbody tr:last-of-type {
-  border-bottom: 2px solid var(--global-hover-color);
-}
-
-.styled-table tbody tr:hover,
-.styled-table tbody tr.active-row:hover {
-  /* Lightened theme-hover (≈35% hover tint on white) so text stays
-     readable without relying on a color swap. */
-  background-color: color-mix(in srgb, var(--global-hover-color) 35%, white);
-  transition: background-color 0.3s ease;
-}
-
-html[data-theme="dark"] .styled-table tbody tr:hover {
-  color: #{$white-color};
-}
-
-.styled-table tbody tr.active-row {
-  color: var(--global-hover-color);
-  background-color: var(--global-code-bg-color);
-}
-
-/* Compact inline version for citation metrics */
-.styled-table.styled-table--small {
-  font-size: 0.85rem;
-  min-width: unset;
-  width: auto;
-  margin: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-
-  thead tr {
-    background: linear-gradient(90deg, var(--global-divider-color), var(--global-code-bg-color));
-    color: var(--global-text-color);
-  }
 
   th,
   td {
-    padding: 6px 10px;
-    color: var(--global-text-color);
-    border-right: 1px solid var(--global-divider-color);
+    // The global `table td` rule above sets 1rem; follow the table's size.
+    font-size: inherit;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in srgb, var(--global-text-color) 9%, transparent);
   }
 
-  tbody tr:nth-of-type(even) {
-    background-color: var(--global-code-bg-color);
+  thead th {
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    background: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
   }
 
-  tbody tr:hover {
-    background-color: var(--global-card-bg-color);
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+    }
+  }
+
+  // Student names: body color, link color on hover.
+  td:first-child a {
     color: var(--global-text-color);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  // Year: muted, right-aligned figures.
+  th:last-child,
+  td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  td:last-child {
+    color: var(--global-text-color-light);
+  }
+
+  @media (max-width: 575.98px) {
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: 0.65rem 0.6rem;
+    }
   }
 }
 

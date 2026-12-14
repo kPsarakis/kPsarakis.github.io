@@ -136,13 +136,13 @@
         </ul>
       </div>
     </div>
+    {% if site.enable_progressbar %}
+      {% comment %}
+        Reading-progress bar along the navbar's bottom edge. A CSS
+        scroll-driven animation fills it (_modern.scss); browsers without
+        scroll timelines get the fallback in scripts/progressBar.liquid.
+      {% endcomment %}
+      <div id="progress" class="scroll-progress" aria-hidden="true"></div>
+    {% endif %}
   </nav>
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
-  {% endif %}
 </header>

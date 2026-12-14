@@ -94,15 +94,21 @@ body {
     "Helvetica Neue",
     Arial,
     sans-serif;
-  font-weight: 300;
-  line-height: 1.5;
+  /*
+   * MDB's Material look set body copy in Roboto Light (300). It reads
+   * thin and grey on most screens, so body text is Regular (400); the
+   * variable font covers both from the same file.
+   */
+  font-weight: 400;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /*
- * Headings (MDB v4.20: _free/_typography.scss line ~45).
- * BS4 defaults headings to weight 500; MDB lightened them to 300 to
- * match its "Material" aesthetic. Restored here so the post-title
- * last name (outside the .font-weight-bold span) stays thin.
+ * Headings. MDB lightened them to 300; semibold gives the hierarchy
+ * back now that the body is 400.
  */
 h1,
 h2,
@@ -110,7 +116,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 300;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /*

@@ -45,7 +45,7 @@ rss_icon: true
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false # in the page flow; a fixed footer covers content on phones
 search_enabled: false
 socials_in_search: true
 bib_search: true

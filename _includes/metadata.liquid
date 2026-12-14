@@ -45,6 +45,15 @@
 <!-- Standard metadata -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% comment %}
+  Both color schemes are supported, so the browser paints the right canvas
+  before the CSS arrives. theme-color tints mobile browser UI; theme.js
+  updates both tags when the visitor picks a theme other than the system's.
+  Keep the colors in step with --global-bg-color in _sass/_themes.scss.
+{% endcomment %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1d" media="(prefers-color-scheme: dark)">
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}

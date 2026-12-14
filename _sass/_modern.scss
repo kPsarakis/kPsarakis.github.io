@@ -270,8 +270,8 @@ html[data-theme="dark"] .publications h2.bibliography {
  * ---------------------------------------------------------------------------*/
 
 /*
- * The site uses footer_fixed: true → renders <footer class="fixed-bottom">,
- * not .sticky-bottom. Style the actually-rendered variant.
+ * footer_fixed: true renders <footer class="fixed-bottom"> instead of the
+ * in-flow footer below. Kept styled in case the setting is flipped back.
  *
  * .fixed-bottom uses --global-footer-bg-color which is dark grey
  * in light mode and light grey in dark mode (intentionally
@@ -316,11 +316,51 @@ footer.fixed-bottom {
   font-variant-numeric: tabular-nums;
 }
 
-/* The .sticky-bottom variant gets the same gradient top divider
- * so themes that flip footer_fixed off still get the upgrade. */
-footer.sticky-bottom {
+/*
+ * The in-flow footer (footer_fixed: false, the default since the 2027
+ * refresh). Same surface as the page, so it doesn't read as a separate
+ * band; the theme-colored fade at the top edge mirrors the navbar's
+ * bottom edge. Copyright on the left and "Last updated" on the right,
+ * stacked and centered on narrow screens.
+ */
+footer.site-footer {
+  /* Bootstrap 5's .sticky-bottom utility (position: sticky; bottom: 0)
+   * shares the class name the back-to-top script looks for; keep the
+   * footer in the flow. */
+  position: static;
+  margin-top: 4rem;
+  padding: 1.5rem 0 1.75rem;
   border-top: none;
-  background: linear-gradient(to right, transparent, var(--global-divider-color) 50%, transparent) top left / 100% 1px no-repeat;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--global-theme-color) 40%, transparent) 50%, transparent) top left / 100%
+    1px no-repeat;
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    text-align: left;
+  }
+
+  span,
+  time,
+  a {
+    color: var(--global-text-color-light);
+  }
+
+  a:hover {
+    color: var(--global-theme-color);
+  }
+
+  @media (max-width: 575.98px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
 }
 
 /* -----------------------------------------------------------------------------
@@ -589,9 +629,9 @@ html[data-theme="dark"] .info-icon {
  */
 .profile .more-info .info-line {
   display: block;
-  margin: 0.25rem 0;
+  margin: 0.3rem 0;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   letter-spacing: 0.01em;
   color: var(--global-text-color);
 
@@ -735,39 +775,11 @@ html[data-theme="dark"] .profile img:hover {
 }
 
 /* -----------------------------------------------------------------------------
- * 13. Venue badge polish
+ * 13. Venue badges
  *
- * The venue pills on /publications (VLDB, ACM SIGMOD, etc.) use
- * the bare `.badge` class with inline bg-color from
- * _data/venues.yml. _mdb-compat carries the MDB v4.20 shadow
- * recipe (0 2 5 + 0 2 10 at 16/12% — flat 2018 drop shadow).
- * Modernize:
- *   - Softer dual shadow matching the card recipe in section 2
- *   - Letter-spacing 0.04em + smallcaps so multi-letter venue
- *     codes (CIDR, ICDE, EDBT, VLDB) read as editorial venue
- *     stamps rather than form labels
- *   - Slightly tighter font-size (0.7rem) so the pills don't
- *     compete with the publication title.
- *
- * Specificity matches _mdb-compat's `.badge` exactly (0,0,1,0);
- * source order (modern is loaded last in main.scss) wins.
+ * The venue chips on /publications are styled with the rest of the entry
+ * layout in _base.scss (.publications .venue-badge / .venue-tag).
  * ---------------------------------------------------------------------------*/
-
-.badge {
-  letter-spacing: 0.04em;
-  font-variant-caps: all-small-caps;
-  font-size: 0.7rem;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.06),
-    0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-html[data-theme="dark"] .badge {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 4px 12px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
 
 /* -----------------------------------------------------------------------------
  * 14. Custom scrollbar
@@ -951,31 +963,6 @@ article .clearfix > p:first-of-type {
  * ---------------------------------------------------------------------------*/
 
 /* -----------------------------------------------------------------------------
- * 21a. Styled-table row hover gradient
- *
- * The original hover rule in _base.scss used a flat
- * `color-mix(hover-color 35%, white)` background — works in
- * light mode but in dark mode it produces a light-on-dark band
- * because the mix base is hardcoded to white. Replace with a
- * theme→hover gradient at low alpha (18%) blended over
- * transparent, so the hover state composes with whatever the
- * underlying row bg is in either mode.
- *
- * Same specificity as _base's rule (0,0,2,2). Source order wins
- * since _modern.scss is loaded last.
- * ---------------------------------------------------------------------------*/
-
-.styled-table tbody tr:hover,
-.styled-table tbody tr.active-row:hover {
-  background-color: transparent;
-  background-image: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--global-theme-color) 35%, transparent),
-    color-mix(in srgb, var(--global-hover-color) 35%, transparent)
-  );
-}
-
-/* -----------------------------------------------------------------------------
  * 21. Gradient-colored social icons (about page bottom row)
  *
  * The .contact-icons row at the bottom of /about used a flat
@@ -1017,10 +1004,25 @@ article .clearfix > p:first-of-type {
  */
 .social {
   text-align: center;
-  margin-top: 0.5rem;
+  margin-top: 1.5rem;
 
+  /*
+   * One evenly spaced row (two on the narrowest phones). Icons are
+   * smaller than _base.scss's 2.5rem: the gradient fill carries them.
+   */
   .contact-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1.35rem;
+    font-size: 1.875rem;
     line-height: 1;
+
+    @media (max-width: 575.98px) {
+      gap: 0.75rem 0.9rem;
+      font-size: 1.6rem;
+    }
   }
 
   .contact-note:empty {
@@ -1199,6 +1201,271 @@ article .clearfix > p:first-of-type {
  * dark grounds. */
 html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
   background-color: color-mix(in srgb, var(--pub-btn-accent) 14%, transparent);
+}
+
+/* -----------------------------------------------------------------------------
+ * 23. Section headings
+ *
+ * Markdown h2s directly in a page (Teaching's "Courses", "MSc Thesis
+ * Supervision") match the CV page's section headings: theme color, a
+ * hairline underneath. Year headings on /publications and the CV's own
+ * sections are not direct children of <article>, so they keep their
+ * own styles.
+ * ---------------------------------------------------------------------------*/
+
+.post article > h2 {
+  margin: 2.25rem 0 1rem;
+  padding-bottom: 0.3rem;
+  font-size: 1.35rem;
+  color: var(--global-theme-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.post article > h2:first-child {
+  margin-top: 0.5rem;
+}
+
+/* -----------------------------------------------------------------------------
+ * 24. Publications: filter field and citation summary
+ *
+ * The filter is a full-size search field; the citation summary is a
+ * compact table at reading size (it was 0.55rem) with right-aligned
+ * figures, and the date it was updated underneath.
+ * ---------------------------------------------------------------------------*/
+
+.citations-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.bibsearch-form-input {
+  flex: 1 1 16rem;
+  max-width: 22rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--global-text-color);
+  background-color: var(--global-card-bg-color);
+  /* Magnifier: a fixed mid-grey reads on both themes. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9099' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0.8rem 50%;
+  background-size: 1rem;
+  border: 1px solid color-mix(in srgb, var(--global-text-color) 18%, transparent);
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  &::placeholder {
+    color: var(--global-text-color-light);
+    opacity: 1;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--global-theme-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--global-theme-color) 22%, transparent);
+  }
+}
+
+.citations-table {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.3rem 0 0.3rem 1.1rem;
+    font-size: inherit;
+    text-align: right;
+    border-bottom: 1px solid color-mix(in srgb, var(--global-text-color) 9%, transparent);
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  thead th {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    border-bottom-color: color-mix(in srgb, var(--global-text-color) 18%, transparent);
+  }
+
+  tbody td {
+    color: var(--global-text-color);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  caption {
+    caption-side: bottom;
+    padding: 0.4rem 0 0;
+    font-size: 0.75rem;
+    text-align: right;
+    color: var(--global-text-color-light);
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 25. Platform features (2027 refresh)
+ *
+ * Progressive enhancements. Each one is a no-op in a browser without the
+ * feature, which then behaves as before.
+ * ---------------------------------------------------------------------------*/
+
+/*
+ * Cross-document view transitions: moving between pages cross-fades the
+ * content while the navbar stays still (it has its own transition name,
+ * so it is not part of the fade).
+ */
+@view-transition {
+  navigation: auto;
+}
+
+#navbar {
+  view-transition-name: site-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/*
+ * Theme switch: theme.js wraps the switch in a view transition and grows
+ * the new theme as a circle from the toggle button. During it the navbar
+ * joins the root snapshot so the circle covers it too, and the default
+ * cross-fade is off.
+ */
+html.theme-switching {
+  #navbar {
+    view-transition-name: none;
+  }
+
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/*
+ * Reading-progress bar along the navbar's bottom edge, filled by a
+ * scroll-driven animation. Without scroll timelines, the script in
+ * scripts/progressBar.liquid sets --scroll-progress instead.
+ */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--global-theme-color), var(--global-hover-color));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/*
+ * Keep the page from shifting sideways between pages with and without a
+ * scrollbar (About fits a desktop screen; Publications scrolls).
+ * Form controls and checkboxes pick up the theme color.
+ */
+html {
+  scrollbar-gutter: stable;
+  accent-color: var(--global-theme-color);
+}
+
+/* Balanced headings; no one-word last lines in running text. */
+h1,
+h2,
+h3,
+h4,
+.publications .title {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+/*
+ * The BibTeX panel opens to its natural height instead of animating
+ * max-height towards an arbitrary 100em (which made the open and close
+ * timing uneven). Browsers without interpolate-size open it instantly.
+ */
+.publications {
+  interpolate-size: allow-keywords;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .publications ol.bibliography li .hidden {
+    max-height: none;
+    height: 0;
+    transition:
+      height 220ms ease,
+      visibility 220ms;
+  }
+
+  .publications ol.bibliography li .hidden.open {
+    height: auto;
+  }
+}
+
+/* Mobile menu button: no box around the bars, a focus ring instead. */
+.navbar-toggler {
+  border: 0;
+  padding: 0.5rem 0.25rem;
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
