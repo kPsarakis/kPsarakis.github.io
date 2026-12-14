@@ -87,4 +87,6 @@ jobs:
           npm install -g @axe-core/cli
           npm install -g http-server
           http-server _site/ &
-          axe --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
+          # --chrome-path: the Chrome set up above, which the chromedriver
+          # version matches; without it axe starts the runner's own Chrome.
+          axe --chrome-path "${{ steps.setup-chrome.outputs.chrome-path }}" --chromedriver-path $(npm root -g)/chromedriver/bin/chromedriver http://localhost:8080/${{ github.event.inputs.url || env.URL }} --load-delay=1500 --exit
