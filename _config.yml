@@ -195,7 +195,6 @@ exclude:
   - Gemfile.lock
   - INSTALL.md
   - LICENSE
-  - lighthouse_results/
   # Template files no page uses (demo videos and plots, distill.pub posts,
   # the full icon fonts: head.liquid loads a subset), which would
   # otherwise be served publicly.
