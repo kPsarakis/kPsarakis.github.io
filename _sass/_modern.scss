@@ -1025,12 +1025,9 @@ article .clearfix > p:first-of-type {
  * a type modifier (.pub-btn-pdf / -blog / -video / -scholar).
  *
  * Design:
- *   - One neutral outline pill for every kind of link: muted text
- *     color, a faint border. The icon says what each one is; the
- *     titles above stay the loudest thing in the entry. (Each kind
- *     had its own accent color before; at this size most of them
- *     were under 4.5:1 in one theme or the other.)
- *   - Theme color on hover, with a 1 px lift; 0.97 scale on press
+ *   - Each kind of link has its own accent (below): an outline pill
+ *     at rest, filled with the accent on hover, with a 1 px lift;
+ *     0.97 scale on press. A button without a kind stays neutral.
  *   - Icon + label flex row, gap 0.4 rem
  *   - Tabular-nums on the scholar count so single/double/triple
  *     digit widths render consistently
@@ -1105,10 +1102,77 @@ article .clearfix > p:first-of-type {
   }
 }
 
-/* The BibTeX button stays in the theme color while its panel is open. */
-.pub-btn[aria-expanded="true"] {
-  color: var(--global-theme-color);
-  border-color: var(--global-theme-color);
+/*
+ * Per-kind accents, a shade per theme: darker on the white page, lighter
+ * on the dark one. Each clears 4.5:1 as text at this size, on the page
+ * and on the button's own tint (closest: Blog in light mode, 4.6:1), and
+ * as the fill behind the hover text: white in light mode, page-colored in
+ * dark mode, where white on these lighter shades is under 3:1.
+ */
+.pub-btn-pdf {
+  --pub-btn-accent: #b91c1c;
+}
+.pub-btn-doi {
+  --pub-btn-accent: #0f766e;
+}
+.pub-btn-video {
+  --pub-btn-accent: #6d28d9;
+}
+.pub-btn-blog {
+  --pub-btn-accent: #b45309;
+}
+.pub-btn-scholar {
+  --pub-btn-accent: #1d4ed8;
+}
+.pub-btn-bibtex {
+  --pub-btn-accent: #475569;
+}
+
+html[data-theme="dark"] {
+  .pub-btn-pdf {
+    --pub-btn-accent: #f87171;
+  }
+  .pub-btn-doi {
+    --pub-btn-accent: #2dd4bf;
+  }
+  .pub-btn-video {
+    --pub-btn-accent: #a78bfa;
+  }
+  .pub-btn-blog {
+    --pub-btn-accent: #fbbf24;
+  }
+  .pub-btn-scholar {
+    --pub-btn-accent: #60a5fa;
+  }
+  .pub-btn-bibtex {
+    --pub-btn-accent: #94a3b8;
+  }
+}
+
+/* Outline at rest, filled on hover; the BibTeX button stays filled
+ * while its panel is open. */
+.pub-btn[class*="pub-btn-"] {
+  --pub-btn-fill-text: #fff;
+  color: var(--pub-btn-accent);
+  border-color: color-mix(in srgb, var(--pub-btn-accent) 50%, transparent);
+  background-color: color-mix(in srgb, var(--pub-btn-accent) 6%, transparent);
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: var(--pub-btn-fill-text);
+    border-color: var(--pub-btn-accent);
+    background-color: var(--pub-btn-accent);
+  }
+}
+
+html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
+  --pub-btn-fill-text: var(--global-bg-color);
+  background-color: color-mix(in srgb, var(--pub-btn-accent) 14%, transparent);
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: var(--pub-btn-accent);
+  }
 }
 
 /* Scholar's count gets tabular figures so 1/12/123-digit
