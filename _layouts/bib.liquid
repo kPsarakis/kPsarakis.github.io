@@ -179,17 +179,14 @@
           {% endfor %}
         {% endif %}
         {% assign citation_count = citation_count | plus: 0 %}
-        {% assign citation_min = site.scholar_badge_min_citations | default: 0 %}
-        {% if citation_count >= citation_min %}
-          <a
-            href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-            class="pub-btn pub-btn-scholar"
-            aria-label="{{ citation_count }} Google Scholar citations"
-          >
-            <i class="ai ai-google-scholar" aria-hidden="true"></i>
-            <span>{{ citation_count }}</span>
-          </a>
-        {% endif %}
+        <a
+          href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
+          class="pub-btn pub-btn-scholar"
+          aria-label="{{ citation_count }} Google Scholar citations"
+        >
+          <i class="ai ai-google-scholar" aria-hidden="true"></i>
+          <span>{{ citation_count }}</span>
+        </a>
       {% endif %}
     </div>
 
