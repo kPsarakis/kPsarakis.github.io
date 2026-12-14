@@ -9,6 +9,7 @@
 //     rules, ...), computed on the final, minified bytes;
 //   - the exact URL of any third-party script the page loads (none today;
 //     features like Mermaid or MathJax would add one from cdn.jsdelivr.net).
+//   - Cloudflare's Web Analytics beacon (EDGE_SCRIPT_SOURCES below).
 // Anything else is blocked: an injected <script>, an inline event handler
 // (onclick="..."), a javascript: URL.
 //
@@ -29,6 +30,17 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 const SITE_DIR = process.argv[2] ?? "_site";
+
+// Scripts Cloudflare adds to every page at the edge, after this build, so
+// they aren't in _site/. Cloudflare already serves the whole page, so
+// allowing them trusts no one new.
+//   - Web Analytics beacon: loaded from this origin (with an integrity hash).
+// Not allowable here: the inline "JavaScript detections" snippet of Bot
+// Fight Mode changes on every response, so it has no fixed hash, and
+// Cloudflare adds nonces only from a CSP response header. The policy blocks
+// it; Cloudflare then records the visit as not having passed JS detection,
+// which changes nothing unless a WAF rule uses that field.
+const EDGE_SCRIPT_SOURCES = ["https://static.cloudflareinsights.com"];
 
 const CSP_META = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*\/?>/i;
 const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
@@ -63,7 +75,7 @@ async function walkHtml(dir) {
 }
 
 function scriptSources(html, file) {
-  const sources = new Set(["'self'"]);
+  const sources = new Set(["'self'", ...EDGE_SCRIPT_SOURCES]);
   for (const [, attrs, body] of html.matchAll(SCRIPT)) {
     const type = (attribute(attrs, "type") ?? "").trim().toLowerCase();
     if (!RUNNABLE_TYPES.has(type)) continue;
