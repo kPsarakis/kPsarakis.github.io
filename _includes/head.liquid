@@ -60,21 +60,25 @@
 -->
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/tabler-icons-subset-v2.woff2' | relative_url }}" crossorigin>
 <!--
-  Preload Roboto (variable font, Latin subset). Self-hosted so we
-  can fetch it at HTML parse time in parallel with the document
-  body — usually finishes before first paint, so users see Roboto
-  immediately with no FOUT/FOIT swap. The @font-face declaration
-  in _mdb-compat.scss uses font-display: optional, so on the rare
-  slow connection that misses the 100 ms deadline, the size-
-  adjusted Arial fallback is kept for that page load instead of
-  swapping mid-paint.
-
-  Latin-Ext is NOT preloaded — most pages on this site use only
-  Latin glyphs, and the browser fetches latin-ext on demand when
-  a covered codepoint is referenced. Adding it would waste ~29 KiB
-  on most page loads.
+  Preload the text fonts each page paints first, so they are there at
+  first paint: the serif semibold (the name, titles and headings) and the
+  sans regular and semibold (menu, body text, the current menu item).
+  The About page adds the serif regular for its text; the other pages
+  the sans italic (venues, and the second line of CV and teaching
+  entries). The @font-face rules in _type.scss use font-display:
+  optional, so a face that misses the first ~100 ms keeps its
+  metric-matched fallback for that page load instead of swapping
+  mid-read.
 -->
-<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/Roboto-latin-VF.woff2' | relative_url }}" crossorigin>
+{% assign text_fonts = 'SourceSerif4-latin-600,SourceSans3-latin-400,SourceSans3-latin-600' | split: ',' %}
+{% if page.layout == 'about' %}
+  {% assign text_fonts = text_fonts | push: 'SourceSerif4-latin-400' %}
+{% else %}
+  {% assign text_fonts = text_fonts | push: 'SourceSans3-latin-400-italic' %}
+{% endif %}
+{% for font in text_fonts %}
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/' | append: font | append: '.woff2' | relative_url }}" crossorigin>
+{% endfor %}
 
 <!--
   Preload LCP image. Split by viewport so phones fetch the 200×284
@@ -112,10 +116,8 @@
 {% endif %}
 
 <!--
-  Fonts & Icons. Roboto used to be loaded here via Google Fonts
-  CSS; now self-hosted (see @font-face in _mdb-compat.scss +
-  preload above). Roboto Slab was also requested but unused in
-  any rule, dropped.
+  Fonts & Icons. The text fonts are self-hosted (@font-face in
+  _type.scss, preloads above), not loaded from Google Fonts.
 
   Academicons + Scholar-icons CSS were previously loaded async
   via the media="print" / onload trick. That delayed @font-face

@@ -1,13 +1,10 @@
 /*******************************************************************************
- * Modern visual layer
+ * Visual layer
  *
- * Three small, theme-aware additions on top of the existing styles:
- *   1. Subtle viewport-pinned radial gradient on the body background
- *      (instead of a flat var(--global-bg-color)).
- *   2. Softer, larger-radius shadow recipe on .card / .z-depth-1 / the
- *      .styled-table container.
- *   3. Gradient horizontal rules that fade out at the edges, replacing
- *      the flat 1 px solid divider line.
+ * Theme-aware refinements on top of _base.scss and _mdb-compat.scss: softer
+ * shadows, the navbar and footer edges, link underlines, the page-title
+ * tick, the publication buttons, and newer platform features (section 25).
+ * One accent color and solid hairlines; no color gradients.
  *
  * Each block consults --global-* tokens defined in _themes.scss (with
  * light + html[data-theme="dark"] variants), so light and dark modes
@@ -15,47 +12,6 @@
  * main.scss so it overrides _base.scss / _mdb-compat.scss where they
  * collide.
  ******************************************************************************/
-
-/* -----------------------------------------------------------------------------
- * 1. Ambient background gradient
- *
- * Two faint radial gradients near the top corners give the page a sense
- * of ambient lighting. background-attachment: fixed pins them to the
- * viewport so they don't scroll with content (otherwise the effect
- * disappears on long pages).
- *
- * Colors come from the existing theme tokens so the gradient breathes
- * in the active theme color — no hardcoded hex per mode. Alphas are
- * deliberately tiny (~6-8%) to stay restrained on an academic site.
- * ---------------------------------------------------------------------------*/
-
-body {
-  /*
-   * Two radial gradients near the top corners. Earlier alphas
-   * (8/6 → 22/16) were still too subtle on bright LCDs in light
-   * mode — bumped again to 40/30. At these values the corners
-   * read as a clearly visible blue/cyan tint that fades into the
-   * page mid-fold without competing with text contrast. Source
-   * point at -15% (above the viewport top) keeps the brightest
-   * pixel out of view so the eye perceives a soft falloff
-   * rather than a bright blob at the edge.
-   *
-   * background-attachment: fixed pins the gradients to the
-   * viewport so they remain visible as the user scrolls.
-   */
-  background-image:
-    radial-gradient(ellipse 90% 70% at 10% -15%, color-mix(in srgb, var(--global-theme-color) 40%, transparent), transparent 65%),
-    radial-gradient(ellipse 90% 70% at 90% -15%, color-mix(in srgb, var(--global-hover-color) 30%, transparent), transparent 65%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-/* Dark mode bg is darker so the glow needs more punch to register. */
-html[data-theme="dark"] body {
-  background-image:
-    radial-gradient(ellipse 90% 70% at 10% -15%, color-mix(in srgb, var(--global-theme-color) 35%, transparent), transparent 65%),
-    radial-gradient(ellipse 90% 70% at 90% -15%, color-mix(in srgb, var(--global-hover-color) 28%, transparent), transparent 65%);
-}
 
 /* -----------------------------------------------------------------------------
  * 2. Modernized elevation
@@ -125,75 +81,39 @@ html[data-theme="dark"] {
 }
 
 /* -----------------------------------------------------------------------------
- * 3. Gradient horizontal rules
+ * 3. Horizontal rules
  *
- * The default `hr` is `border-top: 1 px solid var(--global-divider-color)`.
- * Replace with a 1 px-tall background gradient that fades to transparent
- * at the left + right edges, so the rule reads as a soft division
- * rather than a hard line all the way across. The center color is
- * still the divider token, so it themes for free.
- *
- * Used by the publications-year heading border-top too (h2.bibliography)
- * — extend that one to the same recipe for consistency.
+ * A solid hairline in the divider color at full strength (Bootstrap
+ * draws hr at 25% opacity, which all but hides the divider token).
  * ---------------------------------------------------------------------------*/
 
 hr {
-  border: none;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--global-divider-color) 50%, transparent);
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+  opacity: 1;
 }
 
 /* The publication year headings are styled with the rest of the list
  * in _base.scss (.publications h2.bibliography). */
 
 /* -----------------------------------------------------------------------------
- * 4. Glassmorphism navbar
+ * 4. Navbar surface
  *
- * The original navbar in _base.scss is a flat `bg-color` with
- * `opacity: 0.95`, which dims ALL children (including link text)
- * not just the background — and gives no depth against the new
- * ambient gradient. Modernized recipe:
- *
- *   - Semi-transparent background via color-mix(bg, transparent)
- *     so only the surface is translucent, not the labels.
- *   - backdrop-filter: blur + slight saturation bump so the page
- *     content scrolling behind the navbar reads as a frosted-glass
- *     panel (Apple / Linear / Vercel pattern). saturate(140%) keeps
- *     blurred colors from going washed-out.
- *   - Replace the flat 1 px border-bottom with the same fade-out
- *     gradient the modernized hr uses for visual consistency.
+ * The flat navbar in _base.scss sets opacity: 0.95, which dims the
+ * links as well. Here only the surface is translucent (the background
+ * mixed with transparent) and content scrolling under it is blurred, so
+ * the labels keep full contrast. A solid hairline marks the bottom edge.
  *
  * Specificity: _base sets `.navbar` (0,0,1,0). Same here, source
  * order wins (modern is imported last).
  * ---------------------------------------------------------------------------*/
 
 .navbar {
-  /*
-   * Translucent enough that the body's ambient gradient and any
-   * scrolled content show through clearly (otherwise the glass
-   * effect is invisible at first paint, when nothing is scrolled
-   * behind the navbar yet). 65% reads as a clearly translucent
-   * panel without sacrificing label contrast.
-   */
-  background-color: color-mix(in srgb, var(--global-bg-color) 65%, transparent);
+  background-color: color-mix(in srgb, var(--global-bg-color) 85%, transparent);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
-  /* Override _base.scss's opacity:0.95 — the bg color-mix above
-   * already provides translucency, and opacity dims children too
-   * which we don't want for the link labels. */
   opacity: 1;
-  border-bottom: none;
-  /*
-   * Bottom edge is a fade-out gradient using the theme color
-   * (instead of the muted divider) so the navbar reads as a
-   * branded panel rather than a flat strip. Slightly stronger
-   * than the body hr's so the navbar boundary is clearly
-   * articulated against the ambient gradient behind it.
-   */
-  background-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--global-theme-color) 40%, transparent) 50%, transparent);
-  background-position: 0 100%;
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 
 /*
@@ -209,71 +129,25 @@ hr {
 }
 
 /* -----------------------------------------------------------------------------
- * 5. Footer gradient top
- *
- * The .sticky-bottom footer (the visible variant on most pages) had
- * a flat 1 px solid divider above it — same edge-to-edge hairline
- * the body hr's used to have. Replace with the same fade gradient
- * for consistency.
- *
- * The .fixed-bottom variant uses a different bg color so it doesn't
- * need a divider line — the color difference already separates it
- * from page content. Left untouched.
+ * 5. Footer
  * ---------------------------------------------------------------------------*/
 
 /*
  * footer_fixed: true renders <footer class="fixed-bottom"> instead of the
- * in-flow footer below. Kept styled in case the setting is flipped back.
- *
- * .fixed-bottom uses --global-footer-bg-color which is dark grey
- * in light mode and light grey in dark mode (intentionally
- * inverted from the page bg for contrast). On top of that we add:
- *   - A 1 px theme-color fade-out gradient as the top edge,
- *     matching the navbar's bottom edge for symmetry.
- *   - A faint vertical gradient on the bg itself so the surface
- *     has a subtle gradient depth instead of a flat color band.
- *   - Letter-spacing on the copyright copy for editorial polish.
+ * in-flow footer below. Kept styled in case the setting is flipped back;
+ * its background (--global-footer-bg-color) is inverted from the page's,
+ * so it needs no line above it.
  */
 footer.fixed-bottom {
-  /*
-   * The earlier 1-px-gradient + 6%-bg-overlay version was applied
-   * but invisible on a band this thin. Beefier recipe:
-   *   - 2 px theme-color → hover-color top accent bar so it reads
-   *     as an intentional UI line, not a hairline.
-   *   - Surface gradient that blends 25% theme-color (left) and
-   *     25% hover-color (right) into the footer base, so the band
-   *     itself has direction and warmth.
-   *   - Letter-spacing 0.03em + tabular-nums on the copyright /
-   *     last-updated line for an editorial cadence.
-   * The base --global-footer-bg-color still anchors readability
-   * (children inherit --global-footer-text-color via _base.scss).
-   */
   background-color: var(--global-footer-bg-color);
-  background-image:
-    linear-gradient(to right, transparent, var(--global-theme-color) 30%, var(--global-hover-color) 70%, transparent),
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--global-theme-color) 25%, var(--global-footer-bg-color)),
-      var(--global-footer-bg-color) 50%,
-      color-mix(in srgb, var(--global-hover-color) 25%, var(--global-footer-bg-color))
-    );
-  background-position:
-    0 0,
-    0 0;
-  background-size:
-    100% 2px,
-    100% 100%;
-  background-repeat: no-repeat;
-  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 /*
  * The in-flow footer (footer_fixed: false, the default since the 2027
- * refresh). Same surface as the page, so it doesn't read as a separate
- * band; the theme-colored fade at the top edge mirrors the navbar's
- * bottom edge. Copyright on the left and "Last updated" on the right,
- * stacked and centered on narrow screens.
+ * refresh). Same surface as the page, with a hairline above it to match
+ * the navbar's below. Copyright on the left and "Last updated" on the
+ * right, stacked and centered on narrow screens.
  */
 footer.site-footer {
   /* Bootstrap 5's .sticky-bottom utility (position: sticky; bottom: 0)
@@ -282,11 +156,9 @@ footer.site-footer {
   position: static;
   margin-top: 4rem;
   padding: 1.5rem 0 1.75rem;
-  border-top: none;
-  font-size: 0.8125rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--global-theme-color) 40%, transparent) 50%, transparent) top left / 100%
-    1px no-repeat;
 
   .footer-inner {
     display: flex;
@@ -372,43 +244,36 @@ footer.site-footer {
 }
 
 /* -----------------------------------------------------------------------------
- * 7. Animated link underline (body copy only)
+ * 7. Link underlines in running text
  *
- * Browser-default underlines on body links are static and read as
- * "the 90s" against the rest of the modern visual layer. Use the
- * background-image trick to draw a 1.5 px-tall gradient at the
- * bottom edge of the link, sized to 0% width at rest and 100% on
- * hover — slides in from the left over 220 ms.
+ * Links in paragraphs keep a faint underline at rest, so they read as
+ * links by more than color, and it darkens to the link color on hover.
+ * The navbar, footer, buttons and icons are not in a <p> and stay without
+ * one. In a table every row is a link, so there the underline shows on
+ * hover only, as on the co-author links on /publications (_base.scss,
+ * with their color).
  *
- * Scoped to `p a` so:
- *   - Body paragraph links get the treatment (about page intro,
- *     post bodies, etc.)
- *   - Navbar / footer / social icons stay untouched (they live
- *     in <ul>/<nav>/<div>, not <p>)
- *   - Co-author links on /publications are listed by name, so
- *     they get it too (their color is set in _base.scss)
+ * The hover state restates every longhand: _base.scss's a:hover sets the
+ * text-decoration shorthand, and would otherwise reset the thickness.
  * ---------------------------------------------------------------------------*/
 
 p a,
-.styled-table td a,
-.publications .author a {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-size: 0 1.5px;
-  background-repeat: no-repeat;
-  text-decoration: none;
-  transition: background-size 220ms ease;
+.styled-table td a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 150ms ease;
 
   &:hover {
-    background-size: 100% 1.5px;
-    /*
-     * Bootstrap 5 sets `a:hover { text-decoration: underline }` —
-     * which fires alongside our gradient-grow underline, so the
-     * link briefly shows two underlines stacked. Override on
-     * :hover so only the animated gradient is visible.
-     */
-    text-decoration: none;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: currentColor;
   }
+}
+
+.styled-table td a {
+  text-decoration-color: transparent;
 }
 
 /* -----------------------------------------------------------------------------
@@ -476,62 +341,34 @@ p a,
 }
 
 /* -----------------------------------------------------------------------------
- * 10. Profile image accent ring
+ * 10. Profile photo
  *
- * The profile photo on /about wears the .z-depth-1 utility class,
- * which gives it a flat MDB-era drop shadow. Layer a soft
- * theme-colored outer ring on top so the image reads as the page
- * focal point — light mode keeps the ring restrained (~18%
- * alpha), dark mode bumps it (~28%) since the darker base needs
- * more saturation to register the same ring intensity.
- *
- * The dual box-shadow stack keeps the ring on top of a
- * rebuilt ambient shadow (replacing _mdb-compat's flat one with
- * the same softer recipe used for cards in section 2).
+ * The photo on /about wears .z-depth-1, which picks up the card hover
+ * lift from section 2. It is a portrait, not a card: one soft shadow,
+ * and it stays put on hover.
  * ---------------------------------------------------------------------------*/
 
-/*
- * The profile photo wears the .z-depth-1 utility class, which
- * picked up the hover-lift treatment from section 2 (cards +
- * z-depth-1 translateY -2 px on hover). User asked to remove
- * that hover for the profile specifically — it's a static
- * portrait, not an interactive card. Override transform +
- * box-shadow on hover so the image stays put.
- */
-.profile img {
+.profile img,
+.profile img:hover {
+  transform: none;
   box-shadow:
-    /* Linear-style 1 px white inset on the top edge — gives the
-     * photo a subtle bevel so it reads as a refined panel rather
-     * than a flat rounded rectangle. Inset shadow paints inside
-     * the element, so it sits between the image and the outer
-     * ring without competing with the soft ambient drop shadow
-     * below it. */
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 0 0 4px color-mix(in srgb, var(--global-theme-color) 18%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 12px 32px rgba(0, 0, 0, 0.08);
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 28px rgba(0, 0, 0, 0.08);
   /*
    * Override the global theme-toggle transition (defined in
    * _base.scss html.transition * { transition: box-shadow 180ms })
-   * for this element specifically — the ring shouldn't animate
-   * on theme swap. !important needed because the global rule is
-   * also !important.
+   * so the shadow doesn't animate on a theme swap. !important
+   * because the global rule is also !important.
    */
   transition: box-shadow 0s !important;
 }
 
-.profile img:hover {
-  /* Disarm the .z-depth-1:hover lift + stronger shadow inherited
-   * from section 2. The profile image is a static portrait, not a
-   * clickable card. Restate the rest shadow stack including the
-   * top-edge bevel so the inherited :hover rule has nothing to
-   * override. */
-  transform: none;
+/* Dark surfaces need a darker shadow to show it at all. */
+html[data-theme="dark"] .profile img,
+html[data-theme="dark"] .profile img:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 0 0 4px color-mix(in srgb, var(--global-theme-color) 18%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 12px 32px rgba(0, 0, 0, 0.08);
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 /*
@@ -583,7 +420,7 @@ html[data-theme="dark"] .info-icon {
   display: block;
   margin: 0.3rem 0;
   font-family: inherit;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.01em;
   color: var(--global-text-color);
 
@@ -597,103 +434,45 @@ html[data-theme="dark"] .info-icon {
   /*
    * No <a> override here intentionally. Each status line's link
    * sits inside a <p>, so the global `p a` rule (section 7)
-   * applies — gradient-grow underline on hover, matching every
-   * other body link on the site. An earlier custom dotted-
-   * underline rule on .info-line a was outranking that rule on
-   * specificity (0,0,3,1 vs 0,0,0,2) and breaking the
-   * consistency.
+   * applies, as on every other link in running text.
    */
 }
 
-/*
- * Dark-mode override: same shadow recipe applied to both rest
- * AND :hover so the .z-depth-1:hover stronger-shadow rule from
- * section 2 doesn't poke through. Selector list keeps the rule
- * to a single block.
- */
-html[data-theme="dark"] .profile img,
-html[data-theme="dark"] .profile img:hover {
-  /* Dark-mode top-edge inset is dialed up slightly (8% vs the
-   * 5% we had before, and the new light-mode 50% — different
-   * scale because dark surfaces need stronger highlights to
-   * read as a bevel). */
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 4px color-mix(in srgb, var(--global-theme-color) 28%, transparent),
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 12px 32px rgba(0, 0, 0, 0.55);
-}
-
 /* -----------------------------------------------------------------------------
- * 11. Page-title presence
+ * 11. Page titles
  *
- * `<h1 class="post-title">` headings on /publications, /teaching,
- * /cv, etc. were rendered with body weight 300 and default
- * letter-spacing — read as flat against the new visual layer.
- * Editorial-grade treatment:
- *   - Tighten letter-spacing (-0.015em) so the glyphs huddle
- *     for that "display type" feel
- *   - Bump weight from inherited 300 → 600 so the heading reads
- *     as a section anchor, not body copy
- *   - 4 px theme-color accent bar via ::after, anchored bottom-
- *     left — short (60 px) so it reads as a tick, not a rule.
+ * The name on /about and the h1 on every other page: the serif at display
+ * size, set tight, with a short tick in the theme color under it (a
+ * one-color background, so it needs no extra element).
  *
- * Specificity: _base.scss has both a bare `.post-title { ... }`
- * (0,0,1,0) and a `.post-header .post-title-row .post-title`
- * (0,0,3,0) variant. Match the latter so the override wins.
- * The about page's title sits inside `.post-title-row`, but
- * other pages render it inside `.post-header > h1.post-title`.
- * Cover both with a comma-list.
+ * Specificity: _base.scss has a `.post-header .post-title-row .post-title`
+ * (0,0,3,0) rule; match it so these win. The about page's title sits
+ * inside `.post-title-row`, other pages' directly in `.post-header`.
+ *
+ * On /about the title shares a flex row with the phone portrait: flex
+ * 0 1 auto and margin-right: auto let it hug its text and push the photo
+ * to the right.
  * ---------------------------------------------------------------------------*/
 
-/*
- * Page-title presence + gradient underline that matches text width.
- *
- * Trick: paint the gradient via background-image on the heading
- * itself, AND size the heading to its content (width: fit-content)
- * so `background-size: 100%` equals text width — gives us both
- * the gradient AND the auto-matched length.
- *
- * About page complication: the heading lives in a flex container
- * (.post-title-row) with the profile picture as a sibling, and
- * _base.scss sets `flex: 1` on .post-title so it expands to fill.
- * Override to flex: 0 1 auto + margin-right: auto so the heading
- * hugs its text and pushes the picture to the right, preserving
- * the original visual layout.
- *
- * For the non-flex case (other pages: <h1 class="post-title">
- * directly in <header>), flex/margin-right are no-ops — width:
- * fit-content alone sizes to text. background-position: 0 100%
- * + padding-bottom = 0.18em + 4px leaves the gradient bar
- * sitting 0.18em below the text baseline (matches the previous
- * text-underline-offset).
- */
 .post-header .post-title-row .post-title,
 .post-header h1.post-title {
   flex: 0 1 auto;
-  width: fit-content;
   max-width: 100%;
   margin-right: auto;
-
+  padding-bottom: 0.85rem;
+  font-size: var(--fs-display);
   font-weight: 600;
-  letter-spacing: -0.015em;
-  padding-bottom: calc(0.18em + 4px);
-
-  background-image: linear-gradient(to right, var(--global-theme-color), var(--global-hover-color));
-  background-position: 0 100%;
-  background-size: 100% 4px;
-  background-repeat: no-repeat;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  background: linear-gradient(var(--global-theme-color), var(--global-theme-color)) 0 100% / 2.75rem 3px no-repeat;
 }
 
 /* -----------------------------------------------------------------------------
  * 12. Nav link hover + active underline
  *
- * The navbar items had a flat color hover (text turns
- * --global-hover-color, no underline cue). Add the same
- * gradient-grow underline used for body links so the nav has a
- * consistent interaction idiom — and give the active route's
- * link a permanent full-width underline so users can see where
- * they are at a glance.
+ * A theme-colored underline grows from the middle of a link on
+ * hover, and stays under the current page's link so you can see
+ * where you are at a glance.
  *
  * Scoped to .navbar-nav .nav-item .nav-link (matches _base's
  * existing 0,0,3,0 selector for hover color, source order wins).
@@ -701,12 +480,14 @@ html[data-theme="dark"] .profile img:hover {
 
 .navbar-nav .nav-item .nav-link {
   position: relative;
-  background-image: linear-gradient(to right, var(--global-theme-color), var(--global-hover-color));
+  /* As tall as the name beside it (_layout.scss pads the page for it). */
+  line-height: 1.5;
+  background-image: linear-gradient(var(--global-theme-color), var(--global-theme-color));
   /*
    * Center the bg horizontally so the bar grows symmetrically
    * from the middle outwards as background-size animates from 0
    * to 80%. With `background-position: center bottom`, the
-   * gradient's anchor stays at the horizontal midpoint regardless
+   * bar's anchor stays at the horizontal midpoint regardless
    * of width — grows left and right at the same rate.
    */
   background-position: center bottom;
@@ -719,11 +500,19 @@ html[data-theme="dark"] .profile img:hover {
   }
 }
 
-/* Active route: 80%-width underline drawn permanently, also
- * centered. The active state's gradient bar matches the
- * page-title accent for visual consistency. */
+/* Active route: the 80%-width underline drawn permanently, also
+ * centered. */
 .navbar-nav .nav-item.active > .nav-link {
   background-size: 80% 2px;
+}
+
+/* The name in the navbar: the serif, in one weight. */
+.navbar-brand.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
 }
 
 /* In the phone menu the links are full-width rows; sized to their text,
@@ -802,9 +591,6 @@ article :is(h2, h3) {
     opacity: 0;
     transition: opacity 180ms ease;
     text-decoration: none;
-    /* Override section 7's gradient-underline if the anchor sits
-     * inside a <p> ancestor for any reason. */
-    background-image: none;
 
     &:hover {
       color: var(--global-theme-color);
@@ -872,19 +658,22 @@ html[data-theme="dark"] .cv-download:hover {
 }
 
 /* -----------------------------------------------------------------------------
- * 18. About-page lede
+ * 18. About-page text
  *
- * The first paragraph of the about article serves as the page's
- * intro / deck. Bump font-size + tighten line-height so it reads
- * as a lead before the body copy continues — editorial convention.
- * Scoped to .clearfix > p:first-of-type since the about layout
- * wraps body content in a <div class="clearfix">.
+ * The About text is set in the serif, with the first paragraph larger
+ * as the intro. The about layout wraps the page content in
+ * <div class="clearfix">.
  * ---------------------------------------------------------------------------*/
 
+article .clearfix > p {
+  font-family: var(--font-serif);
+  line-height: 1.65;
+}
+
 article .clearfix > p:first-of-type {
-  font-size: 1.1rem;
-  line-height: 1.55;
-  color: color-mix(in srgb, var(--global-text-color) 92%, var(--global-theme-color));
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  color: var(--global-text-color);
 }
 
 /* -----------------------------------------------------------------------------
@@ -924,28 +713,10 @@ article .clearfix > p:first-of-type {
  * ---------------------------------------------------------------------------*/
 
 /* -----------------------------------------------------------------------------
- * 21. Gradient-colored social icons (about page bottom row)
+ * 21. Social icons (about page bottom row)
  *
- * The .contact-icons row at the bottom of /about used a flat
- * --global-text-color for the icon glyphs with a hover swap to
- * --global-theme-color. Match the page-title gradient idiom by
- * painting the icons themselves in the theme→hover gradient via
- * the `background-clip: text` trick: each icon's :before content
- * gets the gradient as a fill, with text color transparent so the
- * gradient shows through.
- *
- * Per-icon gradient (each glyph spans theme→hover internally)
- * rather than a row-wide sweep, because the row-sweep approach
- * needs background coordination across descendants which is
- * fragile when the icon set changes.
- *
- * Hover: gentle scale + opacity bump so the icon "pops" without
- * needing a color swap (the gradient already provides the
- * brand presence).
- *
- * Selector matches _base.scss's `.social .contact-icons a i::before`
- * exactly (0,0,3,2 specificity); modern.scss is loaded last so
- * source order wins.
+ * One quiet color at rest; _base.scss turns them the theme color on
+ * hover.
  * ---------------------------------------------------------------------------*/
 
 /*
@@ -968,8 +739,8 @@ article .clearfix > p:first-of-type {
   margin-top: 1.5rem;
 
   /*
-   * One evenly spaced row (two on the narrowest phones). Icons are
-   * smaller than _base.scss's 2.5rem: the gradient fill carries them.
+   * One evenly spaced row (two on the narrowest phones), smaller than
+   * _base.scss's 2.5rem icons.
    */
   .contact-icons {
     display: flex;
@@ -992,28 +763,8 @@ article .clearfix > p:first-of-type {
 }
 
 .social .contact-icons a i::before {
-  background: linear-gradient(to right, var(--global-theme-color), var(--global-hover-color));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  transition:
-    transform 180ms ease,
-    filter 180ms ease;
-}
-
-.social .contact-icons a:hover {
-  text-decoration: none;
-  /*
-   * Override _base's hover rule that sets color: theme-color on
-   * i::before — that would set a flat color and re-show on top
-   * of the transparent text fill, breaking the gradient.
-   */
-  i::before {
-    color: transparent;
-    transform: translateY(-2px) scale(1.08);
-    filter: brightness(1.1);
-  }
+  color: var(--global-text-color-light);
+  transition: color 150ms ease;
 }
 
 /* -----------------------------------------------------------------------------
@@ -1039,7 +790,7 @@ article .clearfix > p:first-of-type {
   gap: 0.4em;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -1054,9 +805,6 @@ article .clearfix > p:first-of-type {
     border-color 180ms ease,
     transform 120ms ease,
     box-shadow 180ms ease;
-  /* Suppress the global p-a underline gradient if a .pub-btn
-   * ever ends up inside a <p>. */
-  background-image: none;
 
   /* Force both icon and label to inherit the button's color
    * so they always render in the same accent. Some browsers /
@@ -1185,8 +933,8 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
  * 23. Section headings
  *
  * Markdown h2s directly in a page (Teaching's "Courses", "MSc Thesis
- * Supervision") match the CV page's section headings: theme color, a
- * hairline underneath. Year headings on /publications and the CV's own
+ * Supervision") match the CV page's section headings: the serif in the
+ * text color, a hairline underneath. Year headings on /publications and the CV's own
  * sections are not direct children of <article>, so they keep their
  * own styles.
  * ---------------------------------------------------------------------------*/
@@ -1194,8 +942,8 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
 .post article > h2 {
   margin: 2.25rem 0 1rem;
   padding-bottom: 0.3rem;
-  font-size: 1.35rem;
-  color: var(--global-theme-color);
+  font-size: var(--fs-xl);
+  color: var(--global-text-color);
   border-bottom: 1px solid var(--global-divider-color);
 }
 
@@ -1225,7 +973,7 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
   margin: 0;
   padding: 0.6rem 0.9rem 0.6rem 2.4rem;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--fs-base);
   color: var(--global-text-color);
   background-color: var(--global-card-bg-color);
   /* Magnifier: a fixed mid-grey reads on both themes. */
@@ -1254,7 +1002,7 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
 
 .citations-table {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--fs-sm);
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;
@@ -1274,7 +1022,7 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
   }
 
   thead th {
-    font-size: 0.6875rem;
+    font-size: var(--fs-xs);
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -1293,7 +1041,7 @@ html[data-theme="dark"] .pub-btn[class*="pub-btn-"] {
   caption {
     caption-side: bottom;
     padding: 0.4rem 0 0;
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     text-align: right;
     color: var(--global-text-color-light);
   }
@@ -1359,7 +1107,7 @@ html.theme-switching {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(to right, var(--global-theme-color), var(--global-hover-color));
+  background: var(--global-theme-color);
   transform-origin: 0 50%;
   transform: scaleX(var(--scroll-progress, 0));
   pointer-events: none;

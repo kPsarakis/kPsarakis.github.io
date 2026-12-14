@@ -26,11 +26,12 @@ body.fixed-top-nav {
    * we avoid a visible snap once the progress-bar JS measured-and-
    * set body.style.paddingTop on `load`.
    *
-   * The navbar is ~57px tall at every width: below 576px
-   * (Bootstrap's `navbar-expand-sm`) the links collapse behind the
-   * toggler, but the name stays in the row on every page.
+   * The navbar is 58.5px tall at every width (the name and the
+   * links are each 41.5px, plus padding and the hairline): below
+   * 576px (Bootstrap's `navbar-expand-sm`) the links collapse
+   * behind the toggler, but the name stays in the row on every page.
    */
-  padding-top: 57px;
+  padding-top: 58px;
 }
 
 body.sticky-bottom-footer {
