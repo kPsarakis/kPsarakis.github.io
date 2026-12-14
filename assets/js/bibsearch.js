@@ -61,7 +61,10 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("bibsearch").addEventListener("input", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
     const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+    // Pass a function: setTimeout(filterItems(searchTerm), 300) filtered at
+    // once and then handed undefined to setTimeout as code to evaluate, which
+    // the Content-Security-Policy blocks.
+    timeoutId = setTimeout(() => filterItems(searchTerm), 300);
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes
