@@ -311,8 +311,8 @@ p a,
  *   - 3 px theme-color left border that grows from 0 px, with
  *     0.5rem of padding-left, so the entry slides about 11 px right
  *   - 4 px border-radius so the tinted block reads as a card
- *   - 600 ms, slow enough to read as a slide rather than a jump; much
- *     longer and the entries lag behind the pointer down the list
+ *   - 400 ms, slow enough to read as a slide rather than a jump
+ *     (200 ms jumped; 600 ms was tried and felt too slow)
  *
  * Scoped to .publications ol.bibliography li to match the
  * specificity of _base.scss's existing rules.
@@ -325,9 +325,9 @@ p a,
   border-left: 0 solid var(--global-theme-color);
   padding-left: 0;
   transition:
-    background-color 600ms ease,
-    border-left-width 600ms ease,
-    padding-left 600ms ease;
+    background-color 400ms ease,
+    border-left-width 400ms ease,
+    padding-left 400ms ease;
 
   &:hover {
     background-color: color-mix(in srgb, var(--global-theme-color) 4%, transparent);
