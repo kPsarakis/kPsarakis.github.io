@@ -14,8 +14,8 @@ profile:
   # _layouts/about.liquid and a matching media-scoped <link rel=preload>
   # in _includes/head.liquid. Natural pixel dimensions below.
   image_sm: kyriakos-sm.webp
-  image_sm_width: 200
-  image_sm_height: 284
+  image_sm_width: 336
+  image_sm_height: 477
   # Natural pixel dimensions of the source file. Emitted verbatim on
   # the <img> width/height attributes so the browser reserves the
   # right box before bytes arrive. Fixes the Lighthouse "incorrect

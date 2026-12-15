@@ -243,7 +243,6 @@ ul.task-list input[type="checkbox"] {
     width: 112px;
     height: auto;
     flex-shrink: 0;
-    border: 2px solid var(--global-divider-color);
   }
 
   // The header shows the small photo on mobile: hide the large one, but
@@ -893,6 +892,15 @@ footer.fixed-bottom {
           font-weight: 600;
         }
 
+        // Each name stays on one line: the list breaks between authors
+        // (after the comma), never inside a name. The site owner's name is
+        // the <em>, linked co-authors the <a>, the rest .author-name.
+        > em,
+        > a,
+        > .author-name {
+          white-space: nowrap;
+        }
+
         > span.more-authors {
           color: var(--global-text-color-light);
           border-bottom: 1px dashed var(--global-text-color-light);
@@ -1007,6 +1015,12 @@ footer.fixed-bottom {
       flex-wrap: wrap;
       gap: 0.375rem;
       margin-top: 0.5rem;
+
+      // With the narrower buttons in _modern.scss, five fit on one row
+      // from 375px wide.
+      @media (max-width: 575px) {
+        gap: 0.3rem;
+      }
     }
   }
 
@@ -1231,7 +1245,7 @@ html.transition *:after {
     padding: 4px 20px;
     color: var(--global-text-color);
     font-size: var(--fs-xs);
-    font-weight: 500;
+    font-weight: 400;
     text-decoration: none;
     border-left: 1px solid transparent;
 
@@ -1281,7 +1295,7 @@ html.transition *:after {
   .nav .nav > li > .nav-link.active:hover,
   .nav .nav > li > .nav-link.active:focus {
     padding-left: 28px;
-    font-weight: 500;
+    font-weight: 400;
   }
 }
 
@@ -1428,7 +1442,7 @@ ninja-keys::part(ninja-input-wrapper) {
   border-radius: 6px;
   text-align: center;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
   border: none;
   cursor: pointer;
@@ -1449,7 +1463,7 @@ ninja-keys::part(ninja-input-wrapper) {
   border-radius: 6px;
   text-align: center;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 20px;
   border: none;
   cursor: pointer;
@@ -1592,7 +1606,7 @@ ninja-keys::part(ninja-input-wrapper) {
   // Student names: body color, link color on hover.
   td:first-child a {
     color: var(--global-text-color);
-    font-weight: 500;
+    font-weight: 400;
 
     &:hover {
       color: var(--global-theme-color);
