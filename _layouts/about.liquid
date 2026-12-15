@@ -16,7 +16,8 @@ layout: default
       {% if page.profile.image %}
         {% comment %}
           <picture> with a media-scoped <source> so mobile fetches the
-          200×284 small variant and larger viewports fetch the master.
+          336×477 small variant (3× its 112px width) and larger
+          viewports fetch the master.
           Matches the split preload in _includes/head.liquid — keep the
           media query in sync across both files.
         {% endcomment %}
@@ -25,8 +26,8 @@ layout: default
             <source
               media="(max-width: 575px)"
               srcset="{{ page.profile.image_sm | prepend: 'assets/img/' | relative_url | bust_file_cache }}"
-              width="{{ page.profile.image_sm_width | default: 200 }}"
-              height="{{ page.profile.image_sm_height | default: 284 }}"
+              width="{{ page.profile.image_sm_width | default: 336 }}"
+              height="{{ page.profile.image_sm_height | default: 477 }}"
             >
           {% endif %}
           <img

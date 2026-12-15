@@ -7,7 +7,7 @@
     {% endif %}
     {% if site.last_updated %}
       {% assign updated = site.data.site_updated.date | default: site.time %}
-      <span>Last updated <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: '%B %-d, %Y' }}</time></span>
+      <span>Site updated <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: '%B %-d, %Y' }}</time></span>
     {% endif %}
   </div>
 {% endcapture %}

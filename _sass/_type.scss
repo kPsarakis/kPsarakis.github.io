@@ -16,8 +16,11 @@
  * Windows draws these outlines more crisply with it. The OFL notice is in
  * each file's name table.
  *
- * Weights: Serif 400 and 600, Sans 400, 400 italic and 600. Bold (700)
- * requests take the 600 file rather than a synthesized bold.
+ * Weights: Serif 400 and 600, each with its italic; Sans 400, 400 italic
+ * and 600. Bold (700) requests take the 600 file rather than a synthesized
+ * bold, and italics are real ones rather than slanted uprights. There is
+ * no 500: a medium request draws the 400 file, so rules ask for 400 or 600.
+ * The serif italics aren't preloaded; only a page that uses one fetches it.
  *
  * font-display: optional, with the faces each page paints first preloaded
  * in _includes/head.liquid: the font is there at first paint, or, on a
@@ -40,7 +43,9 @@ $latin-range:
 }
 
 @include face("Source Serif 4", "SourceSerif4-latin-400", 400);
+@include face("Source Serif 4", "SourceSerif4-latin-400-italic", 400, italic);
 @include face("Source Serif 4", "SourceSerif4-latin-600", 600 700);
+@include face("Source Serif 4", "SourceSerif4-latin-600-italic", 600 700, italic);
 @include face("Source Sans 3", "SourceSans3-latin-400", 400);
 @include face("Source Sans 3", "SourceSans3-latin-400-italic", 400, italic);
 @include face("Source Sans 3", "SourceSans3-latin-600", 600 700);

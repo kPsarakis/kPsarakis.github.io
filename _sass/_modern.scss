@@ -345,11 +345,13 @@ p a,
  *
  * The photo on /about wears .z-depth-1, which picks up the card hover
  * lift from section 2. It is a portrait, not a card: one soft shadow,
- * and it stays put on hover.
+ * and it stays put on hover. The phone header's photo (.profile-mobile)
+ * wears the same shadow.
  * ---------------------------------------------------------------------------*/
 
 .profile img,
-.profile img:hover {
+.profile img:hover,
+.profile-mobile {
   transform: none;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
@@ -365,7 +367,8 @@ p a,
 
 /* Dark surfaces need a darker shadow to show it at all. */
 html[data-theme="dark"] .profile img,
-html[data-theme="dark"] .profile img:hover {
+html[data-theme="dark"] .profile img:hover,
+html[data-theme="dark"] .profile-mobile {
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.4),
     0 10px 28px rgba(0, 0, 0, 0.45);
@@ -620,7 +623,7 @@ article :is(h2, h3) {
   border: 1px solid color-mix(in srgb, var(--global-theme-color) 60%, transparent);
   padding: 0.4rem 1rem;
   border-radius: 0.5rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.01em;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.04),
@@ -695,7 +698,7 @@ article .clearfix > p:first-of-type {
   background: var(--global-theme-color);
   color: var(--global-bg-color);
   border-radius: 0.5rem;
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
@@ -791,7 +794,7 @@ article .clearfix > p:first-of-type {
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1;
   text-decoration: none;
@@ -832,6 +835,14 @@ article .clearfix > p:first-of-type {
 
   &:active {
     transform: scale(0.97);
+  }
+}
+
+/* Narrower on phones, so a paper's five buttons fit on one row from
+   375px wide (with the smaller gap in _base.scss). */
+@media (max-width: 575px) {
+  .pub-btn {
+    padding: 0.3rem 0.55rem;
   }
 }
 
