@@ -308,11 +308,10 @@ p a,
  * subtle hover state so browsing the list feels alive:
  *   - Faint theme-tinted bg fill (~4% theme-color blended with
  *     transparent — visible without competing for attention)
- *   - 3 px theme-color left border that slides in from 0 px,
- *     animated alongside a matching padding-left increase so
- *     content doesn't visibly jump (the cell stays in place; only
- *     the border-edge moves into view)
+ *   - 3 px theme-color left border that grows from 0 px, with
+ *     0.5rem of padding-left, so the entry slides about 11 px right
  *   - 4 px border-radius so the tinted block reads as a card
+ *   - 400 ms, slow enough to read as a slide rather than a jump
  *
  * Scoped to .publications ol.bibliography li to match the
  * specificity of _base.scss's existing rules.
@@ -321,17 +320,13 @@ p a,
 .publications ol.bibliography li {
   position: relative;
   border-radius: 4px;
-  /*
-   * 0 px border-left at rest, 3 px on hover. Padding-left grows
-   * by exactly the same amount so the row's content stays put;
-   * only the colored bar appears.
-   */
+  // 0 px border-left at rest, 3 px on hover, plus the padding.
   border-left: 0 solid var(--global-theme-color);
   padding-left: 0;
   transition:
-    background-color 200ms ease,
-    border-left-width 200ms ease,
-    padding-left 200ms ease;
+    background-color 400ms ease,
+    border-left-width 400ms ease,
+    padding-left 400ms ease;
 
   &:hover {
     background-color: color-mix(in srgb, var(--global-theme-color) 4%, transparent);
