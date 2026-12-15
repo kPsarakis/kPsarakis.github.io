@@ -28,14 +28,18 @@
   references arrive. Keep this list tight: each preload is a
   guaranteed download, so adding fonts the page doesn't use wastes
   bandwidth.
+
+  The deploy (bin/subset-icon-fonts.py) cuts these and Academicons
+  down to the icons the site uses, a few KiB each, and renames them;
+  it rewrites these hrefs to match. Local builds use the full fonts.
 -->
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/fa-solid-900.woff2' | relative_url }}" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/fa-brands-400.woff2' | relative_url }}" crossorigin>
 <!--
-  Preload Academicons + Scholar-icons woff2. The /about page's
-  social row uses both font families heavily (DBLP, ORCID,
-  ResearchGate, Google Scholar, Scopus from Academicons; the few
-  Scholar-icons codepoints elsewhere). Without preload the chain
+  Preload Academicons woff2 (DBLP, ORCID, ResearchGate, Google Scholar
+  and Scopus in the About page's social row, DOI and Scholar on the
+  publication buttons). Scholar Icons draws only the LeetCode link, so
+  it loads only when _data/socials.yml has one. Without preload the chain
   was: HTML → CSS link parsed → font URL discovered → font fetch
   → render. With preload the font is fetched at HTML parse time
   in parallel with everything else, so the icons paint with the
@@ -49,7 +53,9 @@
   than a tofu-then-icon swap on slow connections.
 -->
 <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/academicons.woff2' | relative_url }}" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/scholar-icons.woff2' | relative_url }}" crossorigin>
+{% if site.data.socials.leetcode_id %}
+  <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/webfonts/scholar-icons.woff2' | relative_url }}" crossorigin>
+{% endif %}
 <!--
   Preload Tabler Icons subset (ti-search + ti-sun-moon +
   ti-moon-filled + ti-sun-filled = 4 codepoints). The full
@@ -120,7 +126,8 @@
   _type.scss, preloads above), not loaded from Google Fonts.
 
   Academicons + Scholar-icons CSS were previously loaded async
-  via the media="print" / onload trick. That delayed @font-face
+  via the media="print" / onload trick (Scholar Icons only loads
+  with a LeetCode link; see the preloads above). That delayed @font-face
   parsing until after first paint, so the icon woff URLs were
   discovered late and icons flickered in visibly on /about. Now
   loaded synchronously: each file is small (academicons ~7.8 KiB,
@@ -129,7 +136,9 @@
   preloaded above so they fetch in parallel with the CSS itself.
 -->
 <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
-<link rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
+{% if site.data.socials.leetcode_id %}
+  <link rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
+{% endif %}
 
 <!--
   Code Syntax Highlighting. Not render-blocking: with dark mode on,
