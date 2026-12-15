@@ -151,6 +151,11 @@ jobs:
           pip install -r requirements.txt
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Cut the icon fonts down to the icons in use 🔣
+        # Before the CSS is inlined: rewrites the @font-face URLs in main.css
+        # and academicons.min.css and the preloads to the cut-down copies.
+        # Fails if any page would still point at a full icon font.
+        run: python bin/subset-icon-fonts.py _site
       - name: Setup Node.js 🟢
         uses: actions/setup-node@v7
         with:

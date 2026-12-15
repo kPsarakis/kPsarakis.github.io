@@ -18,3 +18,6 @@ scholarly>=1.7,<2
 bibtexparser>=1.4,<2
 requests>=2.31,<3
 beautifulsoup4>=4.12,<5
+# fonttools: bin/subset-icon-fonts.py cuts the icon fonts down to the
+#   icons the site uses; [woff] brings the Brotli encoder for woff2.
+fonttools[woff]>=4.60,<5
