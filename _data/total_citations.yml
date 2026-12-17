@@ -1,22 +1,22 @@
 sources:
   google_scholar:
-    total_citations: 495
-    h_index: 10
-    i10_index: 10
-    updated: 13-Dec-2026
+    total_citations: 496
+    h_index: 9
+    i10_index: 9
+    updated: 17-Dec-2026
 
   scopus:
-    total_citations: 209
+    total_citations: 211
     h_index: 5
-    updated: 13-Dec-2026
+    updated: 17-Dec-2026
 
   researchgate:
-    total_citations: 318
+    total_citations: 320
     h_index: 7
-    updated: 13-Dec-2026
+    updated: 17-Dec-2026
 
   openalex:
-    total_citations: 423
+    total_citations: 429
     h_index: 8
     i10_index: 8
-    updated: 13-Dec-2026
+    updated: 17-Dec-2026

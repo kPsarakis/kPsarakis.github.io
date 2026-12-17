@@ -1,10 +1,10 @@
 "metadata":
-  "last_updated": "2026-12-13 00:36:29"
+  "last_updated": "2026-12-17 23:03:53"
 "papers":
   "6L9Kz3AAAAAJ:u-x6o8ySG0sC":
     "title": "Valentine: Evaluating matching techniques for dataset discovery"
     "year": "2021"
-    "citations": 266
+    "citations": 268
   "6L9Kz3AAAAAJ:9yKSN-GCB0IC":
     "title": "Distributed Transactions on Serverless Stateful Functions"
     "year": "2021"
@@ -50,7 +50,7 @@
   "6L9Kz3AAAAAJ:hqOjcs7Dif8C":
     "title": "Evaluating stream processing autoscalers"
     "year": "2024"
-    "citations": 10
+    "citations": 9
   "6L9Kz3AAAAAJ:3fE2CSJIrl8C":
     "title": "Styx: Transactional Stateful Functions on Streaming Dataflows"
     "year": "2023"
