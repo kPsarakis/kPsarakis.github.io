@@ -851,8 +851,16 @@ footer.fixed-bottom {
           border: 1px solid color-mix(in srgb, var(--global-theme-color) 45%, transparent);
         }
 
-        .venue-award i {
-          margin-right: 0.2em;
+        // Awards in solid gold, apart from the blue venue chips. The dark
+        // text is 7:1 on the gold, which is the same in both themes.
+        .venue-award {
+          color: #3d2e00;
+          background-color: #e2b93b;
+          border-color: #e2b93b;
+
+          i {
+            margin-right: 0.2em;
+          }
         }
       }
 
