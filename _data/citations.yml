@@ -1,5 +1,5 @@
 "metadata":
-  "last_updated": "2026-12-17 23:03:53"
+  "last_updated": "2026-12-19 13:33:49"
 "papers":
   "6L9Kz3AAAAAJ:u-x6o8ySG0sC":
     "title": "Valentine: Evaluating matching techniques for dataset discovery"
@@ -8,7 +8,7 @@
   "6L9Kz3AAAAAJ:9yKSN-GCB0IC":
     "title": "Distributed Transactions on Serverless Stateful Functions"
     "year": "2021"
-    "citations": 47
+    "citations": 48
   "6L9Kz3AAAAAJ:2osOgNQ5qMEC":
     "title": "Valentine in Action: Matching Tabular Data at Scale"
     "year": "2021"
@@ -42,7 +42,7 @@
   "6L9Kz3AAAAAJ:ufrVoPGSRksC":
     "title": "Towards evaluating stream processing autoscalers"
     "year": "2023"
-    "citations": 5
+    "citations": 6
   "6L9Kz3AAAAAJ:qxL8FJ1GzNcC":
     "title": "Transactional Cloud Applications Go with the (Data) Flow"
     "year": "2025"
@@ -50,7 +50,7 @@
   "6L9Kz3AAAAAJ:hqOjcs7Dif8C":
     "title": "Evaluating stream processing autoscalers"
     "year": "2024"
-    "citations": 9
+    "citations": 10
   "6L9Kz3AAAAAJ:3fE2CSJIrl8C":
     "title": "Styx: Transactional Stateful Functions on Streaming Dataflows"
     "year": "2023"
@@ -75,7 +75,7 @@
   "6L9Kz3AAAAAJ:mVmsd5A6BfQC":
     "title": "Styx: Transactional Stateful Functions on Streaming Dataflows"
     "year": "2025"
-    "citations": 21
+    "citations": 22
   "6L9Kz3AAAAAJ:dhFuZR0502QC":
     "title": "Transactional Cloud Applications: Status Quo, Challenges, and Opportunities"
     "year": "2025"
