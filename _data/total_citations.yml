@@ -8,7 +8,7 @@ sources:
   scopus:
     total_citations: 212
     h_index: 5
-    updated: 19-Dec-2026
+    updated: 20-Dec-2026
 
   researchgate:
     total_citations: 321
@@ -19,4 +19,4 @@ sources:
     total_citations: 452
     h_index: 8
     i10_index: 8
-    updated: 19-Dec-2026
+    updated: 20-Dec-2026
