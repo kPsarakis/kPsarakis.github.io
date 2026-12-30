@@ -1,10 +1,10 @@
 "metadata":
-  "last_updated": "2026-12-19 13:33:49"
+  "last_updated": "2026-12-30 17:06:34"
 "papers":
   "6L9Kz3AAAAAJ:u-x6o8ySG0sC":
     "title": "Valentine: Evaluating matching techniques for dataset discovery"
     "year": "2021"
-    "citations": 268
+    "citations": 270
   "6L9Kz3AAAAAJ:9yKSN-GCB0IC":
     "title": "Distributed Transactions on Serverless Stateful Functions"
     "year": "2021"
@@ -12,7 +12,7 @@
   "6L9Kz3AAAAAJ:2osOgNQ5qMEC":
     "title": "Valentine in Action: Matching Tabular Data at Scale"
     "year": "2021"
-    "citations": 25
+    "citations": 24
   "6L9Kz3AAAAAJ:eQOLeE2rZwMC":
     "title": "Stateful Entities: Object-oriented Cloud Applications as Distributed\
       \ Dataflows"
@@ -34,7 +34,7 @@
   "6L9Kz3AAAAAJ:UebtZRa9Y70C":
     "title": "CheckMate: Evaluating Checkpointing Protocols for Streaming Dataflows"
     "year": "2024"
-    "citations": 21
+    "citations": 22
   "6L9Kz3AAAAAJ:LkGwnXOMwfcC":
     "title": "Adaptive distributed streaming similarity joins"
     "year": "2023"
@@ -50,7 +50,7 @@
   "6L9Kz3AAAAAJ:hqOjcs7Dif8C":
     "title": "Evaluating stream processing autoscalers"
     "year": "2024"
-    "citations": 10
+    "citations": 11
   "6L9Kz3AAAAAJ:3fE2CSJIrl8C":
     "title": "Styx: Transactional Stateful Functions on Streaming Dataflows"
     "year": "2023"
@@ -75,7 +75,7 @@
   "6L9Kz3AAAAAJ:mVmsd5A6BfQC":
     "title": "Styx: Transactional Stateful Functions on Streaming Dataflows"
     "year": "2025"
-    "citations": 22
+    "citations": 23
   "6L9Kz3AAAAAJ:dhFuZR0502QC":
     "title": "Transactional Cloud Applications: Status Quo, Challenges, and Opportunities"
     "year": "2025"
@@ -93,7 +93,7 @@
     "title": "Democratizing Scalable Cloud Applications: Transactional Stateful Functions\
       \ on Streaming Dataflows"
     "year": "2026"
-    "citations": 0
+    "citations": 1
   "6L9Kz3AAAAAJ:-f6ydRqryjwC":
     "title": "Event Horizon: Asymmetric Dependencies for Fast Geo-Distributed Operations"
     "year": "2026"
